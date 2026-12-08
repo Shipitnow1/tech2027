@@ -154,7 +154,7 @@ span.cell{border-style:dashed;background:none;color:var(--hero-muted);font-size:
 @media (max-width:700px){table.map{min-width:640px}.map tbody th button small{display:none}.map tbody th button{font-size:14px;gap:7px;padding-right:8px}}
 </style>
     <section class="qsw" id="questions" aria-labelledby="h-qs">
-      <div class="qsh"><div><h2 id="h-qs">Seven questions, seven candidates</h2><p>Each candidate's position, as one of their lines states it. Tap a portrait to read the line and its source.</p></div><div class="qnav"><button type="button" class="btn dl" id="q-img" data-img="pcr" hidden>Image to share</button><button type="button" data-d="-1" aria-label="Previous questions">←</button><button type="button" data-d="1" aria-label="Next questions">→</button></div></div>
+      <div class="qsh"><div><h2 id="h-qs">Seven questions, seven candidates</h2><p>Each candidate's position, as one of their lines states it. Tap a portrait to read the line and its source.<span class="qsx"> Under most questions, "And elsewhere?" shows the rule in force in other countries.</span></p></div><div class="qnav"><button type="button" class="btn dl" id="q-img" data-img="pcr" hidden>Image to share</button><button type="button" data-d="-1" aria-label="Previous questions">←</button><button type="button" data-d="1" aria-label="Next questions">→</button></div></div>
       <div class="qs" id="qs" tabindex="0" aria-label="Questions, scroll sideways"></div>
     </section>
     <div class="bento">
@@ -1245,7 +1245,13 @@ body[data-vw="mesures"] .dpa,body[data-vw="votes"] .dpa,body[data-vw="organisati
 .dpl{font-size:13.5px;margin-top:8px}
 .dpcs{display:flex;flex-wrap:wrap;gap:6px}
 .dpe{color:var(--muted);padding:30px 6px;font-size:14.5px}
-.qc .qab{margin-top:6px;align-self:flex-start}
+.qc .qab{margin-top:auto;min-width:0;max-width:100%;display:flex;align-items:center;gap:9px;width:100%;padding:12px 14px;border:1px solid color-mix(in srgb,var(--hero-accent) 50%,var(--line));border-radius:12px;background:color-mix(in srgb,var(--hero-accent) 12%,transparent);color:var(--ink);font:inherit;font-size:14.5px;font-weight:600;line-height:1.2;text-align:left;cursor:pointer;transition:background .2s,border-color .2s}
+.qc .qab:hover{background:color-mix(in srgb,var(--hero-accent) 22%,transparent);border-color:var(--hero-accent)}
+.qc .qab svg{width:18px;height:18px;flex:none;fill:none;stroke:var(--hero-accent);stroke-width:1.8;stroke-linecap:round}
+.qc .qab .qabl{flex:none}
+.qc .qab .qabc{flex:1 1 0;width:0;min-width:0;font-weight:400;font-size:12.5px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.qc .qab .qaba{flex:none;color:var(--hero-accent)}
+.qsh .qsx{color:var(--ink)}
 .abr{font-size:13px;color:var(--muted);line-height:1.45}
 .abc{border-top:1px solid var(--line);padding:14px 0 6px;margin-top:10px}
 .dp .abc h4{margin:0 0 6px;color:var(--ink)}
@@ -1801,7 +1807,7 @@ body.kpo{overflow:hidden}
   /* ===== UX2 : questions, panneau de détail, comparer, recherche ===== */
   var DPI = null, dp = $('dp'), scrim = $('scrim'), CP = { t: T[0].k, c: {} }, lastFocus = null, lastK = null, wasDocked = false;
   C.forEach(function(c){ CP.c[c.k] = true; });
-  var AB = D.abroad || { q: {}, models: [] };
+  var AB = D.abroad || { q: {}, models: [] }, ABL = 'And elsewhere?';
   function docked(){ return VIEW === 'explorer' && window.innerWidth >= 1280; }
   function rowEl(i){ return document.querySelector('#results details.m[data-i="' + i + '"]'); }
   function scrimSync(){
@@ -1912,7 +1918,7 @@ body.kpo{overflow:hidden}
         return '<div class="qg ' + cls + '"><span class="ql"><i></i>' + lab + ' <b>' + cs.length + '</b></span><div class="qa">' + (cs.length ? '' : '<span class="qz">none</span>') + cs.map(function(c){ var x = o.cells[c.k];
           return x ? '<button type="button" class="qp" data-i="' + x.i + '" title="' + esc(c.n + ': ' + lab.toLowerCase()) + '" aria-label="' + esc(c.n + ': ' + lab.toLowerCase() + '. Read their line') + '">' + av(c.k, 36) + '</button>'
             : '<span class="qn" role="img" title="' + esc(c.n + ': no line in the sources consulted') + '" aria-label="' + esc(c.n) + '">' + av(c.k, 36) + '</span>'; }).join('') + '</div></div>'; };
-      return '<article class="qc" id="q-' + o.q.k + '"><p class="qk">Question ' + (qi + 1) + ' of ' + QS.length + '</p><h3>' + esc(o.q.h) + '</h3>' + grp('+', 'pour', 'For') + grp('-', 'contre', 'Against') + grp('', 'none', 'No line') + (AB.q[o.q.k] ? '<button type="button" class="btn qab" data-q="' + o.q.k + '">And elsewhere?</button>' : '') + '</article>'; }).join('');
+      return '<article class="qc" id="q-' + o.q.k + '"><p class="qk">Question ' + (qi + 1) + ' of ' + QS.length + '</p><h3>' + esc(o.q.h) + '</h3>' + grp('+', 'pour', 'For') + grp('-', 'contre', 'Against') + grp('', 'none', 'No line') + abBtn(o.q.k) + '</article>'; }).join('');
     box.addEventListener('click', function(e){ var a = e.target.closest('.qab'); if (a) { openAbroad(a.dataset.q); return; } var b = e.target.closest('.qp'); if (b) openDp(+b.dataset.i); });
     $('questions').addEventListener('click', function(e){ var b = e.target.closest('.btn.dl'); if (b) { shareImg(b.dataset.img, b); return; } b = e.target.closest('.qnav button[data-d]'); if (b) box.scrollBy({ left: (+b.dataset.d) * Math.min(box.clientWidth, 776), behavior: reduced ? 'auto' : 'smooth' }); });
   })();
@@ -1923,10 +1929,12 @@ body.kpo{overflow:hidden}
   QS.forEach(function(o){ if (AB.q[o.q.k]) Object.keys(o.cells).forEach(function(k){ var i = o.cells[k].i; (QOF[i] = QOF[i] || []).push(o.q); }); });
   function abSrc(s){ return (s || []).map(function(x){ return '<a href="' + esc(x.u) + '" rel="noopener">' + esc(x.l) + '</a>, ' + esc(x.d); }).join(' · '); }
   function modelBox(i){ return (ABM[i] || []).map(function(mo){ return '<h4>The model cited</h4><div class="abm"><p><b>' + esc(mo.n) + '</b><span>' + esc(mo.w) + '</span></p><p>' + esc(mo.x) + '</p><p class="abs">' + abSrc(mo.s) + '</p></div>'; }).join(''); }
-  function abLinks(i){ return (QOF[i] || []).map(function(q){ return '<button type="button" class="btn abgo" data-q="' + q.k + '">And elsewhere? ' + esc(q.h) + '</button>'; }).join(''); }
+  function abBtn(k){ var l = AB.q[k]; if (!l) return '';
+    return '<button type="button" class="qab" data-q="' + k + '"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18"/></svg><span class="qabl">' + ABL + '</span><span class="qabc">' + esc(l.map(function(e){ return e.c.replace(/ \(.*\)$/, ''); }).join(' · ')) + '</span><span class="qaba" aria-hidden="true">→</span></button>'; }
+  function abLinks(i){ return (QOF[i] || []).map(function(q){ return '<button type="button" class="btn abgo" data-q="' + q.k + '">' + ABL + ' ' + esc(q.h) + '</button>'; }).join(''); }
   function openAbroad(qk){
     var q = (D.pcr || []).filter(function(x){ return x.k === qk; })[0], list = AB.q[qk]; if (!q || !list) return;
-    dp.innerHTML = '<div class="dpb" style="--cc:#4C6BFF"><div class="dpn"><span class="dpk">And elsewhere?</span><span class="dpnb"><button type="button" class="dpx" aria-label="Close" title="Close">✕</button></span></div>' +
+    dp.innerHTML = '<div class="dpb" style="--cc:#4C6BFF"><div class="dpn"><span class="dpk">' + ABL + '</span><span class="dpnb"><button type="button" class="dpx" aria-label="Close" title="Close">✕</button></span></div>' +
       '<h3 class="dpt">' + esc(q.h) + '</h3><p class="abr">' + esc(AB.rule) + '</p>' +
       list.map(function(e){ return '<section class="abc"><h4>' + esc(e.c) + '</h4>' + (e.x ? '<p>' + esc(e.x) + '</p><p class="abs">' + abSrc(e.s) + '</p>' : '<p class="abn">' + esc(e.n || NOFACT) + '</p>') + '</section>'; }).join('') +
       (DPI !== null ? '<p class="dpl"><button type="button" class="link abback">Back to the line</button></p>' : '') + '</div>';
