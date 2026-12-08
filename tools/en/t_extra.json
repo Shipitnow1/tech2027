@@ -125,6 +125,10 @@
   [
    "<span id=\"m-count\"></span> mesures · <span id=\"m-src\"></span> sources · vérifié le <span id=\"m-date\"></span>",
    "<span id=\"m-count\"></span> measures · <span id=\"m-src\"></span> sources · checked <span id=\"m-date\"></span>"
+  ],
+  [
+   "<meta property=\"og:image\" content=\"https://tech2027.fr/img/og.png\">",
+   "<meta property=\"og:image\" content=\"https://tech2027.fr/img/og-en.png\">"
   ]
  ],
  "data": {

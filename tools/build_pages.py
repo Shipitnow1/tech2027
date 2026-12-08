@@ -21,7 +21,7 @@ PAGES = [('votes', 'votes', ("Ce que leurs groupes ont voté", "Les votes, à l'
 for sl, c in cands:
     PAGES.append((sl, 'fiche-' + sl, (c['n'] + " : ses mesures pour la tech", "Les mesures de " + c['n'] + " (" + c['p'] + ") pour les startups, leurs salariés et les investisseurs, chacune reliée à sa source."),
                                     (c['n'] + "'s measures for tech", c['n'] + "'s measures (" + c['p'] + ") for startups, their employees and investors, each linked to its source.")))
-def page(html, lang, sl, h, title, desc):
+def page(html, lang, sl, h, title, desc, img=None):
     base = '/' if lang == 'fr' else '/en/'
     url = SITE + base + sl + '/'
     full = title + ' · ' + ('Présidentielle Tech 2027' if lang == 'fr' else 'Presidential Tech 2027')
@@ -30,6 +30,7 @@ def page(html, lang, sl, h, title, desc):
     t = re.sub(r'(<meta property="og:title" content=")[^"]*', lambda m: m.group(1) + full.replace('"', '&quot;'), t, count=1)
     t = re.sub(r'(<meta property="og:description" content=")[^"]*', lambda m: m.group(1) + desc.replace('"', '&quot;'), t, count=1)
     t = re.sub(r'(<meta property="og:url" content=")[^"]*', lambda m: m.group(1) + url, t, count=1)
+    if img and os.path.exists(os.path.join(ROOT, 'img', img)): t = re.sub(r'(<meta property="og:image" content=")[^"]*', lambda m: m.group(1) + SITE + '/img/' + img, t, count=1); t = re.sub(r'(<meta property="og:image:alt" content=")[^"]*', lambda m: m.group(1) + full.replace('"', '&quot;'), t, count=1)
     t = re.sub(r'<link rel="canonical" href="[^"]*">', '<link rel="canonical" href="' + url + '">', t, count=1)
     t = re.sub(r'<link rel="alternate" hreflang="fr" href="[^"]*">', '<link rel="alternate" hreflang="fr" href="' + SITE + '/' + sl + '/">', t, count=1)
     t = re.sub(r'<link rel="alternate" hreflang="en" href="[^"]*">', '<link rel="alternate" hreflang="en" href="' + SITE + '/en/' + sl + '/">', t, count=1)
@@ -42,8 +43,9 @@ def page(html, lang, sl, h, title, desc):
     return url
 urls = [SITE + '/'] + ([SITE + '/en/'] if en else [])
 for sl, h, f, e in PAGES:
-    urls.append(page(fr, 'fr', sl, h, *f))
-    if en: urls.append(page(en, 'en', sl, h, *e))
+    fi = ('og-' + sl + '.png') if h.startswith('fiche-') else None
+    urls.append(page(fr, 'fr', sl, h, *f, img=fi))
+    if en: urls.append(page(en, 'en', sl, h, *e, img=(('og-en-' + sl + '.png') if fi else None)))
 today = datetime.date.today().isoformat()
 open(os.path.join(ROOT, 'sitemap.xml'), 'w', encoding='utf-8').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join('  <url><loc>' + u + '</loc><lastmod>' + today + '</lastmod></url>\n' for u in urls) + '</urlset>\n')
 TH = {t['k']: t['n'] for t in D['themes']}
