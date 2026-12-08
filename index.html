@@ -4,9 +4,39 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Présidentielle Tech 2027</title>
+<meta name="description" content="Les mesures des sept candidats à la présidentielle 2027 pour les startups, leurs salariés et les investisseurs, chacune reliée à sa source. Sans parti pris ni consigne de vote.">
+<link rel="canonical" href="https://tech2027.fr/">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<meta name="theme-color" content="#0C0F14">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Présidentielle Tech 2027">
+<meta property="og:title" content="Présidentielle Tech 2027 : ce que chaque candidat propose à la tech">
+<meta property="og:description" content="Les mesures des sept candidats à la présidentielle 2027 pour les startups, leurs salariés et les investisseurs, chacune reliée à sa source. Sans parti pris ni consigne de vote.">
+<meta property="og:url" content="https://tech2027.fr/">
+<meta property="og:image" content="https://tech2027.fr/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Sept candidats. Six sujets. Ce que chacun propose à la tech. tech2027.fr">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="claude:search" content="Comparateur interactif des propositions de sept candidats à la présidentielle française de 2027 pour les startups, les investisseurs et l'innovation. Une carte sept candidats par six sujets ouvre la page : on clique une case pour lire les mesures, on filtre par profil ou par candidat, on cherche un mot, on compare côte à côte et on simule la flat tax sur une plus-value. Chaque mesure porte sa source, sa date et son niveau de vérification. En-tête sombre, typographie large, accents bleu et rouge.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,500..800&family=DM+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/bricolage-grotesque-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/instrument-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:'Bricolage Grotesque';font-style:normal;font-display:swap;font-weight:200 800;font-stretch:75% 100%;src:url(fonts/bricolage-grotesque-latin-ext-standard-normal.woff2) format('woff2-variations'),url(fonts/bricolage-grotesque-latin-ext-standard-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Instrument Sans';font-style:normal;font-display:swap;font-weight:400;src:url(fonts/instrument-sans-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Instrument Sans';font-style:normal;font-display:swap;font-weight:500;src:url(fonts/instrument-sans-latin-ext-500-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Instrument Sans';font-style:normal;font-display:swap;font-weight:600;src:url(fonts/instrument-sans-latin-ext-600-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'DM Mono';font-style:normal;font-display:swap;font-weight:400;src:url(fonts/dm-mono-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'DM Mono';font-style:normal;font-display:swap;font-weight:500;src:url(fonts/dm-mono-latin-ext-500-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Bricolage Grotesque';font-style:normal;font-display:swap;font-weight:200 800;font-stretch:75% 100%;src:url(fonts/bricolage-grotesque-latin-standard-normal.woff2) format('woff2-variations'),url(fonts/bricolage-grotesque-latin-standard-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Instrument Sans';font-style:normal;font-display:swap;font-weight:400;src:url(fonts/instrument-sans-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Instrument Sans';font-style:normal;font-display:swap;font-weight:500;src:url(fonts/instrument-sans-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Instrument Sans';font-style:normal;font-display:swap;font-weight:600;src:url(fonts/instrument-sans-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'DM Mono';font-style:normal;font-display:swap;font-weight:400;src:url(fonts/dm-mono-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'DM Mono';font-style:normal;font-display:swap;font-weight:500;src:url(fonts/dm-mono-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+</style>
 <style>
 /* Plan : le monde du bulletin de vote. Un bloc d'encre en tête porte la carte 7 candidats × 6 sujets, seul endroit audacieux ; le reste est un registre calme. Bleu pour agir, rouge réservé au compte à rebours. */
 :root{--bg:#F3F4F6;--surface:#FFFFFF;--ink:#0C0F14;--muted:#596272;--line:#DCE0E7;--blue:#1F3BFF;--on-blue:#FFFFFF;--blue-soft:#E7EBFF;--red:#D9363B;
@@ -214,6 +244,24 @@ details.theme>summary:hover h3{color:var(--blue)}
 .figg{position:absolute;left:var(--fgn);right:var(--fgr);top:0;bottom:0;pointer-events:none}
 .figg i{position:absolute;top:0;bottom:22px;border-left:1px solid var(--line)}
 .figg b{position:absolute;bottom:-20px;left:0;transform:translateX(-50%);font:400 11px var(--mono);color:var(--muted)}
+.tile.pcr{grid-column:1/-1}
+.pcrw{overflow-x:auto;margin-top:14px;-webkit-overflow-scrolling:touch}
+.pcrt{border-collapse:collapse;width:100%;min-width:760px;font-size:14px}
+.pcrt th,.pcrt td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:center;vertical-align:middle}
+.pcrt thead th{font-family:var(--mono);font-size:11px;font-weight:500;color:var(--muted)}
+.pcrt thead th .av{margin:0 auto 4px}
+.pcrt thead th span{display:block}
+.pcrt tbody th{text-align:left;font-weight:600;font-family:var(--body);width:28%;min-width:200px}
+.pcrt tbody th,.pcrt thead th:first-child{position:sticky;left:0;background:var(--surface);z-index:1}
+@media (max-width:700px){.pcrt tbody th{min-width:140px;font-size:13px}.pcrt{min-width:640px}}
+.pcb{background:none;border:0;padding:2px;border-radius:999px}
+.pcb[aria-pressed] .pos{outline:2px solid var(--blue);outline-offset:2px}
+.pcn{color:var(--muted)}
+.pcrx{margin-top:12px;background:var(--blue-soft);border-radius:10px;padding:10px 12px;font-size:14px;max-width:80ch}
+.pcrx p+p{margin-top:6px}
+.pcrq{font-family:var(--mono);font-size:12px;color:var(--muted)}
+.pcrx small{display:block;margin-top:6px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .fg{position:relative}
 .fg summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:var(--fgn) minmax(0,1fr);align-items:center;height:46px}
 .fg summary::-webkit-details-marker{display:none}
@@ -574,6 +622,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 44px;font-size:14px;color
         <p><b>Qui répond à quoi.</b> Les sujets sont ceux que portent au moins une organisation. Les lignes des candidats sont celles du site, sans réécriture. Le rapprochement se fait par sujet, pas par accord : une ligne opposée à la demande figure aussi.</p>
     <p><b>Les profils.</b> Chaque ligne est rattachée aux profils qu'elle concerne directement : dirigeant de startup, salarié, investisseur. Une ligne peut en concerner plusieurs. Ce rattachement est une lecture du site, pas une déclaration du candidat.</p>
     <p><b>Les chiffres côte à côte.</b> Un graphique ne rapproche des chiffres que si au moins trois candidats en annoncent un sur le même objet. Il reprend les chiffres des lignes, sans calcul, dans l'ordre habituel des candidats.</p>
+    <p><b>Pour, contre ou pas de ligne.</b> Une case dit « pour » ou « contre » seulement si une ligne du candidat l'écrit ; un clic l'ouvre avec sa source. Une case disparaît si sa ligne n'est plus sur le site. Ce tableau ne compte rien et ne classe personne.</p>
     </div>
 
     <div class="mb">
@@ -673,7 +722,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 44px;font-size:14px;color
     <h3>Données personnelles</h3>
     <p>Le site ne demande aucun compte, ne dépose aucun cookie, n'utilise aucun outil de mesure d'audience et n'enregistre rien dans votre navigateur.</p>
     <p>Les boutons « Signaler une erreur » et « Proposer une modification » ouvrent votre propre messagerie : rien n'est envoyé tant que vous n'envoyez pas le message vous-même. Les messages reçus servent uniquement à traiter votre demande, sur la base de l'intérêt légitime de l'éditeur à corriger le site. Ils ne sont ni publiés ni cédés ; seuls l'éditeur et ses prestataires techniques (messagerie, outils de traitement) y ont accès. Ils sont supprimés au plus tard le 31 décembre 2027.</p>
-    <p>Pour afficher ses polices de caractères, la page se connecte aux serveurs de Google Fonts, qui reçoivent votre adresse IP. L'hébergeur enregistre aussi les adresses IP des visiteurs dans ses journaux techniques, pour la sécurité du service.</p>
+    <p>Les polices de caractères sont servies par le site lui-même : aucune page ne se connecte à un service tiers. L'hébergeur enregistre les adresses IP des visiteurs dans ses journaux techniques, pour la sécurité du service.</p>
     <p>Vous pouvez demander l'accès à vos données, leur rectification ou leur effacement, ou vous opposer à leur traitement, en écrivant à <a href="mailto:tech2027@maximeparadis.com">tech2027@maximeparadis.com</a>. Vous pouvez aussi adresser une réclamation à la CNIL (<a href="https://www.cnil.fr" rel="noopener">cnil.fr</a>). Responsable du traitement : Maxime Paradis.</p>
     <h3>Droit applicable</h3>
     <p>Le site et ces mentions sont soumis au droit français.</p>
@@ -1071,6 +1120,15 @@ footer{border-top:1px solid var(--line);padding:22px 0 44px;font-size:14px;color
 "figs":[
  {"k": "prod", "t": "fisc", "h": "Impôts de production : les baisses annoncées", "u": "Md€", "max": 50, "n": "Le montant que chaque candidat annonce. Les périmètres et les calendriers ne sont pas les mêmes : la ligne et sa source le précisent.", "pts": [{"id": "lepen-fisc-3", "v": 20, "m": "20 Md€"}, {"id": "lisnard-fisc-1", "v": 40, "m": "40 Md€"}, {"id": "philippe-fisc-1", "v": 50, "m": "50 Md€"}, {"id": "retailleau-fisc-1", "v": 15, "m": "15 Md€", "l": "près de 15 Md€", "x": "Ce chiffre porte sur la seule fiscalité de production, dans un total annoncé de 40 Md€ avec le coût du travail."}], "none": [{"c": "attal", "id": "attal-fisc-1", "x": "baisse « poursuivie », sans montant"}]}
 ],
+"pcr":[
+ {"k": "capi", "h": "Introduire une part de retraite par capitalisation", "pts": [{"id": "lepen-fonds-1", "p": "+"}, {"id": "melenchon-fonds-5", "p": "-"}, {"id": "lisnard-fonds-1", "p": "+"}, {"id": "glucksmann-fonds-1", "p": "-"}, {"id": "philippe-fonds-1", "p": "+"}, {"id": "attal-fonds-1", "p": "+"}, {"id": "retailleau-fonds-1", "p": "+"}]},
+ {"k": "prod", "h": "Baisser les impôts de production", "pts": [{"id": "lepen-fisc-3", "p": "+"}, {"id": "lisnard-fisc-1", "p": "+"}, {"id": "philippe-fisc-1", "p": "+"}, {"id": "attal-fisc-1", "p": "+"}, {"id": "retailleau-fisc-1", "p": "+"}]},
+ {"k": "flat", "h": "Garder une flat tax sur les revenus du capital", "pts": [{"id": "lepen-fisc-1", "p": "+"}, {"id": "melenchon-fisc-1", "p": "-"}]},
+ {"k": "fortune", "h": "Créer ou rétablir un impôt sur les grandes fortunes", "pts": [{"id": "lepen-fisc-2", "p": "+"}, {"id": "melenchon-fisc-1", "p": "+"}, {"id": "glucksmann-fisc-1", "p": "+"}]},
+ {"k": "achats", "h": "Donner la priorité aux entreprises européennes dans les achats publics", "pts": [{"id": "lepen-etat-1", "p": "+"}, {"id": "glucksmann-etat-1", "p": "+"}, {"id": "philippe-etat-1", "p": "+"}, {"id": "retailleau-etat-1", "p": "+"}]},
+ {"k": "taxeia", "h": "Taxer l'IA ou les robots", "pts": [{"id": "glucksmann-fisc-4", "p": "+"}, {"id": "attal-fisc-3", "p": "-"}, {"id": "retailleau-fisc-2", "p": "-"}]},
+ {"k": "reglia", "h": "Alléger les règles qui encadrent l'IA", "pts": [{"id": "lepen-ia-1", "p": "+"}, {"id": "melenchon-ia-1", "p": "-"}, {"id": "retailleau-ia-1", "p": "+"}]}
+],
 "votes":{"groups": {"lepen": "Rassemblement National", "melenchon": "La France insoumise - NFP", "glucksmann": "Socialistes et apparentés", "philippe": "Horizons & Indépendants", "attal": "Ensemble pour la République", "retailleau": "Droite Républicaine"}, "who": {"lepen": "Son groupe", "melenchon": "Les députés de son parti", "glucksmann": "Le groupe où siège le député de son parti", "philippe": "Les députés de son parti", "attal": "Son groupe", "retailleau": "Les députés de son parti"},
 "list": [
  {"t": "fisc", "h": "Porter la CSG sur les revenus du capital de 9,2 à 10,6 %", "x": "La mesure qui fait passer la flat tax de 30 à 31,4 %. Amendement n° 127 au budget de la Sécurité sociale 2026, première lecture.", "d": "2025-11-05", "n": 3427, "r": "Adopté : 168 pour, 140 contre, 18 abstentions.", "u": "https://www.assemblee-nationale.fr/dyn/17/scrutins/3427", "a": "https://www.assemblee-nationale.fr/dyn/17/amendements/1907/AN/127", "g": {"lepen": [0, 95, 0], "melenchon": [45, 0, 0], "glucksmann": [51, 0, 0], "philippe": [0, 8, 2], "attal": [21, 1, 12], "retailleau": [0, 19, 0]}},
@@ -1291,6 +1349,34 @@ footer{border-top:1px solid var(--line);padding:22px 0 44px;font-size:14px;color
     }).join('');
   }
   $('rep').insertAdjacentHTML('beforeend', figs());
+
+  function pcr(){
+    var Q = (D.pcr || []).map(function(q){
+      var cells = {}; q.pts.forEach(function(p){ var i = MID[p.id]; if (i !== undefined && !cells[D.measures[i].c]) cells[D.measures[i].c] = { p: p.p, i: i }; });
+      return { q: q, cells: cells };
+    }).filter(function(o){ return Object.keys(o.cells).length >= 2; });
+    if (!Q.length) return '';
+    var LAB = { '+': ['pour', 'Pour'], '-': ['contre', 'Contre'] };
+    return '<article class="tile pcr" id="pcr"><h3>Pour, contre ou pas de ligne</h3><p class="fign">Sept questions nettes, et la position de chaque candidat telle que l\'écrit une de ses lignes. « Pas de ligne » veut dire que les sources consultées n\'en parlent pas. Cliquez une case pour lire la ligne et sa source.</p>' +
+      '<div class="pcrw"><table class="pcrt"><thead><tr><th scope="col"><span class="sr">Question</span></th>' + C.map(function(c){ return '<th scope="col">' + av(c.k, 30) + '<span>' + esc(c.s) + '</span></th>'; }).join('') + '</tr></thead><tbody>' +
+      Q.map(function(o, qi){ return '<tr><th scope="row">' + esc(o.q.h) + '</th>' + C.map(function(c){ var x = o.cells[c.k];
+        return '<td>' + (x ? '<button type="button" class="pcb" data-q="' + qi + '" data-c="' + c.k + '" aria-label="' + esc(o.q.h + ', ' + c.n + ' : ' + LAB[x.p][1]) + '"><span class="pos ' + LAB[x.p][0] + '">' + LAB[x.p][1] + '</span></button>' : '<span class="pcn" title="Pas de ligne dans les sources consultées">—</span>') + '</td>'; }).join('') + '</tr>'; }).join('') +
+      '</tbody></table></div><div class="pcrx" id="pcrx" hidden></div></article>';
+  }
+  $('rep').insertAdjacentHTML('beforeend', pcr());
+  (function(){
+    var box = $('pcr'); if (!box) return;
+    var Q = (D.pcr || []).filter(function(q){ var n = {}; q.pts.forEach(function(p){ var i = MID[p.id]; if (i !== undefined) n[D.measures[i].c] = 1; }); return Object.keys(n).length >= 2; });
+    box.addEventListener('click', function(e){
+      var b = e.target.closest('.pcb'); if (!b) return;
+      var q = Q[+b.dataset.q], p = q && q.pts.filter(function(p){ var i = MID[p.id]; return i !== undefined && D.measures[i].c === b.dataset.c; })[0]; if (!p) return;
+      var m = D.measures[MID[p.id]], x = $('pcrx');
+      box.querySelectorAll('.pcb[aria-pressed]').forEach(function(o){ o.removeAttribute('aria-pressed'); });
+      b.setAttribute('aria-pressed', 'true');
+      x.innerHTML = '<p class="pcrq">' + esc(q.h) + ' · <b>' + esc(by[m.c].n) + '</b></p><p>' + esc(m.x) + ' ' + lvl(m) + '</p><small>' + m.s.map(function(k){ return srcLink(k) + ', ' + esc(D.sources[k].d); }).join(' · ') + '</small>';
+      x.hidden = false;
+    });
+  })();
   /* Profils : chaque ligne est rattachée aux profils qu'elle concerne ; sans étiquette, le sujet décide */
   var PFALL = { fisc: ['f', 'i'], rd: ['f'], rh: ['f', 's'], fonds: ['s', 'i'], ia: ['f'], etat: ['f'] };
   var PROF = [['f', 'Je dirige une startup', 'Dirigeant', 'Fiscalité de l\'entreprise, aides, recrutement, IA, commande publique'], ['s', 'Je travaille dans une startup', 'Salarié', 'Actionnariat salarié, formation, visas, épargne retraite'], ['i', 'J\'investis', 'Investisseur', 'Fiscalité du capital, épargne, fonds publics, marchés de capitaux']];
@@ -1344,7 +1430,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 44px;font-size:14px;color
     var html = blocks.map(function(b){
       var t = b.t, ms = b.ms, cs = C.filter(function(c){ return ms.some(function(o){ return o.m.c === c.k; }); });
       if (!ms.length && (state.q.trim() || state.t === 'all')) return '';
-      var head = '<details class="theme" data-th="' + t.k + '"' + (!FOLD || OPENT[t.k] ? ' open' : '') + '><summary class="thead"><h3>' + ICON[t.k] + esc(t.n) + ' <span>Je ' + esc(t.q) + ' · ' + ms.length + ' mesure' + (ms.length > 1 ? 's' : '') + '</span></h3><span class="tavs" role="img" aria-label="' + esc(cs.length ? 'Candidats avec au moins une mesure affichée : ' + cs.map(function(c){ return c.s; }).join(', ') : 'Aucun candidat') + '">' + cs.map(function(c){ return av(c.k, 26); }).join('') + '</span></summary>' + (DL ? '<div class="tact"><button type="button" class="btn dl" data-img="' + t.k + '">Image à partager</button></div>' : '') +
+      var head = '<details class="theme" data-th="' + t.k + '"' + (!FOLD || OPENT[t.k] ? ' open' : '') + '><summary class="thead"><h3>' + ICON[t.k] + esc(t.n) + ' <span>Je ' + esc(t.q) + ' · ' + ms.length + ' mesure' + (ms.length > 1 ? 's' : '') + '</span></h3><span class="tavs" role="img" aria-label="' + esc(cs.length ? 'Candidats avec au moins une mesure affichée : ' + cs.map(function(c){ return c.s; }).join(', ') : 'Aucun candidat') + '">' + cs.map(function(c){ return av(c.k, 26); }).join('') + '</span></summary>' + (DL || PUB ? '<div class="tact"><button type="button" class="btn dl" data-img="' + t.k + '">Image à partager</button></div>' : '') +
         (t.c ? '<p class="ctx">' + esc(t.c) + ' ' + (t.cs || []).map(srcLink).join(', ') + '</p>' : '');
       if (state.v === 'cmp') {
         return head + '<div class="cmp">' + onList().map(function(c){
@@ -1386,7 +1472,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 44px;font-size:14px;color
   $('fiche').addEventListener('click', rowClick);
 
   /* Image à partager : une comparaison par sujet, 1080 × 1350 */
-  var DL = null;
+  var DL = null, PUB = !(window.claude && window.claude.use);
   function wrap(x, text, maxW){ var out = [], cur = ''; text.split(' ').forEach(function(w){ var t = cur ? cur + ' ' + w : w; if (cur && x.measureText(t).width > maxW) { out.push(cur); cur = w; } else cur = t; }); if (cur) out.push(cur); return out; }
   function drawShare(tk){
     var t = T.filter(function(o){ return o.k === tk; })[0], cands = onList();
@@ -1439,7 +1525,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 44px;font-size:14px;color
     var need = ['800 76px "Bricolage Grotesque"', '400 25px "Instrument Sans"', '600 30px "Instrument Sans"', '500 20px "DM Mono"'];
     var fonts = document.fonts && document.fonts.load ? Promise.all(need.map(function(f){ return document.fonts.load(f); })).catch(function(){}) : Promise.resolve();
     fonts.then(function(){ return new Promise(function(res){ drawShare(tk).toBlob(res, 'image/png'); }); })
-      .then(function(blob){ return DL.save({ filename: 'presidentielle-tech-2027-' + SLUG[tk] + '.png', data: blob }); })
+      .then(function(blob){ var name = 'presidentielle-tech-2027-' + SLUG[tk] + '.png'; if (DL) return DL.save({ filename: name, data: blob }); var u = URL.createObjectURL(blob), a = document.createElement('a'); a.href = u; a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function(){ URL.revokeObjectURL(u); }, 4000); })
       .then(function(){ flash(b, 'Image enregistrée'); }, function(err){ if (!err || err.code !== 'declined') flash(b, 'Enregistrement impossible ici'); });
   }
   if (window.claude && window.claude.use) { try { window.claude.use('downloads').then(function(d){ DL = d || null; if (DL) results(); }, function(){}); } catch (err) {} }
