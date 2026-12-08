@@ -173,5 +173,18 @@
 "Arrêter": "Stop",
 "Ne donnez ni nom ni information personnelle. Votre question est envoyée à Claude, l'IA d'Anthropic, depuis votre propre compte Claude. Cette page ne la conserve pas.": "Give no name or personal information. Your question is sent to Claude, Anthropic's AI, from your own Claude account. This page does not keep it.",
 "Page tenue par": "Page kept by",
-", sans parti pris ni consigne de vote.": ", without taking sides or giving voting advice."
+", sans parti pris ni consigne de vote.": ", without taking sides or giving voting advice.",
+"Écosystème": "Ecosystem",
+"Données, citation et presse": "Data, citation and press",
+"Les données.": "The data.",
+"Toutes les lignes du site, avec leur candidat, leur sujet, leur étiquette et leurs sources, sont téléchargeables en un fichier :": "Every line on the site, with its candidate, topic, label and sources, can be downloaded as one file:",
+"(mis à jour avec le site, séparateur point-virgule, encodage UTF-8).": "(updated with the site, semicolon-separated, UTF-8; texts in French and English).",
+"Citer le site.": "Citing the site.",
+"Présidentielle Tech 2027,": "Presidential Tech 2027,",
+", consulté le": ", accessed",
+". Pour une ligne précise, citez plutôt sa source, donnée sous la ligne.": ". For a specific line, cite its source instead, given under the line.",
+"Presse.": "Press.",
+"Pour une question sur le site ou sa méthode :": "For a question about the site or its method:",
+"Données et presse": "Data and press",
+"Un point : la position de la majorité des votants du groupe. Un cercle en pointillé : groupe partagé. Cliquez un scrutin pour voir le détail par groupe et l'hémicycle.": "A dot: the position of the majority of the group's voters. A dotted circle: group split. Click a ballot to see the detail by group and the hemicycle."
 }

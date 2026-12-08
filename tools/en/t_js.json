@@ -183,5 +183,6 @@
 "</dd></div><div><dt>Contre</dt><dd>": "</dd></div><div><dt>Against</dt><dd>",
 " lignes": " lines",
 " lignes</small></button>": " lines</small></button>",
-" ligne": " line"
+" ligne": " line",
+"<h2 class=\"reph\">En bref</h2>": "<h2 class=\"reph\">In brief</h2>"
 }
