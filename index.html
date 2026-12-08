@@ -36,6 +36,17 @@
 @font-face{font-family:'Instrument Sans';font-style:normal;font-display:swap;font-weight:600;src:url(fonts/instrument-sans-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:'DM Mono';font-style:normal;font-display:swap;font-weight:400;src:url(fonts/dm-mono-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:'DM Mono';font-style:normal;font-display:swap;font-weight:500;src:url(fonts/dm-mono-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+
+.hemi{margin:10px 0 0;max-width:250px}
+.hemi svg{display:block;width:100%;height:auto}
+.hemi figcaption{font-size:11.5px;color:var(--muted);margin-top:4px;line-height:1.35}
+.hemi .ho{opacity:.7}
+.donut{display:flex;align-items:center;gap:10px;margin-top:8px}
+.donut svg{width:62px;height:62px;flex:none}
+.donut text{font:600 12px "Instrument Sans",system-ui,sans-serif;fill:var(--ink)}
+.dleg{display:flex;flex-direction:column;gap:2px;font-size:12.5px;color:var(--muted)}
+.dleg i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.dleg .p{background:var(--pour)}.dleg .c{background:var(--contre)}.dleg .a{background:var(--abst)}
 </style>
 <style>
 /* Plan : le monde du bulletin de vote. Un bloc d'encre en tête porte la carte 7 candidats × 6 sujets, seul endroit audacieux ; le reste est un registre calme. Bleu pour agir, rouge réservé au compte à rebours. */
@@ -1681,6 +1692,42 @@ footer{border-top:1px solid var(--line);padding:22px 0 44px;font-size:14px;color
   window.addEventListener('hashchange', function(){ route(); readHash(true); });
 
   /* Votes : le groupe ou le parti de chaque candidat, chiffres des pages officielles */
+  /* Hémicycle : un point par votant, groupes de gauche à droite, couleur selon le vote */
+  var HORD = ['melenchon', 'glucksmann', '_o', 'attal', 'philippe', 'retailleau', 'lepen'];
+  function hemi(tot, groups, labOther){
+    var N = tot[0] + tot[1] + tot[2]; if (!N) return '';
+    var known = [0, 0, 0]; groups.forEach(function(gr){ for (var i = 0; i < 3; i++) known[i] += gr.g[i]; });
+    var other = [0, 1, 2].map(function(i){ return Math.max(0, tot[i] - known[i]); });
+    var list = groups.slice(); if (other[0] + other[1] + other[2]) list.push({ k: '_o', n: labOther, g: other, o: 1 });
+    list.sort(function(a, b){ return HORD.indexOf(a.k) - HORD.indexOf(b.k); });
+    N = list.reduce(function(s, gr){ return s + gr.g[0] + gr.g[1] + gr.g[2]; }, 0);
+    var R = Math.max(4, Math.min(12, Math.round(Math.sqrt(N / 2.4)))), r0 = 34, r1 = 100, seats = [];
+    var radii = []; for (var j = 0; j < R; j++) radii.push(r0 + (r1 - r0) * j / (R - 1 || 1));
+    var tl = radii.reduce(function(s, r){ return s + r; }, 0), left = N;
+    radii.forEach(function(r, j){ var n = j === R - 1 ? left : Math.round(N * r / tl); n = Math.min(n, left); left -= n;
+      for (var q = 0; q < n; q++) { var a = Math.PI * (n === 1 ? .5 : q / (n - 1)); seats.push({ a: a, x: 110 - r * Math.cos(a), y: 108 - r * Math.sin(a) }); } });
+    seats.sort(function(p, q){ return p.a - q.a; });
+    var dr = Math.max(1.3, Math.min(3.6, 1.05 * Math.PI * r1 / (N / R) / 2)), i = 0, out = '';
+    var COLV = ['var(--pour)', 'var(--contre)', 'var(--abst)'], VLAB = ['pour', 'contre', 'abstention'];
+    list.forEach(function(gr){
+      var tt = gr.n + ' : ' + gr.g.map(function(n, k){ return n ? n + ' ' + VLAB[k] + (k === 2 && n > 1 ? 's' : '') : ''; }).filter(Boolean).join(', ');
+      out += '<g' + (gr.o ? ' opacity=".38"' : '') + '><title>' + esc(tt) + '</title>';
+      [0, 2, 1].forEach(function(k){ for (var n = 0; n < gr.g[k] && i < seats.length; n++, i++) out += '<circle cx="' + seats[i].x.toFixed(1) + '" cy="' + seats[i].y.toFixed(1) + '" r="' + dr.toFixed(2) + '" fill="' + COLV[k] + '"/>'; });
+      out += '</g>';
+    });
+    var cap = list.length > 2 ? 'De gauche à droite : ' + list.map(function(gr){ return gr.o ? '<span class="ho">' + esc(gr.n) + ' (en pâle)</span>' : esc(gr.s || gr.n); }).join(', ')
+      : 'En plein : ' + esc(groups[0].s || groups[0].n) + ' ; en pâle : ' + esc(labOther) + '.';
+    return '<figure class="hemi"><svg viewBox="0 0 220 112" role="img" aria-label="' + esc(tot[0] + ' pour, ' + tot[1] + ' contre, ' + tot[2] + ' abstentions, par groupe') + '">' + out + '</svg><figcaption>' + cap + '</figcaption></figure>';
+  }
+  /* Cercle : la répartition du vote d'un groupe, en pourcentage */
+  function donut(g){
+    var tot = g[0] + g[1] + g[2]; if (!tot) return '';
+    var C2 = 2 * Math.PI * 22, off = 0, COLV = ['var(--pour)', 'var(--contre)', 'var(--abst)'], VLAB = ['pour', 'contre', 'abst.'], top = g.indexOf(Math.max.apply(null, g));
+    var arcs = g.map(function(n, k){ if (!n) return ''; var len = C2 * n / tot, s = '<circle r="22" cx="30" cy="30" fill="none" stroke="' + COLV[k] + '" stroke-width="9" stroke-dasharray="' + len.toFixed(2) + ' ' + (C2 - len).toFixed(2) + '" stroke-dashoffset="' + (-off).toFixed(2) + '" transform="rotate(-90 30 30)"/>'; off += len; return s; }).join('');
+    var pc = function(n){ return Math.round(100 * n / tot); };
+    return '<span class="donut"><svg viewBox="0 0 60 60" role="img" aria-label="' + g.map(function(n, k){ return pc(n) + ' % ' + VLAB[k]; }).join(', ') + '"><circle r="22" cx="30" cy="30" fill="none" stroke="var(--line)" stroke-width="9"/>' + arcs +
+      '<text x="30" y="34" text-anchor="middle">' + pc(g[top]) + '%</text></svg><span class="dleg">' + g.map(function(n, k){ return n ? '<span><i class="' + ['p', 'c', 'a'][k] + '"></i>' + pc(n) + ' % ' + VLAB[k] + '</span>' : ''; }).join('') + '</span></span>';
+  }
   function votes(){
     var V = D.votes, on = C, cols = on.filter(function(c){ return V.groups[c.k]; }), LAB = ['Pour', 'Contre', 'Abstention'], CLS = ['pour', 'contre', 'abst'];
     $('vt-h').innerHTML = '<tr><th scope="col">Scrutin</th>' + cols.map(function(c){ return '<th scope="col"><a class="cl2" href="#fiche-' + c.h + '">' + av(c.k, 40) + '<b>' + esc(c.s) + '</b></a>' + esc(V.groups[c.k]) + '<br>' + esc(V.who[c.k]) + '</th>'; }).join('') + '</tr>';
@@ -1690,7 +1737,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 44px;font-size:14px;color
         var lab = esc(V.groups[c.k]) + ' : ' + g.map(function(n, i){ return n ? n + ' ' + LAB[i].toLowerCase() + (i === 2 && n > 1 ? 's' : '') : ''; }).filter(Boolean).join(', ');
         return '<td><span class="xc" title="' + lab + '" aria-label="' + lab + '"><i class="xd ' + (top < 0 ? 's' : ['p', 'c', 'a'][top]) + '"></i></span></td>'; }).join('') + '</tr>'; }).join('') + '</tbody>';
     $('vt-b').innerHTML = V.list.map(function(v){
-      return '<tr id="sc-' + v.n + '"><th scope="row"><b>' + esc(v.h) + '</b><span>' + esc(v.x) + '</span><span>' + frDate(v.d) + ' · <a href="' + esc(v.u) + '" rel="noopener">scrutin n° ' + v.n + '</a>' + (v.a ? ' · <a href="' + esc(v.a) + '" rel="noopener">texte</a>' : '') + '</span><span>' + esc(v.r) + '</span>' + (vres(v.r) ? vbar(vres(v.r), ' res') : '') + '</th>' + cols.map(function(c){
+      return '<tr id="sc-' + v.n + '"><th scope="row"><b>' + esc(v.h) + '</b><span>' + esc(v.x) + '</span><span>' + frDate(v.d) + ' · <a href="' + esc(v.u) + '" rel="noopener">scrutin n° ' + v.n + '</a>' + (v.a ? ' · <a href="' + esc(v.a) + '" rel="noopener">texte</a>' : '') + '</span><span>' + esc(v.r) + '</span>' + (vres(v.r) ? hemi(vres(v.r), cols.filter(function(c){ return v.g[c.k]; }).map(function(c){ return { k: c.k, n: V.groups[c.k], s: c.s, g: v.g[c.k] }; }), 'autres groupes') : '') + '</th>' + cols.map(function(c){
         var g = v.g[c.k], max = Math.max.apply(null, g), top = g.filter(function(n){ return n === max; }).length > 1 ? -1 : g.indexOf(max);
         var parts = g.map(function(n, i){ return n ? n + ' ' + LAB[i].toLowerCase() + (i === 2 && n > 1 ? 's' : '') : ''; }).filter(Boolean).join(', ');
         return '<td><span class="pos ' + (top < 0 ? 'part' : CLS[top]) + '">' + (top < 0 ? 'Partagé' : LAB[top]) + '</span>' + vbar(g) + '<small>' + parts + '</small>' + (v.p && v.p[c.k] ? '<em>Vote personnel : ' + esc(v.p[c.k]) + '</em>' : '') + '</td>';
@@ -1701,8 +1748,8 @@ footer{border-top:1px solid var(--line);padding:22px 0 44px;font-size:14px;color
     $('vo-b').innerHTML = own.map(function(v){
       var c = on.filter(function(k){ return k.k === v.c; })[0], g = v.g, max = Math.max.apply(null, g), top = g.indexOf(max);
       var parts = g.map(function(n, i){ return n ? n + ' ' + LAB[i].toLowerCase() + (i === 2 && n > 1 ? 's' : '') : ''; }).filter(Boolean).join(', ');
-      return '<tr><th scope="row"><i>' + av(c.k, 28) + esc(c.s) + ' · ' + esc(v.w) + '</i><b>' + esc(v.h) + '</b><span>' + esc(v.x) + '</span><span>' + frDate(v.d) + ' · <a href="' + esc(v.u) + '" rel="noopener">' + esc(v.l) + '</a>' + (v.u2 ? ' · <a href="' + esc(v.u2) + '" rel="noopener">' + esc(v.l2) + '</a>' : '') + '</span><span>' + esc(v.r) + '</span>' + (vres(v.r) ? vbar(vres(v.r), ' res') : '') + '</th>' +
-        '<td><span class="pos ' + CLS[top] + '">' + LAB[top] + '</span>' + vbar(g) + '<small><b>' + esc(v.gn) + '</b>' + parts + '</small></td>' +
+      return '<tr><th scope="row"><i>' + av(c.k, 28) + esc(c.s) + ' · ' + esc(v.w) + '</i><b>' + esc(v.h) + '</b><span>' + esc(v.x) + '</span><span>' + frDate(v.d) + ' · <a href="' + esc(v.u) + '" rel="noopener">' + esc(v.l) + '</a>' + (v.u2 ? ' · <a href="' + esc(v.u2) + '" rel="noopener">' + esc(v.l2) + '</a>' : '') + '</span><span>' + esc(v.r) + '</span>' + (vres(v.r) ? hemi(vres(v.r), [{ k: v.c, n: v.gn, s: v.gn, g: g }], 'autres groupes') : '') + '</th>' +
+        '<td><span class="pos ' + CLS[top] + '">' + LAB[top] + '</span>' + donut(g) + '<small><b>' + esc(v.gn) + '</b>' + parts + '</small></td>' +
         '<td>' + (v.p ? '<span class="pos ' + CLS[LAB.indexOf(v.p)] + '">' + v.p + '</span>' : '<span class="pos part">Pas de vote</span>') + (v.px ? '<small>' + esc(v.px) + '</small>' : '') + '</td></tr>';
     }).join('');
     $('vt-n').innerHTML = V.notes.map(function(n){ return '<p>' + esc(n.x) + (n.u ? ' <a href="' + esc(n.u) + '" rel="noopener">' + esc(n.l) + '</a>' : '') + '</p>'; }).join('');
