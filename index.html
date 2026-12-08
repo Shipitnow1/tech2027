@@ -1339,7 +1339,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 44px;font-size:14px;color
     var h = '<nav class="fnav" aria-label="Changer de candidat"><a class="back" href="#tout">Tous les candidats</a><div class="scroll">' + C.map(function(x){ return '<a class="chip" href="#fiche-' + x.h + '"' + (x.k === k ? ' aria-current="page"' : '') + '>' + av(x.k, 28) + esc(x.s) + '</a>'; }).join('') + '</div></nav>' +
       '<header class="fhead">' + av(k, 96) + '<div><h2>' + esc(c.n) + '</h2><p>' + esc(c.p) + '</p><p class="fstat">' + ms.length + ' mesures relevées : ' + n.A + ' lues dans une source du candidat, ' + n.D + ' dites en débat, ' + n.B + ' rapportées par la presse.' +
       (n.D ? '' : ' Absent du débat IA de BFMTV du 4 décembre 2026.') + '</p>' + obar(n) + '</div></header>' +
-      '<aside class="fteam"><div><b>Vous faites partie de l\'équipe ' + esc(deNom(c.n)) + ' ?</b><span>Proposez une correction ou un ajout, avec sa source publique.</span></div><button type="button" class="btn team" data-c="' + k + '">Proposer une modification</button></aside>';
+      (DL || PUB ? '<div class="tact fimg"><button type="button" class="btn dl" data-img="c:' + k + '">Image à partager</button></div>' : '') + '<aside class="fteam"><div><b>Vous faites partie de l\'équipe ' + esc(deNom(c.n)) + ' ?</b><span>Proposez une correction ou un ajout, avec sa source publique.</span></div><button type="button" class="btn team" data-c="' + k + '">Proposer une modification</button></aside>';
     h += '<h3 class="fh">Ses mesures, sujet par sujet</h3><p class="fsub">Cliquez une ligne pour voir sa source. Une rubrique vide veut dire que les sources consultées n\'en parlent pas.</p><div class="fprof">' + T.map(function(t){
       var k2 = ms.filter(function(o){ return o.m.t === t.k; }).length;
       return '<button type="button" class="fp" data-ft="' + t.k + '" aria-label="' + esc(t.n + ' : ' + k2 + ' ligne' + (k2 > 1 ? 's' : '')) + '">' + ICON[t.k] + '<span>' + SHORT[t.k] + '</span><b>' + k2 + '</b><span class="fpd">' + new Array(k2 + 1).join('<i></i>') + '</span></button>'; }).join('') + '</div>' + T.map(function(t){
@@ -1380,8 +1380,9 @@ footer{border-top:1px solid var(--line);padding:22px 0 44px;font-size:14px;color
     '<article class="tile"><strong>' + F.eu.length + ' sur ' + C.length + '</strong><p>veulent une préférence européenne dans les achats publics.</p><dl><div><dt>Qui</dt><dd>' + monos(F.eu, 'etat') + '</dd></div></dl><small>Détail et sources dans « Je vends à l\'État ».</small></article>';
   $('rep').addEventListener('click', function(e){ var b = e.target.closest('button.avb'); if (b) pick(b.dataset.c, b.dataset.t, true); });
   /* Chiffres côte à côte : un graphique seulement si au moins trois lignes portent encore le chiffre cité */
+  var DL = null, PUB = !(window.claude && window.claude.use);
   function figs(){
-    return (D.figs || []).map(function(f){
+    return (D.figs || []).map(function(f, fi){
       var pts = f.pts.filter(function(p){ var i = MID[p.id]; return i !== undefined && D.measures[i].x.indexOf(p.m) >= 0; });
       if (pts.length < 3) return '';
       var max = f.max || Math.max.apply(null, pts.map(function(p){ return p.v; })), has = {}, byC = {}, ticks = '';
@@ -1390,7 +1391,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 44px;font-size:14px;color
       none.forEach(function(n){ has[n.c] = 1; });
       var rest = C.filter(function(c){ return !has[c.k]; });
       for (var k = 0; k <= 5; k++) ticks += '<i style="left:' + (k * 20) + '%"><b>' + String(Math.round(k * max / 5 * 10) / 10).replace('.', ',') + '</b></i>';
-      return '<article class="tile fig"><h3>' + esc(f.h) + '</h3><p class="fign">' + esc(f.n) + '</p><div class="figb"><div class="figg" aria-hidden="true">' + ticks + '</div>' +
+      return '<article class="tile fig"><h3>' + esc(f.h) + '</h3>' + (DL || PUB ? '<div class="tact"><button type="button" class="btn dl" data-img="fig:' + fi + '">Image à partager</button></div>' : '') + '<p class="fign">' + esc(f.n) + '</p><div class="figb"><div class="figg" aria-hidden="true">' + ticks + '</div>' +
         C.filter(function(c){ return byC[c.k]; }).map(function(c){
           var p = byC[c.k], m = D.measures[MID[p.id]], pc = Math.min(100, 100 * p.v / max).toFixed(1), lab = p.l || (String(p.v).replace('.', ',') + ' ' + f.u);
           return '<details class="fg"><summary aria-label="' + esc(c.n + ' : ' + lab) + '"><span class="fgn">' + esc(c.s) + '</span><span class="fgt"><i class="fgs" style="width:' + pc + '%"></i><span class="fgd" style="left:' + pc + '%">' + av(c.k, 30) + '<b>' + esc(lab) + '</b></span></span></summary><div class="fgx"><p>' + esc(m.x) + '</p>' + (p.x ? '<p>' + esc(p.x) + '</p>' : '') +
@@ -1408,13 +1409,14 @@ footer{border-top:1px solid var(--line);padding:22px 0 44px;font-size:14px;color
     }).filter(function(o){ return Object.keys(o.cells).length >= 2; });
     if (!Q.length) return '';
     var LAB = { '+': ['pour', 'Pour'], '-': ['contre', 'Contre'] };
-    return '<article class="tile pcr" id="pcr"><h3>Pour, contre ou pas de ligne</h3><p class="fign">Sept questions nettes, et la position de chaque candidat telle que l\'écrit une de ses lignes. « Pas de ligne » veut dire que les sources consultées n\'en parlent pas. Cliquez une case pour lire la ligne et sa source.</p>' +
+    return '<article class="tile pcr" id="pcr"><h3>Pour, contre ou pas de ligne</h3>' + (DL || PUB ? '<div class="tact"><button type="button" class="btn dl" data-img="pcr">Image à partager</button></div>' : '') + '<p class="fign">Sept questions nettes, et la position de chaque candidat telle que l\'écrit une de ses lignes. « Pas de ligne » veut dire que les sources consultées n\'en parlent pas. Cliquez une case pour lire la ligne et sa source.</p>' +
       '<div class="pcrw"><table class="pcrt"><thead><tr><th scope="col"><span class="sr">Question</span></th>' + C.map(function(c){ return '<th scope="col">' + av(c.k, 30) + '<span>' + esc(c.s) + '</span></th>'; }).join('') + '</tr></thead><tbody>' +
       Q.map(function(o, qi){ return '<tr><th scope="row">' + esc(o.q.h) + '</th>' + C.map(function(c){ var x = o.cells[c.k];
         return '<td>' + (x ? '<button type="button" class="pcb" data-q="' + qi + '" data-c="' + c.k + '" aria-label="' + esc(o.q.h + ', ' + c.n + ' : ' + LAB[x.p][1]) + '"><span class="pos ' + LAB[x.p][0] + '">' + LAB[x.p][1] + '</span></button>' : '<span class="pcn" title="Pas de ligne dans les sources consultées">—</span>') + '</td>'; }).join('') + '</tr>'; }).join('') +
       '</tbody></table></div><div class="pcrx" id="pcrx" hidden></div></article>';
   }
   $('rep').insertAdjacentHTML('beforeend', pcr());
+  $('rep').addEventListener('click', function(e){ var b = e.target.closest('.btn.dl'); if (b) shareImg(b.dataset.img, b); });
   (function(){
     var box = $('pcr'); if (!box) return;
     var Q = (D.pcr || []).filter(function(q){ var n = {}; q.pts.forEach(function(p){ var i = MID[p.id]; if (i !== undefined) n[D.measures[i].c] = 1; }); return Object.keys(n).length >= 2; });
@@ -1523,28 +1525,38 @@ footer{border-top:1px solid var(--line);padding:22px 0 44px;font-size:14px;color
   $('fiche').addEventListener('click', rowClick);
 
   /* Image à partager : une comparaison par sujet, 1080 × 1350 */
-  var DL = null, PUB = !(window.claude && window.claude.use);
   function wrap(x, text, maxW){ var out = [], cur = ''; text.split(' ').forEach(function(w){ var t = cur ? cur + ' ' + w : w; if (cur && x.measureText(t).width > maxW) { out.push(cur); cur = w; } else cur = t; }); if (cur) out.push(cur); return out; }
   function drawShare(tk){
     var t = T.filter(function(o){ return o.k === tk; })[0], cands = onList();
+    return drawCard({ title: t.n, sub: cands.length === 1 ? 'Ce que propose ' + cands[0].n : 'Ce que proposent ' + cands.length + ' candidats',
+      blocks: cands.map(function(c){ return { k: c.k, col: c.col, m: c.m, n: c.n, ms: D.measures.filter(function(m){ return m.c === c.k && m.t === tk; }).map(function(m){ return m.x; }) }; }) });
+  }
+  function drawCand(k){
+    var c = by[k];
+    return drawCard({ title: c.n, sub: c.p + ' · ses mesures pour les startups, sujet par sujet', head: k, per: [1],
+      blocks: T.map(function(t){ var ms = D.measures.filter(function(m){ return m.c === k && m.t === t.k; }); return { k: null, col: c.col, m: String(ms.length), n: t.n, ms: ms.map(function(m){ return m.x; }) }; }) });
+  }
+  function drawCard(o){
+    var cands = o.blocks;
     var W = 1080, H = 1350, P = 72, COL = 112, cv = document.createElement('canvas'); cv.width = W; cv.height = H;
     var x = cv.getContext('2d'), DISP = '"Bricolage Grotesque", system-ui, sans-serif', BODY = '"Instrument Sans", system-ui, sans-serif', MONO = '"DM Mono", ui-monospace, monospace';
     x.fillStyle = '#0C0F14'; x.fillRect(0, 0, W, H);
     ['#1F3BFF', '#F5F6F8', '#E03A3E'].forEach(function(c, i){ x.fillStyle = c; x.fillRect(i * W / 3, 0, W / 3 + 1, 10); });
     x.textBaseline = 'alphabetic'; x.fillStyle = '#9AA3B2'; x.font = '500 20px ' + MONO;
-    x.fillText('COMPARATEUR TECH 2027', P, 74); x.textAlign = 'right'; x.fillText('PRÉSIDENTIELLE 2027', W - P, 74); x.textAlign = 'left';
+    x.fillText('TECH2027.FR', P, 74); x.textAlign = 'right'; x.fillText('PRÉSIDENTIELLE 2027', W - P, 74); x.textAlign = 'left';
     x.fillStyle = '#F5F6F8'; x.font = '800 76px ' + DISP; var y = 172;
-    wrap(x, t.n, W - 2 * P).forEach(function(l){ x.fillText(l, P, y); y += 80; });
+    if (o.head && PIC[o.head] && PIC[o.head].complete && PIC[o.head].naturalWidth) { var hr = 58; x.save(); x.beginPath(); x.arc(W - P - hr, y - 26, hr, 0, 6.2832); x.clip(); x.drawImage(PIC[o.head], W - P - 2 * hr, y - 26 - hr, 2 * hr, 2 * hr); x.restore(); }
+    wrap(x, o.title, W - 2 * P - (o.head ? 150 : 0)).forEach(function(l){ x.fillText(l, P, y); y += 80; });
     x.fillStyle = '#9DACFF'; x.font = '500 28px ' + BODY;
-    x.fillText(cands.length === 1 ? 'Ce que propose ' + cands[0].n : 'Ce que proposent ' + cands.length + ' candidats', P, y - 22);
+    x.fillText(o.sub, P, y - 22);
     y += 14; x.fillStyle = '#2B323E'; x.fillRect(P, y, W - 2 * P, 2); y += 40;
     var room = H - 118 - y;
     function plan(s, maxPer){
       var txt = 25 * s, lh = txt * 1.36, total = 0;
       x.font = '400 ' + txt + 'px ' + BODY;
       var blocks = cands.map(function(c){
-        var ms = D.measures.filter(function(m){ return m.c === c.k && m.t === tk; }), lines = [], rest = ms.length - Math.min(ms.length, maxPer);
-        ms.slice(0, maxPer).forEach(function(m, i){ if (i) lines.push(null); wrap(x, m.x, W - 2 * P - COL).forEach(function(l){ lines.push(l); }); });
+        var ms = c.ms, lines = [], rest = ms.length - Math.min(ms.length, maxPer);
+        ms.slice(0, maxPer).forEach(function(m, i){ if (i) lines.push(null); wrap(x, m, W - 2 * P - COL).forEach(function(l){ lines.push(l); }); });
         var extra = !ms.length ? 'Rien relevé dans les sources consultées.' : (rest > 0 ? '+ ' + rest + ' autre' + (rest > 1 ? 's' : '') + ' mesure' + (rest > 1 ? 's' : '') + ' sur le site' : '');
         var h = Math.max(84, 30 * s * 1.35 + lines.reduce(function(a, l){ return a + (l === null ? lh * .4 : lh); }, 0) + (extra ? lh : 0) + 24 * s);
         total += h; return { c: c, lines: lines, extra: extra, h: h };
@@ -1552,7 +1564,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 44px;font-size:14px;color
       return { s: s, txt: txt, lh: lh, blocks: blocks, total: total };
     }
     var best = null;
-    [99, 2, 1].some(function(mp){ return [1, .92, .85, .78, .72, .66, .6].some(function(s){ var p = plan(s, mp); if (p.total <= room) { best = p; return true; } best = p; return false; }); });
+    (o.per || [99, 2, 1]).some(function(mp){ return [1, .92, .85, .78, .72, .66, .6].some(function(s){ var p = plan(s, mp); if (p.total <= room) { best = p; return true; } best = p; return false; }); });
     best.blocks.forEach(function(b){
       if (y + b.h > H - 100) return;
       var s = best.s, nm = 30 * s;
@@ -1560,7 +1572,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 44px;font-size:14px;color
       x.strokeStyle = b.c.col || '#2B323E'; x.lineWidth = 4; x.beginPath(); x.arc(P + 39, cy, R - 2, 0, 6.2832); x.stroke();
       x.fillStyle = '#1B212C'; x.beginPath(); x.arc(P + 39, cy, r, 0, 6.2832); x.fill();
       if (pic && pic.complete && pic.naturalWidth) { x.save(); x.beginPath(); x.arc(P + 39, cy, r, 0, 6.2832); x.clip(); x.drawImage(pic, P + 39 - r, cy - r, 2 * r, 2 * r); x.restore(); }
-      else { x.fillStyle = '#9DACFF'; x.font = '500 ' + Math.max(14, r * .5) + 'px ' + MONO; x.textAlign = 'center'; x.fillText(b.c.m, P + 39, cy + 6); x.textAlign = 'left'; }
+      else { x.fillStyle = '#9DACFF'; x.font = (b.c.k ? '500 ' + Math.max(14, r * .5) : '600 30') + 'px ' + MONO; x.textAlign = 'center'; x.fillText(b.c.m, P + 39, cy + (b.c.k ? 6 : 10)); x.textAlign = 'left'; }
       x.fillStyle = '#F5F6F8'; x.font = '600 ' + nm + 'px ' + BODY; x.fillText(b.c.n, P + COL, y + nm);
       var yy = y + nm * 1.35 + best.txt; x.font = '400 ' + best.txt + 'px ' + BODY; x.fillStyle = '#D5D9E0';
       b.lines.forEach(function(l){ if (l === null) { yy += best.lh * .4; return; } x.fillText(l, P + COL, yy); yy += best.lh; });
@@ -1572,11 +1584,74 @@ footer{border-top:1px solid var(--line);padding:22px 0 44px;font-size:14px;color
     x.fillText('Vérifié le ' + frDate(D.verified) + ' · sources sur le site · aucune consigne de vote', P, H - 56);
     return cv;
   }
+  function cardFrame(title, sub){
+    var W = 1080, H = 1350, P = 72, cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+    var x = cv.getContext('2d'), DISP = '"Bricolage Grotesque", system-ui, sans-serif', BODY = '"Instrument Sans", system-ui, sans-serif', MONO = '"DM Mono", ui-monospace, monospace';
+    x.fillStyle = '#0C0F14'; x.fillRect(0, 0, W, H);
+    ['#1F3BFF', '#F5F6F8', '#E03A3E'].forEach(function(c, i){ x.fillStyle = c; x.fillRect(i * W / 3, 0, W / 3 + 1, 10); });
+    x.textBaseline = 'alphabetic'; x.fillStyle = '#9AA3B2'; x.font = '500 20px ' + MONO;
+    x.fillText('TECH2027.FR', P, 74); x.textAlign = 'right'; x.fillText('PRÉSIDENTIELLE 2027', W - P, 74); x.textAlign = 'left';
+    x.fillStyle = '#F5F6F8'; x.font = '800 64px ' + DISP; var y = 160;
+    wrap(x, title, W - 2 * P).forEach(function(l){ x.fillText(l, P, y); y += 70; });
+    x.fillStyle = '#9DACFF'; x.font = '500 26px ' + BODY;
+    wrap(x, sub, W - 2 * P).forEach(function(l){ x.fillText(l, P, y - 14); y += 34; });
+    y += 4; x.fillStyle = '#2B323E'; x.fillRect(P, y, W - 2 * P, 2); y += 36;
+    function foot(){ x.fillStyle = '#2B323E'; x.fillRect(P, H - 96, W - 2 * P, 2); x.fillStyle = '#9AA3B2'; x.font = '400 19px ' + MONO;
+      x.fillText('Vérifié le ' + frDate(D.verified) + ' · sources sur le site · aucune consigne de vote', P, H - 56); }
+    function face(k, cx, cy, r){
+      var c = by[k], pic = PIC[k]; x.strokeStyle = c.col || '#2B323E'; x.lineWidth = 3; x.beginPath(); x.arc(cx, cy, r + 3, 0, 6.2832); x.stroke();
+      x.fillStyle = '#1B212C'; x.beginPath(); x.arc(cx, cy, r, 0, 6.2832); x.fill();
+      if (pic && pic.complete && pic.naturalWidth) { x.save(); x.beginPath(); x.arc(cx, cy, r, 0, 6.2832); x.clip(); x.drawImage(pic, cx - r, cy - r, 2 * r, 2 * r); x.restore(); }
+      else { x.fillStyle = '#9DACFF'; x.font = '500 ' + Math.round(r * .6) + 'px ' + MONO; x.textAlign = 'center'; x.fillText(c.m, cx, cy + r * .22); x.textAlign = 'left'; }
+    }
+    return { cv: cv, x: x, W: W, H: H, P: P, y: y, BODY: BODY, MONO: MONO, DISP: DISP, foot: foot, face: face };
+  }
+  function drawPcr(){
+    var Q = (D.pcr || []).map(function(q){ var cells = {}; q.pts.forEach(function(p){ var i = MID[p.id]; if (i !== undefined && !cells[D.measures[i].c]) cells[D.measures[i].c] = p.p; }); return { h: q.h, cells: cells }; })
+      .filter(function(o){ return Object.keys(o.cells).length >= 2; });
+    var f = cardFrame('Pour, contre ou pas de ligne', 'La position de chaque candidat telle que l’écrit une de ses lignes'), x = f.x, P = f.P, W = f.W, y = f.y;
+    var QW = 320, CW = (W - 2 * P - QW) / C.length;
+    C.forEach(function(c, i){ var cx = P + QW + CW * i + CW / 2; f.face(c.k, cx, y + 30, 28); x.fillStyle = '#D5D9E0'; x.font = '500 14px ' + f.BODY; x.textAlign = 'center'; x.fillText(c.s, cx, y + 84); x.textAlign = 'left'; });
+    y += 110;
+    var room = f.H - 120 - y, rh = Math.min(140, room / Math.max(1, Q.length));
+    Q.forEach(function(o){
+      x.fillStyle = '#2B323E'; x.fillRect(P, y, W - 2 * P, 1);
+      x.fillStyle = '#F5F6F8'; x.font = '500 23px ' + f.BODY; var ls = wrap(x, o.h, QW - 24), ty = y + rh / 2 - (ls.length - 1) * 15 + 8;
+      ls.forEach(function(l){ x.fillText(l, P, ty); ty += 30; });
+      C.forEach(function(c, i){ var cx = P + QW + CW * i + CW / 2, cy = y + rh / 2, v = o.cells[c.k];
+        if (!v) { x.fillStyle = '#5A6372'; x.font = '500 26px ' + f.MONO; x.textAlign = 'center'; x.fillText('—', cx, cy + 9); x.textAlign = 'left'; return; }
+        var col = v === '+' ? '#6F86FF' : '#D9772E', lab = v === '+' ? 'Pour' : 'Contre', bw = CW - 12, bh = 40;
+        x.fillStyle = col; x.beginPath(); if (x.roundRect) x.roundRect(cx - bw / 2, cy - bh / 2, bw, bh, 20); else x.rect(cx - bw / 2, cy - bh / 2, bw, bh); x.fill();
+        x.fillStyle = '#0C0F14'; x.font = '600 18px ' + f.BODY; x.textAlign = 'center'; x.fillText(lab, cx, cy + 6); x.textAlign = 'left'; });
+      y += rh;
+    });
+    f.foot(); return f.cv;
+  }
+  function drawFig(n){
+    var fg = (D.figs || [])[n]; if (!fg) return null;
+    var pts = fg.pts.filter(function(p){ var i = MID[p.id]; return i !== undefined && D.measures[i].x.indexOf(p.m) >= 0; });
+    var max = fg.max || Math.max.apply(null, pts.map(function(p){ return p.v; })), byC = {}; pts.forEach(function(p){ byC[D.measures[MID[p.id]].c] = p; });
+    var f = cardFrame(fg.h, fg.n), x = f.x, P = f.P, W = f.W, y = f.y + 10, NW = 250, BW = W - 2 * P - NW - 40;
+    var rows = C.filter(function(c){ return byC[c.k]; });
+    rows.forEach(function(c){
+      var p = byC[c.k], lab = p.l || (String(p.v).replace('.', ',') + ' ' + fg.u), w = Math.max(6, BW * Math.min(1, p.v / max));
+      f.face(c.k, P + 30, y + 30, 28); x.fillStyle = '#F5F6F8'; x.font = '600 26px ' + f.BODY; x.fillText(c.s, P + 76, y + 40);
+      x.fillStyle = '#1B212C'; x.fillRect(P + NW, y + 14, BW, 32); x.fillStyle = '#6F86FF'; x.fillRect(P + NW, y + 14, w, 32);
+      x.fillStyle = '#F5F6F8'; x.font = '600 24px ' + f.BODY; var tw = x.measureText(lab).width;
+      if (P + NW + w + 14 + tw <= W - P) x.fillText(lab, P + NW + w + 14, y + 40); else { x.fillStyle = '#0C0F14'; x.textAlign = 'right'; x.fillText(lab, P + NW + w - 12, y + 40); x.textAlign = 'left'; }
+      y += 104;
+    });
+    var none = C.filter(function(c){ return !byC[c.k]; }).map(function(c){ return c.s; });
+    if (none.length) { y += 10; x.fillStyle = '#9AA3B2'; x.font = '400 22px ' + f.BODY; wrap(x, 'Sans chiffre ou sans ligne sur ce sujet : ' + none.join(', ') + '.', W - 2 * P).forEach(function(l){ x.fillText(l, P, y); y += 30; }); }
+    f.foot(); return f.cv;
+  }
   function shareImg(tk, b){
     var need = ['800 76px "Bricolage Grotesque"', '400 25px "Instrument Sans"', '600 30px "Instrument Sans"', '500 20px "DM Mono"'];
     var fonts = document.fonts && document.fonts.load ? Promise.all(need.map(function(f){ return document.fonts.load(f); })).catch(function(){}) : Promise.resolve();
-    fonts.then(function(){ return new Promise(function(res){ drawShare(tk).toBlob(res, 'image/png'); }); })
-      .then(function(blob){ var name = 'presidentielle-tech-2027-' + SLUG[tk] + '.png'; if (DL) return DL.save({ filename: name, data: blob }); var u = URL.createObjectURL(blob), a = document.createElement('a'); a.href = u; a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function(){ URL.revokeObjectURL(u); }, 4000); })
+    var draw = function(){ if (tk.indexOf('c:') === 0) return drawCand(tk.slice(2)); if (tk === 'pcr') return drawPcr(); if (tk.indexOf('fig:') === 0) return drawFig(+tk.slice(4)); return drawShare(tk); };
+    var slug = tk.indexOf('c:') === 0 ? by[tk.slice(2)].h : tk === 'pcr' ? 'pour-contre' : tk.indexOf('fig:') === 0 ? 'chiffres-' + (+tk.slice(4) + 1) : SLUG[tk];
+    fonts.then(function(){ return new Promise(function(res){ draw().toBlob(res, 'image/png'); }); })
+      .then(function(blob){ var name = 'presidentielle-tech-2027-' + slug + '.png'; if (DL) return DL.save({ filename: name, data: blob }); var u = URL.createObjectURL(blob), a = document.createElement('a'); a.href = u; a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function(){ URL.revokeObjectURL(u); }, 4000); })
       .then(function(){ flash(b, 'Image enregistrée'); }, function(err){ if (!err || err.code !== 'declined') flash(b, 'Enregistrement impossible ici'); });
   }
   if (window.claude && window.claude.use) { try { window.claude.use('downloads').then(function(d){ DL = d || null; if (DL) results(); }, function(){}); } catch (err) {} }
