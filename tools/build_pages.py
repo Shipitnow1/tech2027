@@ -12,7 +12,11 @@ en = open(en_path, encoding='utf-8').read() if os.path.exists(en_path) else None
 D = data(fr)
 for c in D['candidates']: c['s'] = ' '.join(c['n'].split(' ')[1:])
 cands = [(slug(c['s']), c) for c in D['candidates']]
-PAGES = [('votes', 'votes', ("Ce que leurs groupes ont voté", "Les votes, à l'Assemblée nationale et dans leur propre assemblée, des groupes des sept candidats sur la fiscalité, la recherche et l'innovation."),
+PAGES = [('explorer', 'explorer', ("Explorer les mesures", "Toutes les mesures des sept candidats, à filtrer par profil, sujet, candidat ou type de source, chacune avec sa source."),
+                            ("Explore the measures", "All the measures of the seven candidates, to filter by profile, topic, candidate or source type, each with its source.")),
+         ('comparer', 'comparer', ("Comparer les candidats", "Les mesures des candidats côte à côte, sujet par sujet, telles qu'ils les ont écrites ou dites."),
+                            ("Compare the candidates", "The candidates' measures side by side, topic by topic, as they wrote or said them.")),
+         ('votes', 'votes', ("Ce que leurs groupes ont voté", "Les votes, à l'Assemblée nationale et dans leur propre assemblée, des groupes des sept candidats sur la fiscalité, la recherche et l'innovation."),
                             ("What their groups voted", "How the seven candidates' groups voted on tax, research and innovation, in the National Assembly and in their own assembly.")),
          ('ecosysteme', 'ecosysteme', ("Ce que demande l'écosystème tech", "Les propositions de France Digitale, France Invest, Numeum et CroissancePlus, et ce qu'en disent les sept candidats."),
                             ("What the tech ecosystem asks for", "The proposals of France Digitale, France Invest, Numeum and CroissancePlus, and what the seven candidates say about them.")),

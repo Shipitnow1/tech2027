@@ -119,6 +119,22 @@
   [
    "days > 0 ? days : (days === 0 ? 'Jour J' : 'J+' + (-days))",
    "days > 0 ? days : (days === 0 ? 'Today' : 'D+' + (-days))"
+  ],
+  [
+   "esc(c.n + ' : ' + lab.toLowerCase())",
+   "esc(c.n + ': ' + lab.toLowerCase())"
+  ],
+  [
+   "esc(c.n + ' : ' + lab.toLowerCase() + '. Lire sa ligne')",
+   "esc(c.n + ': ' + lab.toLowerCase() + '. Lire sa ligne')"
+  ],
+  [
+   "text = by[m.c].n + ' : ' + m.x;\n    var manual",
+   "text = by[m.c].n + ': ' + m.x;\n    var manual"
+  ],
+  [
+   "cnt.textContent.replace(/ sur .*/, '')",
+   "cnt.textContent.replace(/ of .*/, '')"
   ]
  ],
  "markup": [
@@ -129,6 +145,10 @@
   [
    "<meta property=\"og:image\" content=\"https://tech2027.fr/img/og.png\">",
    "<meta property=\"og:image\" content=\"https://tech2027.fr/img/og-en.png\">"
+  ],
+  [
+   "<span><i class=\"bfull\">Présidentielle </i>Tech 2027</span>",
+   "<span><i class=\"bfull\">Presidential </i>Tech 2027</span>"
   ]
  ],
  "data": {

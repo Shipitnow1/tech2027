@@ -194,5 +194,21 @@
  "Cliquez une case ou un sujet pour filtrer, un nom pour ouvrir la fiche.": "Click a cell or a topic to filter, a name to open the profile.",
  "Comment lire": "How to read it",
  "Un point, une mesure sourcée. Les lignes A viennent du candidat, D d'un débat, B de deux médias.": "One dot, one sourced measure. A lines come from the candidate, D from a debate, B from two media outlets.",
- "La méthode": "The method"
+ "La méthode": "The method",
+ "Accueil": "Home",
+ "Explorer": "Explore",
+ "Comparer": "Compare",
+ "Rechercher": "Search",
+ "Présidentielle": "Presidential",
+ "Sept questions, sept candidats": "Seven questions, seven candidates",
+ "La position de chacun, telle que l'écrit une de ses lignes. Touchez un portrait pour lire la ligne et sa source.": "Each candidate's position, as one of their lines states it. Tap a portrait to read the line and its source.",
+ "Image à partager": "Image to share",
+ "Explorer les mesures": "Explore the measures",
+ "Filtrez, lisez, vérifiez la source : chaque ligne s'ouvre avec d'où elle vient.": "Filter, read, check the source: each line opens with where it comes from.",
+ "Sujet : je…": "Topic: I…",
+ "Candidats": "Candidates",
+ "Voir les lignes": "Show the lines",
+ "Comparer côte à côte": "Compare side by side",
+ "Choisissez les candidats et un sujet. Chaque colonne reprend ses lignes, telles quelles ; touchez-en une pour voir sa source.": "Pick the candidates and a topic. Each column lists their lines, as they are; tap one to see its source.",
+ "Échap": "Esc"
 }

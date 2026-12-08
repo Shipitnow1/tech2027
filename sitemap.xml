@@ -2,6 +2,10 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://tech2027.fr/</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://tech2027.fr/en/</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://tech2027.fr/explorer/</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://tech2027.fr/en/explorer/</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://tech2027.fr/comparer/</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://tech2027.fr/en/comparer/</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://tech2027.fr/votes/</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://tech2027.fr/en/votes/</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://tech2027.fr/ecosysteme/</loc><lastmod>2026-12-08</lastmod></url>
