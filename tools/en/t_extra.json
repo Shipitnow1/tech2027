@@ -69,10 +69,6 @@
 "function deNom(n){ return n; }"
 ],
 [
-"'J−' + days : (days === 0 ? 'Jour J' : 'J+' + (-days))",
-"days + ' days' : (days === 0 ? 'Today' : 'D+' + (-days))"
-],
-[
 "'Les ' + D.measures.length + ' lignes du site, tous candidats confondus. Cliquez un sujet pour le filtrer.'",
 "'The ' + D.measures.length + ' lines on the site, all candidates together. Click a topic to filter it.'"
 ],
@@ -119,6 +115,10 @@
 [
 "' pour, ' + g[1] + ' contre, ' + g[2] + ' abstention'",
 "' for, ' + g[1] + ' against, ' + g[2] + ' abstention'"
+],
+[
+"days > 0 ? days : (days === 0 ? 'Jour J' : 'J+' + (-days))",
+"days > 0 ? days : (days === 0 ? 'Today' : 'D+' + (-days))"
 ]
 ],
 "markup": [],

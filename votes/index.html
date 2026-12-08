@@ -112,19 +112,19 @@ h1 em{font-style:normal;color:var(--dot)}
 </style>
 <div class="bar">
   <div class="flag" aria-hidden="true"><i></i><i></i><i></i></div>
-  <div class="wrap barin"><a class="brand" href="#tout">Présidentielle Tech 2027</a><a class="lang" href="/en/votes/" hreflang="en" lang="en" title="English version">EN</a><nav class="tabs" id="tabs" aria-label="Vues"><a href="#tout" data-v="mesures">Mesures</a><a href="#votes" data-v="votes">Votes</a><a href="#ecosysteme" data-v="organisations">Écosystème</a><a href="#methode" data-v="methode">Méthode</a></nav></div>
+  <div class="wrap barin"><a class="brand" href="#tout"><svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#0C0F14"/><rect x="13" y="30" width="10" height="21" rx="3" fill="#1F3BFF"/><rect x="27" y="21" width="10" height="30" rx="3" fill="#F5F6F8"/><rect x="41" y="12" width="10" height="39" rx="3" fill="#E03A3E"/></svg><span>Présidentielle Tech 2027</span></a><a class="lang" href="/en/votes/" hreflang="en" lang="en" title="English version">EN</a><nav class="tabs" id="tabs" aria-label="Vues"><a href="#tout" data-v="mesures">Mesures</a><a href="#votes" data-v="votes">Votes</a><a href="#ecosysteme" data-v="organisations">Écosystème</a><a href="#methode" data-v="methode">Méthode</a></nav></div>
 </div>
 <header class="hero" data-view="mesures">
   <div class="wrap">
     
     <div class="top">
       <div>
-        <h1>Sept candidats.<br>Six sujets.<br><em>Ce que chacun propose à la tech.</em></h1>
+        <h1>Sept candidats.<span class="hfaces" id="hfaces"></span><br>Six sujets.<br><em>Ce que chacun propose à la tech.</em></h1>
         <p class="lede">Fondateurs, salariés de startups, investisseurs : les mesures qui vous concernent, chacune reliée à sa source. Aucune consigne de vote.</p>
         <div class="profs" id="profs" role="group" aria-label="Entrer par profil"></div>
       </div>
       <div class="side">
-        <div class="count-d"><strong id="jj"></strong><span>avant le premier tour, le 18 avril 2027 (<a href="https://www.info.gouv.fr/actualite/election-presidentielle-2027" rel="noopener">info.gouv.fr</a>)</span></div>
+        <div class="count-d"><strong id="jj"></strong><span class="jjl">jours avant le premier tour, le 18 avril 2027 (<a href="https://www.info.gouv.fr/actualite/election-presidentielle-2027" rel="noopener">info.gouv.fr</a>)</span></div>
         <div class="stats"><span><b id="m-count"></b>mesures</span><span><b id="m-src"></b>sources liées</span><span><b id="m-date"></b>dernière vérification</span></div>
       </div>
     </div>
@@ -992,6 +992,34 @@ footer{border-top:1px solid var(--line);padding:22px 0 44px;font-size:14px;color
   .tabs a{text-align:center;font-size:12.5px;padding:10px 4px;border-radius:12px}
   .tabs a[aria-current="page"]{background:rgba(245,246,248,.14);color:#fff}
 }
+
+/* ===== Style 2 : identité, accueil, lecture, mode sombre ===== */
+.brand{display:inline-flex;align-items:center;gap:10px}
+.brand .mark{width:22px;height:22px;flex:none;border-radius:6px;box-shadow:0 0 0 1px rgba(255,255,255,.12)}
+.hfaces{display:inline-flex;vertical-align:middle;margin-left:.35em;transform:translateY(-.08em)}
+.hfaces a{display:block;margin-left:-12px;border-radius:50%;box-shadow:0 0 0 3px var(--hero),0 0 0 5px var(--cc);transition:transform .2s ease;position:relative}
+.hfaces a:first-child{margin-left:0}
+.hfaces a:hover{transform:translateY(-4px);z-index:2}
+.hfaces .av{width:44px;height:44px;display:block}
+@media (max-width:700px){.hfaces{display:flex;margin:12px 0 0 12px;transform:none}.hfaces .av{width:38px;height:38px}}
+.count-d{position:relative;overflow:hidden;background:radial-gradient(120% 120% at 100% 0%,rgba(224,58,62,.22),transparent 55%),var(--hero-2)}
+.count-d strong{font-size:clamp(64px,8vw,104px)}
+.count-d .jjl{font-size:15px;color:var(--hero-ink)}
+.lede{max-width:52ch}
+.m .txt{font-size:16px;line-height:1.45}
+.m summary{transition:background .15s ease}
+.m summary:hover{background:color-mix(in srgb,var(--blue) 6%,transparent)}
+.m[open] > summary{background:color-mix(in srgb,var(--blue) 8%,transparent)}
+.theme[open] > summary.thead{position:sticky;top:calc(var(--barh) + var(--toolh,64px));z-index:4;background:var(--bg);box-shadow:0 1px 0 var(--line)}
+@media (prefers-reduced-motion:no-preference){.m[open] .meta{animation:vin .32s cubic-bezier(.2,.7,.2,1) both}}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .tile,:root:not([data-theme="light"]) .vcard{box-shadow:none;border:1px solid rgba(255,255,255,.08);background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.012)),var(--surface)}
+  :root:not([data-theme="light"]) .fhead{background:radial-gradient(120% 140% at 0% 0%,color-mix(in srgb,var(--cc) 78%,#0C0F14) 0%,color-mix(in srgb,var(--cc) 18%,#0C0F14) 58%,#0C0F14 100%);border:1px solid color-mix(in srgb,var(--cc) 45%,transparent)}
+  :root:not([data-theme="light"]) .fhead::after{opacity:.4}
+  :root:not([data-theme="light"]) .fprof .fp{box-shadow:none;border:1px solid rgba(255,255,255,.08);background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.012)),var(--surface)}
+  :root:not([data-theme="light"]) .fprof .fp:hover{border-color:rgba(255,255,255,.18)}
+  :root:not([data-theme="light"]) .m summary:hover{background:rgba(255,255,255,.04)}
+}
+:root[data-theme="dark"] .tile,:root[data-theme="dark"] .vcard{box-shadow:none;border:1px solid rgba(255,255,255,.08)}
 </style>
 
 <script type="application/json" id="data">
@@ -1358,7 +1386,8 @@ footer{border-top:1px solid var(--line);padding:22px 0 44px;font-size:14px;color
   $('m-src').textContent = Object.keys(used).length;
   $('m-date').textContent = frDate(D.verified, true);
   var now = new Date(), days = Math.round((Date.UTC(2027, 3, 18) - Date.UTC(now.getFullYear(), now.getMonth(), now.getDate())) / 864e5);
-  $('jj').textContent = days > 0 ? 'J−' + days : (days === 0 ? 'Jour J' : 'J+' + (-days));
+  $('jj').textContent = days > 0 ? days : (days === 0 ? 'Jour J' : 'J+' + (-days));
+  $('hfaces').innerHTML = C.map(function(c){ return '<a href="#fiche-' + c.h + '" title="' + esc(c.n) + '" style="--cc:' + (c.col || '#1F3BFF') + '">' + av(c.k, 44) + '</a>'; }).join('');
 
   /* Carte : rendue une fois, seuls les états changent ensuite */
   var n = 0;
@@ -1610,7 +1639,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 44px;font-size:14px;color
     x.fillStyle = '#0C0F14'; x.fillRect(0, 0, W, H);
     ['#1F3BFF', '#F5F6F8', '#E03A3E'].forEach(function(c, i){ x.fillStyle = c; x.fillRect(i * W / 3, 0, W / 3 + 1, 10); });
     x.textBaseline = 'alphabetic'; x.fillStyle = '#9AA3B2'; x.font = '500 20px ' + MONO;
-    x.fillText('TECH2027.FR', P, 74); x.textAlign = 'right'; x.fillText('PRÉSIDENTIELLE 2027', W - P, 74); x.textAlign = 'left';
+    (function(){ var mx = P, my = 50, s = 30 / 64; x.fillStyle = '#1F3BFF'; x.fillRect(mx + 13 * s, my + 30 * s, 10 * s, 21 * s); x.fillStyle = '#F5F6F8'; x.fillRect(mx + 27 * s, my + 21 * s, 10 * s, 30 * s); x.fillStyle = '#E03A3E'; x.fillRect(mx + 41 * s, my + 12 * s, 10 * s, 39 * s); x.fillStyle = '#9AA3B2'; })(); x.fillText('TECH2027.FR', P + 38, 74); x.textAlign = 'right'; x.fillText('PRÉSIDENTIELLE 2027', W - P, 74); x.textAlign = 'left';
     x.fillStyle = '#F5F6F8'; x.font = '800 76px ' + DISP; var y = 172;
     if (o.head && PIC[o.head] && PIC[o.head].complete && PIC[o.head].naturalWidth) { var hr = 58; x.save(); x.beginPath(); x.arc(W - P - hr, y - 26, hr, 0, 6.2832); x.clip(); x.drawImage(PIC[o.head], W - P - 2 * hr, y - 26 - hr, 2 * hr, 2 * hr); x.restore(); }
     wrap(x, o.title, W - 2 * P - (o.head ? 150 : 0)).forEach(function(l){ x.fillText(l, P, y); y += 80; });
@@ -1657,7 +1686,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 44px;font-size:14px;color
     x.fillStyle = '#0C0F14'; x.fillRect(0, 0, W, H);
     ['#1F3BFF', '#F5F6F8', '#E03A3E'].forEach(function(c, i){ x.fillStyle = c; x.fillRect(i * W / 3, 0, W / 3 + 1, 10); });
     x.textBaseline = 'alphabetic'; x.fillStyle = '#9AA3B2'; x.font = '500 20px ' + MONO;
-    x.fillText('TECH2027.FR', P, 74); x.textAlign = 'right'; x.fillText('PRÉSIDENTIELLE 2027', W - P, 74); x.textAlign = 'left';
+    (function(){ var mx = P, my = 50, s = 30 / 64; x.fillStyle = '#1F3BFF'; x.fillRect(mx + 13 * s, my + 30 * s, 10 * s, 21 * s); x.fillStyle = '#F5F6F8'; x.fillRect(mx + 27 * s, my + 21 * s, 10 * s, 30 * s); x.fillStyle = '#E03A3E'; x.fillRect(mx + 41 * s, my + 12 * s, 10 * s, 39 * s); x.fillStyle = '#9AA3B2'; })(); x.fillText('TECH2027.FR', P + 38, 74); x.textAlign = 'right'; x.fillText('PRÉSIDENTIELLE 2027', W - P, 74); x.textAlign = 'left';
     x.fillStyle = '#F5F6F8'; x.font = '800 64px ' + DISP; var y = 160;
     wrap(x, title, W - 2 * P).forEach(function(l){ x.fillText(l, P, y); y += 70; });
     x.fillStyle = '#9DACFF'; x.font = '500 26px ' + BODY;
@@ -2125,6 +2154,10 @@ footer{border-top:1px solid var(--line);padding:22px 0 44px;font-size:14px;color
     function arm(){ document.querySelectorAll('.tile, .vcard, .fd .fdcol, .xs, .mb, .ftheme').forEach(function(el){ if (el.dataset.rv) return; el.dataset.rv = 1; var r = el.getBoundingClientRect(); if (r.top < innerHeight) return; el.classList.add('rv'); io.observe(el); }); }
     arm(); window.addEventListener('hashchange', function(){ setTimeout(arm, 60); });
   })();
+</script>
+
+<script>
+  (function(){ var tl = document.querySelector('.tool'); if (!tl || !('ResizeObserver' in window)) return; new ResizeObserver(function(){ document.documentElement.style.setProperty('--toolh', tl.offsetHeight + 'px'); }).observe(tl); })();
 </script>
 </body>
 </html>
