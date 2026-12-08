@@ -720,9 +720,10 @@ footer{border-top:1px solid var(--line);padding:22px 0 44px;font-size:14px;color
     <h3>Propriété intellectuelle</h3>
     <p>Les textes, la mise en forme et les graphiques du site sont de l'éditeur, sauf mention contraire. Les extraits de programmes, de débats et d'articles sont de courtes citations, accompagnées de leur source. Les noms et logos des organisations citées appartiennent à leurs titulaires : ils servent seulement à identifier ces organisations et ne signifient pas qu'elles soutiennent le site. Les portraits des candidats appartiennent à leurs auteurs. Un titulaire de droits qui s'oppose à une utilisation peut écrire à <a href="mailto:tech2027@maximeparadis.com">tech2027@maximeparadis.com</a> : l'élément sera retiré.</p>
     <h3>Données personnelles</h3>
-    <p>Le site ne demande aucun compte, ne dépose aucun cookie, n'utilise aucun outil de mesure d'audience et n'enregistre rien dans votre navigateur.</p>
+    <p>Le site ne demande aucun compte, ne dépose aucun cookie et n'enregistre rien dans votre navigateur.</p>
+    <p>La fréquentation est mesurée par GoatCounter, un outil sans cookie ni identifiant. À chaque page vue, il reçoit l'adresse de la page, le site d'où vous venez, la taille de l'écran, le navigateur et votre adresse IP, qu'il ne conserve pas : il n'en garde qu'une localisation approximative. Aucune donnée ne permet de vous reconnaître d'une visite à l'autre. Seul l'éditeur voit ces statistiques, qui servent uniquement à savoir quelles pages sont lues, sur la base de son intérêt légitime à connaître la fréquentation du site.</p>
     <p>Les boutons « Signaler une erreur » et « Proposer une modification » ouvrent votre propre messagerie : rien n'est envoyé tant que vous n'envoyez pas le message vous-même. Les messages reçus servent uniquement à traiter votre demande, sur la base de l'intérêt légitime de l'éditeur à corriger le site. Ils ne sont ni publiés ni cédés ; seuls l'éditeur et ses prestataires techniques (messagerie, outils de traitement) y ont accès. Ils sont supprimés au plus tard le 31 décembre 2027.</p>
-    <p>Les polices de caractères sont servies par le site lui-même : aucune page ne se connecte à un service tiers. L'hébergeur enregistre les adresses IP des visiteurs dans ses journaux techniques, pour la sécurité du service.</p>
+    <p>Les polices de caractères sont servies par le site lui-même. En dehors de la mesure de fréquentation décrite ci-dessus, aucune page ne se connecte à un service tiers. L'hébergeur enregistre les adresses IP des visiteurs dans ses journaux techniques, pour la sécurité du service.</p>
     <p>Vous pouvez demander l'accès à vos données, leur rectification ou leur effacement, ou vous opposer à leur traitement, en écrivant à <a href="mailto:tech2027@maximeparadis.com">tech2027@maximeparadis.com</a>. Vous pouvez aussi adresser une réclamation à la CNIL (<a href="https://www.cnil.fr" rel="noopener">cnil.fr</a>). Responsable du traitement : Maxime Paradis.</p>
     <h3>Droit applicable</h3>
     <p>Le site et ces mentions sont soumis au droit français.</p>
@@ -1907,6 +1908,26 @@ footer{border-top:1px solid var(--line);padding:22px 0 44px;font-size:14px;color
   var hot = window.claude && window.claude.hot;
   if (hot && hot.snapshot) hot.snapshot(function(){ return state; });
   if (hot && hot.ready) hot.ready(start); else start((hot && hot.data) || {});
+})();
+</script>
+<script>
+(function(){
+  var h = location.hostname;
+  if (h !== 'tech2027.fr' && h !== 'www.tech2027.fr') return;
+  var last = '', first = true;
+  function hit(){
+    var p = location.pathname + (location.hash || '');
+    if (p === last) return;
+    last = p;
+    var q = 'p=' + encodeURIComponent(p) + '&t=' + encodeURIComponent(document.title) +
+      '&r=' + encodeURIComponent(first ? (document.referrer || '') : '') +
+      '&s=' + encodeURIComponent(screen.width + ',' + screen.height + ',' + (window.devicePixelRatio || 1)) +
+      '&rnd=' + Math.random().toString(36).slice(2);
+    first = false;
+    new Image().src = 'https://tech2027.goatcounter.com/count?' + q;
+  }
+  hit();
+  window.addEventListener('hashchange', hit);
 })();
 </script>
 </body>
