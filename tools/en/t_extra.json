@@ -1,132 +1,137 @@
 {
-"code": [
-[
-"var MONTHS = ['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];",
-"var MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];"
-],
-[
-"var frDate = function(iso, short){ var p = iso.split('-'); return (+p[2] === 1 ? '1er' : +p[2]) + ' ' + (short ? MONTHS[+p[1]-1].slice(0, 4).replace(/^(mars|mai|juin|août)$/, '$1') + '.' : MONTHS[+p[1]-1] + ' ' + p[0]); };",
-"var frDate = function(iso, short){ var p = iso.split('-'); return (+p[2]) + ' ' + (short ? MONTHS[+p[1]-1].slice(0, 3) : MONTHS[+p[1]-1] + ' ' + p[0]); };"
-],
-[
-"var euro = function(n){ return Math.round(n).toLocaleString('fr-FR') + ' €'; };",
-"var euro = function(n){ return '€' + Math.round(n).toLocaleString('en-GB'); };"
-],
-[
-"var SHORT = {fisc:'Fiscalité', rd:'Aides & CIR', rh:'Talents', fonds:'Financement', ia:'IA', etat:'État & Europe'};",
-"var SHORT = {fisc:'Tax', rd:'Aid & CIR', rh:'Talent', fonds:'Funding', ia:'AI', etat:'State & Europe'};"
-],
-[
-"var XS = {fisc:'Fisc.', rd:'Aides', rh:'Tal.', fonds:'Fin.', ia:'IA', etat:'État'};",
-"var XS = {fisc:'Tax', rd:'Aid', rh:'Tal.', fonds:'Fund.', ia:'AI', etat:'State'};"
-],
-[
-"LVN = { A: 'Source du candidat', D: 'Dit en débat', B: 'Rapporté par la presse' }",
-"LVN = { A: 'Candidate\\'s source', D: 'Said in debate', B: 'Reported by the press' }"
-],
-[
-"['pour', 'contre', 'abstention']",
-"['for', 'against', 'abstention']"
-],
-[
-"['Pour', 'Contre', 'Abstention']",
-"['For', 'Against', 'Abstention']"
-],
-[
-"['pour', 'contre', 'abst.']",
-"['for', 'against', 'abst.']"
-],
-[
-"{ '+': ['pour', 'Pour'], '-': ['contre', 'Contre'] }",
-"{ '+': ['pour', 'For'], '-': ['contre', 'Against'] }"
-],
-[
-"var PROF = [['f', 'Je dirige une startup', 'Dirigeant', 'Fiscalité de l\\'entreprise, aides, recrutement, IA, commande publique'], ['s', 'Je travaille dans une startup', 'Salarié', 'Actionnariat salarié, formation, visas, épargne retraite'], ['i', 'J\\'investis', 'Investisseur', 'Fiscalité du capital, épargne, fonds publics, marchés de capitaux']];",
-"var PROF = [['f', 'I run a startup', 'Founder', 'Company tax, aid, hiring, AI, public procurement'], ['s', 'I work at a startup', 'Employee', 'Employee shareholding, training, visas, retirement savings'], ['i', 'I invest', 'Investor', 'Capital taxation, savings, public funds, capital markets']];"
-],
-[
-"'Ce que propose ' + cands[0].n : 'Ce que proposent ' + cands.length + ' candidats'",
-"'What ' + cands[0].n + ' proposes' : 'What ' + cands.length + ' candidates propose'"
-],
-[
-"c.p + ' · ses mesures pour les startups, sujet par sujet'",
-"c.p + ' · their measures for startups, topic by topic'"
-],
-[
-"W = ['aucun', 'un', 'deux', 'trois', 'quatre', 'cinq', 'six', 'sept', 'huit', 'neuf', 'dix']",
-"W = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten']"
-],
-[
-"' veu' + (p > 1 ? 'lent' : 't') + ' une part de retraite par capitalisation' + (n ? ' ; ' + w(n) + ' s\\'y oppose' + (n > 1 ? 'nt' : '') : '')",
-"' want' + (p > 1 ? '' : 's') + ' a share of funded pensions' + (n ? '; ' + w(n) + ' oppose' + (n > 1 ? '' : 's') + ' it' : '')"
-],
-[
-"'Sources : '",
-"'Sources: '"
-],
-[
-"function deNom(n){ return (/^[aeiouyéèêh]/i.test(n) ? 'd\\'' : 'de ') + n; }",
-"function deNom(n){ return n; }"
-],
-[
-"'Les ' + D.measures.length + ' lignes du site, tous candidats confondus. Cliquez un sujet pour le filtrer.'",
-"'The ' + D.measures.length + ' lines on the site, all candidates together. Click a topic to filter it.'"
-],
-[
-"'<p>Sur les ' + D.measures.length + ' lignes du site : '",
-"'<p>Of the ' + D.measures.length + ' lines on the site: '"
-],
-[
-"/(\\d+)\\s+pour,\\s+(\\d+)\\s+contre(?:,\\s+(\\d+)\\s+abstention)?/",
-"/(\\d+)\\s+for,\\s+(\\d+)\\s+against(?:,\\s+(\\d+)\\s+abstention)?/"
-],
-[
-"rel=\"noopener\">texte</a>'",
-"rel=\"noopener\">text</a>'"
-],
-[
-"'<tr><th scope=\"col\">Scrutin</th>'",
-"'<tr><th scope=\"col\">Ballot</th>'"
-],
-[
-"'<thead><tr><th scope=\"col\">Scrutin</th>'",
-"'<thead><tr><th scope=\"col\">Ballot</th>'"
-],
-[
-"'De gauche à droite : '",
-"'From left to right: '"
-],
-[
-"' (en pâle)</span>'",
-"' (pale)</span>'"
-],
-[
-"'En plein : ' + esc(groups[0].s || groups[0].n) + ' ; en pâle : ' + esc(labOther) + '.'",
-"'Solid: ' + esc(groups[0].s || groups[0].n) + '; pale: ' + esc(labOther) + '.'"
-],
-[
-"'autres groupes'",
-"'other groups'"
-],
-[
-"tot[0] + ' pour, ' + tot[1] + ' contre, ' + tot[2] + ' abstentions, par groupe'",
-"tot[0] + ' for, ' + tot[1] + ' against, ' + tot[2] + ' abstentions, by group'"
-],
-[
-"' pour, ' + g[1] + ' contre, ' + g[2] + ' abstention'",
-"' for, ' + g[1] + ' against, ' + g[2] + ' abstention'"
-],
-[
-"days > 0 ? days : (days === 0 ? 'Jour J' : 'J+' + (-days))",
-"days > 0 ? days : (days === 0 ? 'Today' : 'D+' + (-days))"
-]
-],
-"markup": [],
-"data": {
-"Repère : la flat tax est à 31,4 % sur les plus-values de cession de titres depuis le 1er janvier 2026.": "Key point: the flat tax on capital gains from selling shares has been 31.4% since 1 January 2026.",
-"Repère : cinq candidats sur sept veulent une part de retraite par capitalisation ; deux s'y opposent.": "Key point: five candidates out of seven want a share of funded pensions; two oppose it.",
-"Repère : EU Inc, le futur statut européen de société pour les startups, est encore en négociation. Le Conseil de l'UE a arrêté sa position le 23 octobre 2026.": "Key point: EU Inc, the future European company status for startups, is still being negotiated. The EU Council set its position on 23 October 2026.",
-"Pas de ligne dans son programme. Au Parlement européen, il a voté pour le 28e régime le 20 janvier 2026, puis pour son volet fiscal le 9 juillet 2026.": "No line in his programme. In the European Parliament, he voted for the 28th regime on 20 January 2026, then for its tax component on 9 July 2026.",
-"Voir les deux votes": "See both votes"
-}
+ "code": [
+  [
+   "var MONTHS = ['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];",
+   "var MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];"
+  ],
+  [
+   "var frDate = function(iso, short){ var p = iso.split('-'); return (+p[2] === 1 ? '1er' : +p[2]) + ' ' + (short ? MONTHS[+p[1]-1].slice(0, 4).replace(/^(mars|mai|juin|août)$/, '$1') + '.' : MONTHS[+p[1]-1] + ' ' + p[0]); };",
+   "var frDate = function(iso, short){ var p = iso.split('-'); return (+p[2]) + ' ' + (short ? MONTHS[+p[1]-1].slice(0, 3) : MONTHS[+p[1]-1] + ' ' + p[0]); };"
+  ],
+  [
+   "var euro = function(n){ return Math.round(n).toLocaleString('fr-FR') + ' €'; };",
+   "var euro = function(n){ return '€' + Math.round(n).toLocaleString('en-GB'); };"
+  ],
+  [
+   "var SHORT = {fisc:'Fiscalité', rd:'Aides & CIR', rh:'Talents', fonds:'Financement', ia:'IA', etat:'État & Europe'};",
+   "var SHORT = {fisc:'Tax', rd:'Aid & CIR', rh:'Talent', fonds:'Funding', ia:'AI', etat:'State & Europe'};"
+  ],
+  [
+   "var XS = {fisc:'Fisc.', rd:'Aides', rh:'Tal.', fonds:'Fin.', ia:'IA', etat:'État'};",
+   "var XS = {fisc:'Tax', rd:'Aid', rh:'Tal.', fonds:'Fund.', ia:'AI', etat:'State'};"
+  ],
+  [
+   "LVN = { A: 'Source du candidat', D: 'Dit en débat', B: 'Rapporté par la presse' }",
+   "LVN = { A: 'Candidate\\'s source', D: 'Said in debate', B: 'Reported by the press' }"
+  ],
+  [
+   "['pour', 'contre', 'abstention']",
+   "['for', 'against', 'abstention']"
+  ],
+  [
+   "['Pour', 'Contre', 'Abstention']",
+   "['For', 'Against', 'Abstention']"
+  ],
+  [
+   "['pour', 'contre', 'abst.']",
+   "['for', 'against', 'abst.']"
+  ],
+  [
+   "{ '+': ['pour', 'Pour'], '-': ['contre', 'Contre'] }",
+   "{ '+': ['pour', 'For'], '-': ['contre', 'Against'] }"
+  ],
+  [
+   "var PROF = [['f', 'Je dirige une startup', 'Dirigeant', 'Fiscalité de l\\'entreprise, aides, recrutement, IA, commande publique'], ['s', 'Je travaille dans une startup', 'Salarié', 'Actionnariat salarié, formation, visas, épargne retraite'], ['i', 'J\\'investis', 'Investisseur', 'Fiscalité du capital, épargne, fonds publics, marchés de capitaux']];",
+   "var PROF = [['f', 'I run a startup', 'Founder', 'Company tax, aid, hiring, AI, public procurement'], ['s', 'I work at a startup', 'Employee', 'Employee shareholding, training, visas, retirement savings'], ['i', 'I invest', 'Investor', 'Capital taxation, savings, public funds, capital markets']];"
+  ],
+  [
+   "'Ce que propose ' + cands[0].n : 'Ce que proposent ' + cands.length + ' candidats'",
+   "'What ' + cands[0].n + ' proposes' : 'What ' + cands.length + ' candidates propose'"
+  ],
+  [
+   "c.p + ' · ses mesures pour les startups, sujet par sujet'",
+   "c.p + ' · their measures for startups, topic by topic'"
+  ],
+  [
+   "W = ['aucun', 'un', 'deux', 'trois', 'quatre', 'cinq', 'six', 'sept', 'huit', 'neuf', 'dix']",
+   "W = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten']"
+  ],
+  [
+   "' veu' + (p > 1 ? 'lent' : 't') + ' une part de retraite par capitalisation' + (n ? ' ; ' + w(n) + ' s\\'y oppose' + (n > 1 ? 'nt' : '') : '')",
+   "' want' + (p > 1 ? '' : 's') + ' a share of funded pensions' + (n ? '; ' + w(n) + ' oppose' + (n > 1 ? '' : 's') + ' it' : '')"
+  ],
+  [
+   "'Sources : '",
+   "'Sources: '"
+  ],
+  [
+   "function deNom(n){ return (/^[aeiouyéèêh]/i.test(n) ? 'd\\'' : 'de ') + n; }",
+   "function deNom(n){ return n; }"
+  ],
+  [
+   "'Les ' + D.measures.length + ' lignes du site, tous candidats confondus. Cliquez un sujet pour le filtrer.'",
+   "'The ' + D.measures.length + ' lines on the site, all candidates together. Click a topic to filter it.'"
+  ],
+  [
+   "'<p>Sur les ' + D.measures.length + ' lignes du site : '",
+   "'<p>Of the ' + D.measures.length + ' lines on the site: '"
+  ],
+  [
+   "/(\\d+)\\s+pour,\\s+(\\d+)\\s+contre(?:,\\s+(\\d+)\\s+abstention)?/",
+   "/(\\d+)\\s+for,\\s+(\\d+)\\s+against(?:,\\s+(\\d+)\\s+abstention)?/"
+  ],
+  [
+   "rel=\"noopener\">texte</a>'",
+   "rel=\"noopener\">text</a>'"
+  ],
+  [
+   "'<tr><th scope=\"col\">Scrutin</th>'",
+   "'<tr><th scope=\"col\">Ballot</th>'"
+  ],
+  [
+   "'<thead><tr><th scope=\"col\">Scrutin</th>'",
+   "'<thead><tr><th scope=\"col\">Ballot</th>'"
+  ],
+  [
+   "'De gauche à droite : '",
+   "'From left to right: '"
+  ],
+  [
+   "' (en pâle)</span>'",
+   "' (pale)</span>'"
+  ],
+  [
+   "'En plein : ' + esc(groups[0].s || groups[0].n) + ' ; en pâle : ' + esc(labOther) + '.'",
+   "'Solid: ' + esc(groups[0].s || groups[0].n) + '; pale: ' + esc(labOther) + '.'"
+  ],
+  [
+   "'autres groupes'",
+   "'other groups'"
+  ],
+  [
+   "tot[0] + ' pour, ' + tot[1] + ' contre, ' + tot[2] + ' abstentions, par groupe'",
+   "tot[0] + ' for, ' + tot[1] + ' against, ' + tot[2] + ' abstentions, by group'"
+  ],
+  [
+   "' pour, ' + g[1] + ' contre, ' + g[2] + ' abstention'",
+   "' for, ' + g[1] + ' against, ' + g[2] + ' abstention'"
+  ],
+  [
+   "days > 0 ? days : (days === 0 ? 'Jour J' : 'J+' + (-days))",
+   "days > 0 ? days : (days === 0 ? 'Today' : 'D+' + (-days))"
+  ]
+ ],
+ "markup": [
+  [
+   "<span id=\"m-count\"></span> mesures · <span id=\"m-src\"></span> sources · vérifié le <span id=\"m-date\"></span>",
+   "<span id=\"m-count\"></span> measures · <span id=\"m-src\"></span> sources · checked <span id=\"m-date\"></span>"
+  ]
+ ],
+ "data": {
+  "Repère : la flat tax est à 31,4 % sur les plus-values de cession de titres depuis le 1er janvier 2026.": "Key point: the flat tax on capital gains from selling shares has been 31.4% since 1 January 2026.",
+  "Repère : cinq candidats sur sept veulent une part de retraite par capitalisation ; deux s'y opposent.": "Key point: five candidates out of seven want a share of funded pensions; two oppose it.",
+  "Repère : EU Inc, le futur statut européen de société pour les startups, est encore en négociation. Le Conseil de l'UE a arrêté sa position le 23 octobre 2026.": "Key point: EU Inc, the future European company status for startups, is still being negotiated. The EU Council set its position on 23 October 2026.",
+  "Pas de ligne dans son programme. Au Parlement européen, il a voté pour le 28e régime le 20 janvier 2026, puis pour son volet fiscal le 9 juillet 2026.": "No line in his programme. In the European Parliament, he voted for the 28th regime on 20 January 2026, then for its tax component on 9 July 2026.",
+  "Voir les deux votes": "See both votes"
+ }
 }

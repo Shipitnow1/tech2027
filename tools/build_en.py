@@ -67,7 +67,7 @@ for p in parts:
     for a, b in EXTRA.get('markup', []): p = p.replace(a, b)
     out.append(p)
 t = ''.join(out)
-t = t.replace('<html lang="fr">', '<html lang="en">')
+t = re.sub(r'<html lang="fr"', '<html lang="en"', t, count=1)
 t = t.replace('<link rel="canonical" href="https://tech2027.fr/">', '<link rel="canonical" href="https://tech2027.fr/en/">')
 t = t.replace('<a class="lang" href="/en/" hreflang="en" lang="en" title="English version">EN</a>', '<a class="lang" href="/" hreflang="fr" lang="fr" title="Version française">FR</a>')
 t = re.sub(r'(["\'(])(img|fonts)/', r'\1../\2/', t)
