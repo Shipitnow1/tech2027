@@ -216,5 +216,11 @@
  " lignes dans l\\'explorateur</button>": " lines in the explorer</button>",
  "<p class=\"ke\">Rien trouvé pour « ": "<p class=\"ke\">Nothing found for \"",
  " ». Essayez un autre mot.</p>": "\". Try another word.</p>",
- "Voir ": "Show "
+ "Voir ": "Show ",
+ "Pas encore de fait lu sur une source officielle.": "No fact read on an official source yet.",
+ "<h4>Le modèle cité</h4><div class=\"abm\"><p><b>": "<h4>The model cited</h4><div class=\"abm\"><p><b>",
+ "\">Et ailleurs ? ": "\">And elsewhere? ",
+ "\">Et ailleurs ?</button>": "\">And elsewhere?</button>",
+ "<div class=\"dpb\" style=\"--cc:#4C6BFF\"><div class=\"dpn\"><span class=\"dpk\">Et ailleurs ?</span><span class=\"dpnb\"><button type=\"button\" class=\"dpx\" aria-label=\"Fermer\" title=\"Fermer\">✕</button></span></div>": "<div class=\"dpb\" style=\"--cc:#4C6BFF\"><div class=\"dpn\"><span class=\"dpk\">And elsewhere?</span><span class=\"dpnb\"><button type=\"button\" class=\"dpx\" aria-label=\"Close\" title=\"Close\">✕</button></span></div>",
+ "<p class=\"dpl\"><button type=\"button\" class=\"link abback\">Revenir à la ligne</button></p>": "<p class=\"dpl\"><button type=\"button\" class=\"link abback\">Back to the line</button></p>"
 }

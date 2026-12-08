@@ -47,6 +47,32 @@ for v in D['votes'].get('own', []):
     if v.get('p') in ('Pour', 'Contre', 'Abstention'): v['p'] = {'Pour': 'For', 'Contre': 'Against', 'Abstention': 'Abstention'}[v['p']]
 for v in D['votes'].get('list', []):
     for k2, pv in list((v.get('p') or {}).items()): v['p'][k2] = {'pour': 'for', 'contre': 'against', 'abstention': 'abstention'}.get(pv, pv)
+# "Et ailleurs ?" : faits officiels par pays et modèles cités. Chaque fait porte xe et xk, comme une ligne.
+if D.get('abroad'):
+    AB = D['abroad']
+    def abx(o, tag):
+        ok = o.get('xe') and o.get('xk') == format(zlib.crc32(o['x'].encode('utf-8')), '08x')
+        e = o['xe'] if ok else None
+        o.pop('xe', None); o.pop('xk', None)
+        if e: o['x'] = e
+        else: missing.append('abroad:' + tag); o['x'] = o['x'] + ' (French original)'
+    def abd(s):
+        for f, e in (('déposé le ', 'filed '), ('vérifié le ', 'verified '), ('chiffres de ', 'figures from '), ('publié le ', 'published '), ('mis à jour le ', 'updated '), ('état du ', 'as of ')): s = s.replace(f, e)
+        return fdate(s)
+    def absrc(lst):
+        for s in lst or []:
+            s['l'] = TDATA.get(s['l'], re.sub(r'« (.+?) »', r'"\1"', s['l']))
+            s['d'] = abd(s['d'])
+    AB['rule'] = TDATA.get(AB['rule'], AB['rule'])
+    for mo in AB.get('models', []):
+        mo['n'] = TDATA.get(mo['n'], mo['n']); mo['w'] = TDATA.get(mo['w'], mo['w'])
+        abx(mo, mo['k']); absrc(mo.get('s'))
+    for qk, lst in AB.get('q', {}).items():
+        for e in lst:
+            fr = e['c']; e['c'] = TDATA.get(fr, fr)
+            if e.get('n'): e['n'] = TDATA.get(e['n'], e['n'])
+            if e.get('x'): abx(e, qk + ':' + fr)
+            absrc(e.get('s'))
 data = json.dumps(D, ensure_ascii=False).replace('</', '<\\/')
 
 t = src[:m.start(2)] + '__DATA__' + src[m.end(2):]
