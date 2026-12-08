@@ -1,4 +1,4 @@
-name: Build English version
+name: Build English version, pages and data
 on:
   push:
     branches: [main]
@@ -19,11 +19,13 @@ jobs:
           python-version: '3.12'
       - name: Build en/index.html from index.html
         run: python3 tools/build_en.py index.html en/index.html | tee build.log
+      - name: Build one page per view and candidate, sitemap and CSV
+        run: python3 tools/build_pages.py | tee -a build.log
       - name: Commit if changed
         run: |
-          if git diff --quiet -- en/index.html; then echo "No change"; exit 0; fi
+          git add -A en votes ecosysteme methode le-pen melenchon lisnard glucksmann philippe attal retailleau donnees sitemap.xml
+          if git diff --cached --quiet; then echo "No change"; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add en/index.html
           git commit -m "Build en/index.html ($(tail -1 build.log))"
           git push

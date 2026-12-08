@@ -51,6 +51,17 @@
 .dleg .p{background:var(--pour)}.dleg .c{background:var(--contre)}.dleg .a{background:var(--abst)}
 .lang{font-family:var(--mono);font-size:12px;letter-spacing:.06em;color:var(--hero-muted);text-decoration:none;border:1px solid var(--hero-line);border-radius:999px;padding:3px 9px;margin-left:12px;margin-right:auto;white-space:nowrap}
 .lang:hover{color:var(--hero-ink);border-color:var(--hero-muted)}
+
+.vdet td{background:var(--bg);padding:18px 16px!important;text-align:left!important}
+.vdet td *{text-align:left}
+.vdg{display:grid;grid-template-columns:minmax(220px,300px) 1fr;gap:24px;align-items:start}
+.vdl p{margin:0 0 6px;font-size:13.5px;color:var(--muted)}.vdl .vdr{color:var(--ink)}
+.vdc{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:14px}
+.vdcell b{display:flex;align-items:center;gap:6px;font-size:13.5px;margin-bottom:2px}
+.vdcell small{display:block;font-size:12px;color:var(--muted);margin-top:4px}.vdcell .vdg2{margin:0 0 6px}
+.vdcell em{display:block;font-size:12px;margin-top:4px;font-style:normal;font-weight:600}
+.vg button[aria-expanded="true"]{font-weight:600}
+@media (max-width:720px){.vdg{grid-template-columns:1fr}}
 </style>
 <style>
 /* Plan : le monde du bulletin de vote. Un bloc d'encre en tête porte la carte 7 candidats × 6 sujets, seul endroit audacieux ; le reste est un registre calme. Bleu pour agir, rouge réservé au compte à rebours. */
@@ -101,7 +112,7 @@ h1 em{font-style:normal;color:var(--dot)}
 </style>
 <div class="bar">
   <div class="flag" aria-hidden="true"><i></i><i></i><i></i></div>
-  <div class="wrap barin"><a class="brand" href="#tout">Présidentielle Tech 2027</a><a class="lang" href="/en/ecosysteme/" hreflang="en" lang="en" title="English version">EN</a><nav class="tabs" id="tabs" aria-label="Vues"><a href="#tout" data-v="mesures">Mesures</a><a href="#question" data-v="question" hidden>Votre situation</a><a href="#votes" data-v="votes">Votes</a><a href="#organisations" data-v="organisations">Organisations</a><a href="#qui-repond" data-v="qui-repond">Qui répond à quoi</a><a href="#methode" data-v="methode">Méthode</a><a href="#equipes" data-v="equipes" class="tteam">Équipes de campagne</a></nav></div>
+  <div class="wrap barin"><a class="brand" href="#tout">Présidentielle Tech 2027</a><a class="lang" href="/en/ecosysteme/" hreflang="en" lang="en" title="English version">EN</a><nav class="tabs" id="tabs" aria-label="Vues"><a href="#tout" data-v="mesures">Mesures</a><a href="#votes" data-v="votes">Votes</a><a href="#ecosysteme" data-v="organisations">Écosystème</a><a href="#methode" data-v="methode">Méthode</a></nav></div>
 </div>
 <header class="hero" data-view="mesures">
   <div class="wrap">
@@ -149,7 +160,8 @@ span.cell{border-style:dashed;background:none;color:var(--hero-muted);font-size:
 </header>
 
 <style>
-.rep{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin-top:-22px}
+.rep{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin-top:28px}
+.reph{grid-column:1/-1;margin:0 0 2px;font-size:22px;letter-spacing:-.01em}
 .tile{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:12px}
 .tile strong{font-family:var(--display);font-size:46px;font-weight:800;letter-spacing:-.03em;line-height:.95;font-variation-settings:"wdth" 82;font-variant-numeric:tabular-nums}
 .tile p{font-size:15px}
@@ -497,8 +509,8 @@ a.xc:hover .xd,a.xc:focus-visible .xd{outline:2px solid var(--o1);outline-offset
   <p class="sub">Le vote, à l'Assemblée nationale, du groupe de chaque candidat ou de son parti, relu sur la page officielle de chaque scrutin. Un groupe ne vote jamais en entier : le nombre de votants est donné pour chaque position.</p>
   <p class="vleg"><span><i class="p"></i>Pour</span><span><i class="c"></i>Contre</span><span><i class="a"></i>Abstention</span>La barre montre comment les votants du groupe se répartissent ; leur nombre est écrit dessous.</p>
   <div class="xgw"><table class="xg vg" id="v-grid" aria-label="Les scrutins d'un coup d'œil"></table></div>
-  <p class="xgcap">Un point : la position de la majorité des votants du groupe. Un cercle en pointillé : groupe partagé. Cliquez un scrutin pour le détail.</p>
-  <div class="vwrap"><table class="vt"><thead id="vt-h"></thead><tbody id="vt-b"></tbody></table></div>
+  <p class="xgcap">Un point : la position de la majorité des votants du groupe. Un cercle en pointillé : groupe partagé. Cliquez un scrutin pour voir le détail par groupe et l'hémicycle.</p>
+  <div class="vwrap" hidden><table class="vt"><thead id="vt-h"></thead><tbody id="vt-b"></tbody></table></div>
   <div id="vo-wrap">
     <h3 class="voh">Dans leur propre assemblée</h3>
     <p class="sub">Bruno Retailleau siège au Sénat, Raphaël Glucksmann au Parlement européen. Pour chaque scrutin : le vote de leur groupe, puis leur vote personnel.</p>
@@ -528,7 +540,7 @@ input[type=range]{width:100%;accent-color:var(--blue);margin-top:10px}
 <div class="wrap" data-view="mesures">
 <div class="viz2">
   <section class="vcard" aria-labelledby="h-frise"><h2 id="h-frise">La campagne en dates</h2><p class="vsub">Les publications des candidats, les débats et les votes cités sur cette page, jusqu'au premier tour. Survolez un point pour le détail.</p><div class="frw"><div class="fr" id="frise"></div></div><p class="frleg"><span>portrait : publication datée d'un candidat</span><span><i></i>débat</span><span><i class="v"></i>vote au Parlement</span></p><p class="fr-note" id="fr-note"></p></section>
-  <section class="vcard" aria-labelledby="h-tb"><h2 id="h-tb">Où portent les lignes</h2><p class="vsub" id="tb-sub"></p><div class="tbars" id="tbars"></div></section>
+  <section class="vcard" aria-labelledby="h-tb" hidden><h2 id="h-tb">Où portent les lignes</h2><p class="vsub" id="tb-sub"></p><div class="tbars" id="tbars"></div></section>
 </div>
   <section class="sim" id="simulateur" aria-labelledby="h-sim">
     <div>
@@ -583,7 +595,7 @@ input[type=range]{width:100%;accent-color:var(--blue);margin-top:10px}
     <p class="fdnote" id="fd-note"></p>
   </div>
 </section>
-<section id="qui-repond" class="wrap cross" data-view="qui-repond" aria-labelledby="h-cross">
+<section id="qui-repond" class="wrap cross" data-view="organisations" aria-labelledby="h-cross">
   <h2 id="h-cross">Qui répond à quoi</h2>
   <p class="sub">Les sujets portés par les organisations, du plus repris au moins repris par les candidats. Pour chacun : ce qu'elles demandent, ce qu'en dit chaque candidat avec sa source, et ceux chez qui rien n'a été relevé. Aucun classement : les textes sont mis côte à côte.</p>
   <div class="scroll orgs" id="x-orgs" role="group" aria-label="Filtrer par organisation"></div>
@@ -656,13 +668,19 @@ footer{border-top:1px solid var(--line);padding:22px 0 44px;font-size:14px;color
     <p><b>Ni note ni classement.</b> Aucun candidat n'est noté ni classé, aucune ligne ne juge la mesure qu'elle décrit, et le site ne donne aucune consigne de vote.</p>
     <p><b>Ce qui n'est pas retenu.</b> Les intentions prêtées, les propositions anciennes non reprises, et tout ce dont la source n'a pas pu être ouverte.</p>
     <p><b>Les limites.</b> Les programmes bougent. Une mesure peut avoir changé depuis sa date de vérification, affichée sur chaque ligne. Une case vide veut dire que les sources consultées n'en parlent pas, pas que le candidat y est opposé.</p>
-    <p><b>Votre situation.</b> Ouverte dans Claude, la page propose une vue « Votre situation » : une IA lit la question et choisit les lignes du site qui s'y rapportent, avec le même critère pour les sept candidats. Elle n'écrit aucun texte sur eux, ne les classe pas et ne donne aucune consigne de vote. Les lignes affichées sont celles du site, avec leur source. La page ne conserve pas la question.</p>
     </div>
 
     <div class="mb">
       <h3><span class="n">4</span>Corriger une erreur</h3>
     <p><b>Une erreur, une mesure manquante ?</b> Utilisez « Signaler une erreur » sous la ligne concernée, avec le lien vers la source. Un signalement est traité comme une proposition d'équipe : il n'entre que si sa source publique le confirme.</p>
     <p><b>Les équipes de campagne.</b> Chaque équipe peut proposer de corriger, d'ajouter ou de retirer une ligne de son candidat depuis la vue <a href="#equipes">« Équipes de campagne »</a>. Les sept équipes disposent du même formulaire et des mêmes règles. Une proposition n'entre que si elle renvoie à une source publique.</p>
+    </div>
+
+    <div class="mb" id="donnees">
+      <h3><span class="n">5</span>Données, citation et presse</h3>
+    <p><b>Les données.</b> Toutes les lignes du site, avec leur candidat, leur sujet, leur étiquette et leurs sources, sont téléchargeables en un fichier : <a href="/donnees/mesures.csv" download>mesures.csv</a> (mis à jour avec le site, séparateur point-virgule, encodage UTF-8).</p>
+    <p><b>Citer le site.</b> Présidentielle Tech 2027, <a href="https://tech2027.fr/">tech2027.fr</a>, consulté le <span class="cite-d"></span>. Pour une ligne précise, citez plutôt sa source, donnée sous la ligne.</p>
+    <p><b>Presse.</b> Pour une question sur le site ou sa méthode : <a href="mailto:tech2027@maximeparadis.com">tech2027@maximeparadis.com</a>.</p>
     </div>
 
     <details class="guide">
@@ -759,7 +777,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 44px;font-size:14px;color
   <div class="askthread" id="ask-thread" aria-live="polite"></div>
 </section>
 <section id="fiche" class="wrap fiche" data-view="candidat" aria-live="polite"></section>
-<footer><div class="wrap">Page tenue par <a href="https://www.linkedin.com/in/maximeparadis" rel="noopener">Maxime Paradis</a>, sans parti pris ni consigne de vote. <a href="#pourquoi">Pourquoi ce site</a> · <a href="#methode">Méthode</a> · <a href="#equipes">Équipes de campagne</a> · <a href="#mentions">Mentions légales</a></div></footer>
+<footer><div class="wrap">Page tenue par <a href="https://www.linkedin.com/in/maximeparadis" rel="noopener">Maxime Paradis</a>, sans parti pris ni consigne de vote. <a href="#pourquoi">Pourquoi ce site</a> · <a href="#methode">Méthode</a> · <a href="#equipes">Équipes de campagne</a> · <a href="#donnees">Données et presse</a> · <a href="#mentions">Mentions légales</a></div></footer>
 
 
 <style>
@@ -1337,8 +1355,9 @@ footer{border-top:1px solid var(--line);padding:22px 0 44px;font-size:14px;color
     }
   }
   /* Vues : une barre, cinq écrans, chacun avec son adresse */
-  var VIEW = 'mesures', TABS = { votes: 'votes', organisations: 'organisations', ecosysteme: 'organisations', 'qui-repond': 'qui-repond', methode: 'methode', equipes: 'equipes', question: 'question', pourquoi: 'methode', mentions: 'mentions' };
-  function viewFor(h){ h = (h || '').replace('#', ''); if (TABS[h]) return TABS[h]; if (h.indexOf('fiche-') === 0) return 'candidat'; return h.indexOf('sujet-') === 0 ? 'qui-repond' : 'mesures'; }
+  if (window.__H && !location.hash) { try { history.replaceState(null, '', '#' + window.__H); } catch (err) {} }
+  var VIEW = 'mesures', TABS = { donnees: 'methode', votes: 'votes', organisations: 'organisations', ecosysteme: 'organisations', 'qui-repond': 'organisations', methode: 'methode', equipes: 'equipes', question: 'question', pourquoi: 'methode', mentions: 'mentions' };
+  function viewFor(h){ h = (h || '').replace('#', ''); if (TABS[h]) return TABS[h]; if (h.indexOf('fiche-') === 0) return 'candidat'; return h.indexOf('sujet-') === 0 ? 'organisations' : 'mesures'; }
   function setView(v, top){
     var changed = v !== VIEW; VIEW = v;
     document.querySelectorAll('[data-view]').forEach(function(e){ e.hidden = e.dataset.view !== v; });
@@ -1385,19 +1404,16 @@ footer{border-top:1px solid var(--line);padding:22px 0 44px;font-size:14px;color
       if (k !== curFiche) { curFiche = k; $('fiche').innerHTML = fiche(k); if (VIEW === 'candidat') { try { window.scrollTo({ top: 0, behavior: 'instant' }); } catch (err) { window.scrollTo(0, 0); } } }
     }
     setView(v, true);
-    if (h === 'simulateur' || h === 'mesures' || h === 'carte') { var el = $(h); if (el) el.scrollIntoView({ block: 'start' }); }
+    if (h === 'simulateur' || h === 'mesures' || h === 'carte' || h === 'qui-repond' || h === 'donnees') { var el = $(h); if (el) el.scrollIntoView({ block: 'start' }); }
   }
 
   /* Repères */
   var F = D.facts, monos = function(list, t){ return list.map(function(k){ return '<button type="button" class="avb" data-c="' + k + '" data-t="' + t + '" title="' + esc(by[k].n) + '" aria-label="' + esc(by[k].n) + '">' + av(k, 40) + '</button>'; }).join(''); };
-  $('rep').innerHTML =
-    '<article class="tile"><strong>31,4 %</strong><p>La flat tax sur les plus-values de cession de titres, depuis le 1er janvier 2026.</p><dl>' +
-      F.flatpos.map(function(r){ return '<div><dt>' + esc(r.l) + '</dt><dd>' + monos(r.c, 'fisc') + '</dd></div>'; }).join('') + '</dl><small>' + srcLink('flat') + '</small></article>' +
-    '<article class="tile"><strong>' + F.capi.pour.length + ' sur ' + C.length + '</strong><p>veulent une part de retraite par capitalisation : de l\'épargne longue, qui peut financer les entreprises.</p><dl><div><dt>Pour</dt><dd>' + monos(F.capi.pour, 'fonds') + '</dd></div><div><dt>Contre</dt><dd>' + monos(F.capi.contre, 'fonds') + '</dd></div></dl><small>' + srcLink('ps_capi') + '</small></article>' +
-    '<article class="tile"><strong>' + F.eu.length + ' sur ' + C.length + '</strong><p>veulent une préférence européenne dans les achats publics.</p><dl><div><dt>Qui</dt><dd>' + monos(F.eu, 'etat') + '</dd></div></dl><small>Détail et sources dans « Je vends à l\'État ».</small></article>';
+  $('rep').innerHTML = '<h2 class="reph">En bref</h2>';
   $('rep').addEventListener('click', function(e){ var b = e.target.closest('button.avb'); if (b) pick(b.dataset.c, b.dataset.t, true); });
   /* Chiffres côte à côte : un graphique seulement si au moins trois lignes portent encore le chiffre cité */
   var DL = null, PUB = !(window.claude && window.claude.use);
+  document.querySelectorAll('.cite-d').forEach(function(e){ var d = new Date(); e.textContent = frDate(d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0')); });
   if (!PUB) { var lg = document.querySelector('.bar .lang'); if (lg) lg.hidden = true; }
   function figs(){
     return (D.figs || []).map(function(f, fi){
@@ -1502,7 +1518,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 44px;font-size:14px;color
       var t = b.t, ms = b.ms, cs = C.filter(function(c){ return ms.some(function(o){ return o.m.c === c.k; }); });
       if (!ms.length && (state.q.trim() || state.t === 'all')) return '';
       var head = '<details class="theme" data-th="' + t.k + '"' + (!FOLD || OPENT[t.k] ? ' open' : '') + '><summary class="thead"><h3>' + ICON[t.k] + esc(t.n) + ' <span>Je ' + esc(t.q) + ' · ' + ms.length + ' mesure' + (ms.length > 1 ? 's' : '') + '</span></h3><span class="tavs" role="img" aria-label="' + esc(cs.length ? 'Candidats avec au moins une mesure affichée : ' + cs.map(function(c){ return c.s; }).join(', ') : 'Aucun candidat') + '">' + cs.map(function(c){ return av(c.k, 26); }).join('') + '</span></summary>' + (DL || PUB ? '<div class="tact"><button type="button" class="btn dl" data-img="' + t.k + '">Image à partager</button></div>' : '') +
-        (t.c ? '<p class="ctx">' + esc(t.c) + ' ' + (t.cs || []).map(srcLink).join(', ') + '</p>' : '');
+        '';
       if (state.v === 'cmp') {
         return head + '<div class="cmp">' + onList().map(function(c){
           var own = ms.filter(function(o){ return o.m.c === c.k; });
@@ -1739,10 +1755,18 @@ footer{border-top:1px solid var(--line);padding:22px 0 44px;font-size:14px;color
     var V = D.votes, on = C, cols = on.filter(function(c){ return V.groups[c.k]; }), LAB = ['Pour', 'Contre', 'Abstention'], CLS = ['pour', 'contre', 'abst'];
     $('vt-h').innerHTML = '<tr><th scope="col">Scrutin</th>' + cols.map(function(c){ return '<th scope="col"><a class="cl2" href="#fiche-' + c.h + '">' + av(c.k, 40) + '<b>' + esc(c.s) + '</b></a>' + esc(V.groups[c.k]) + '<br>' + esc(V.who[c.k]) + '</th>'; }).join('') + '</tr>';
     $('v-grid').innerHTML = '<thead><tr><th scope="col">Scrutin</th>' + cols.map(function(c){ return '<th scope="col"><a href="#fiche-' + c.h + '" title="' + esc(c.n + ' · ' + V.groups[c.k]) + '">' + av(c.k, 28) + '<span>' + esc(c.s) + '</span></a></th>'; }).join('') + '</tr></thead><tbody>' +
-      V.list.map(function(v){ return '<tr><th scope="row"><button type="button" data-sc="' + v.n + '">' + esc(v.h) + '<small>' + frDate(v.d) + ' · ' + esc(v.r.split(':')[0].trim()) + '</small></button></th>' + cols.map(function(c){
+      V.list.map(function(v, vi){ return '<tr><th scope="row"><button type="button" data-sc="' + v.n + '" aria-expanded="false" aria-controls="vd-' + v.n + '">' + esc(v.h) + '<small>' + frDate(v.d) + ' · ' + esc(v.r.split(':')[0].trim()) + '</small></button></th>' + cols.map(function(c){
         var g = v.g[c.k], max = Math.max.apply(null, g), top = g.filter(function(n){ return n === max; }).length > 1 ? -1 : g.indexOf(max);
         var lab = esc(V.groups[c.k]) + ' : ' + g.map(function(n, i){ return n ? n + ' ' + LAB[i].toLowerCase() + (i === 2 && n > 1 ? 's' : '') : ''; }).filter(Boolean).join(', ');
-        return '<td><span class="xc" title="' + lab + '" aria-label="' + lab + '"><i class="xd ' + (top < 0 ? 's' : ['p', 'c', 'a'][top]) + '"></i></span></td>'; }).join('') + '</tr>'; }).join('') + '</tbody>';
+        return '<td><span class="xc" title="' + lab + '" aria-label="' + lab + '"><i class="xd ' + (top < 0 ? 's' : ['p', 'c', 'a'][top]) + '"></i></span></td>'; }).join('') + '</tr>' + vdet(v); }).join('') + '</tbody>';
+    setTimeout(function(){ var f0 = V.list[0] && document.getElementById('vd-' + V.list[0].n), b0 = f0 && $('v-grid').querySelector('button[data-sc="' + V.list[0].n + '"]'); if (f0 && !$('v-grid').querySelector('button[aria-expanded="true"]')) { f0.hidden = false; b0.setAttribute('aria-expanded', 'true'); } }, 0);
+    function vdet(v){
+      return '<tr class="vdet" id="vd-' + v.n + '" hidden><td colspan="' + (cols.length + 1) + '"><div class="vdg"><div class="vdl"><p>' + esc(v.x) + '</p><p class="vdm">' + frDate(v.d) + ' · <a href="' + esc(v.u) + '" rel="noopener">scrutin n° ' + v.n + '</a>' + (v.a ? ' · <a href="' + esc(v.a) + '" rel="noopener">texte</a>' : '') + '</p><p class="vdr">' + esc(v.r) + '</p>' +
+        (vres(v.r) ? hemi(vres(v.r), cols.filter(function(c){ return v.g[c.k]; }).map(function(c){ return { k: c.k, n: V.groups[c.k], s: c.s, g: v.g[c.k] }; }), 'autres groupes') : '') + '</div><div class="vdc">' + cols.map(function(c){
+        var g = v.g[c.k], max = Math.max.apply(null, g), top = g.filter(function(n){ return n === max; }).length > 1 ? -1 : g.indexOf(max);
+        var parts = g.map(function(n, i){ return n ? n + ' ' + LAB[i].toLowerCase() + (i === 2 && n > 1 ? 's' : '') : ''; }).filter(Boolean).join(', ');
+        return '<div class="vdcell"><b>' + av(c.k, 26) + esc(c.s) + '</b><small class="vdg2">' + esc(V.groups[c.k]) + '</small><span class="pos ' + (top < 0 ? 'part' : CLS[top]) + '">' + (top < 0 ? 'Partagé' : LAB[top]) + '</span>' + vbar(g) + '<small>' + parts + '</small>' + (v.p && v.p[c.k] ? '<em>Vote personnel : ' + esc(v.p[c.k]) + '</em>' : '') + '</div>'; }).join('') + '</div></div></td></tr>';
+    }
     $('vt-b').innerHTML = V.list.map(function(v){
       return '<tr id="sc-' + v.n + '"><th scope="row"><b>' + esc(v.h) + '</b><span>' + esc(v.x) + '</span><span>' + frDate(v.d) + ' · <a href="' + esc(v.u) + '" rel="noopener">scrutin n° ' + v.n + '</a>' + (v.a ? ' · <a href="' + esc(v.a) + '" rel="noopener">texte</a>' : '') + '</span><span>' + esc(v.r) + '</span>' + (vres(v.r) ? hemi(vres(v.r), cols.filter(function(c){ return v.g[c.k]; }).map(function(c){ return { k: c.k, n: V.groups[c.k], s: c.s, g: v.g[c.k] }; }), 'autres groupes') : '') + '</th>' + cols.map(function(c){
         var g = v.g[c.k], max = Math.max.apply(null, g), top = g.filter(function(n){ return n === max; }).length > 1 ? -1 : g.indexOf(max);
@@ -1913,7 +1937,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 44px;font-size:14px;color
     $('tb-sub').textContent = 'Les ' + D.measures.length + ' lignes du site, tous candidats confondus. Cliquez un sujet pour le filtrer.';
     $('tbars').innerHTML = T.map(function(th){ var n = cnt[th.k] || 0; return '<button type="button" class="tb" data-t="' + th.k + '" title="' + esc(th.n + ' : ' + n + ' lignes') + '"><span class="tbl">' + ICON[th.k] + SHORT[th.k] + '</span><span class="tbt"><i style="width:calc(' + Math.round(100 * n / (max || 1)) + '% - 30px)"></i><b>' + n + '</b></span></button>'; }).join('');
     $('tbars').addEventListener('click', function(e){ var b = e.target.closest('button'); if (!b) return; state.t = b.dataset.t; sync(); try { $('mesures').scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (err) {} });
-    $('v-grid').addEventListener('click', function(e){ var b = e.target.closest('button[data-sc]'), el = b && document.getElementById('sc-' + b.dataset.sc); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+    $('v-grid').addEventListener('click', function(e){ var b = e.target.closest('button[data-sc]'), el = b && document.getElementById('vd-' + b.dataset.sc); if (!el) return; el.hidden = !el.hidden; b.setAttribute('aria-expanded', !el.hidden); });
     $('fiche').addEventListener('click', function(e){ var b = e.target.closest('.fp'), el = b && $('fiche').querySelector('.ftheme[data-ft="' + b.dataset.ft + '"]'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
   })();
   /* Frise : publications, débats et votes cités sur la page */
@@ -1966,7 +1990,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 44px;font-size:14px;color
     var SAMPLE = null, ctl = null, turns = [];
     var EX = ['Je vends ma société dans deux ans', 'J\'ai des BSPCE dans une startup', 'Je lève un fonds de capital-risque', 'Je recrute des ingénieurs étrangers', 'Ma startup fait de la R&D', 'Je vends du logiciel à l\'État'];
     exs.innerHTML = EX.map(function(x){ return '<button type="button">' + esc(x) + '</button>'; }).join('');
-    function avail(ok){ tab.hidden = !ok; form.hidden = !ok; exs.hidden = !ok; off.hidden = ok; }
+    function avail(ok){ if (tab) tab.hidden = true; form.hidden = !ok; exs.hidden = !ok; off.hidden = ok; }
     avail(false);
     if (window.claude && window.claude.use) { try { window.claude.use('sample').then(function(s){ SAMPLE = s || null; avail(!!SAMPLE); }, function(){}); } catch (err) {} }
     function rules(){
