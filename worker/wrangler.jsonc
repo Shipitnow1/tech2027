@@ -1,0 +1,15 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "tech2027-votes",
+  "main": "src/index.js",
+  "compatibility_date": "2026-08-01",
+  // La base est créée toute seule au premier déploiement.
+  "d1_databases": [{ "binding": "DB", "database_name": "tech2027-votes" }],
+  "triggers": { "crons": ["17 * * * *"] },
+  "vars": {
+    "ORIGINS": "https://tech2027.fr,https://www.tech2027.fr",
+    // Nombre de propositions par organisation, et plafond pour celles des visiteurs (v).
+    "LIMITS": "fd:24,fi:10,nu:5,cp:34,v:300"
+  },
+  "observability": { "enabled": true }
+}

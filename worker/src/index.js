@@ -1,0 +1,176 @@
+// Présidentielle Tech 2027 : serveur de votes et de suggestions.
+// Un vote par navigateur et par proposition, plafonné par réseau et par jour.
+// Aucune adresse IP n'est conservée : seulement une empreinte salée, qui change chaque jour.
+
+const PF = { f: 'Founder', s: 'Employee', i: 'Investor' };   // libellés de la file Notion
+const NET_PID_CAP = 25;    // votes par proposition, par réseau et par jour
+const NET_DAY_CAP = 1500;  // votes par réseau et par jour
+const SUG_NET_CAP = 3;     // suggestions par réseau et par jour
+const SCHEMA = [
+  "CREATE TABLE IF NOT EXISTS meta (k TEXT PRIMARY KEY, v TEXT NOT NULL) WITHOUT ROWID",
+  "CREATE TABLE IF NOT EXISTS votes (pid TEXT NOT NULL, cid TEXT NOT NULL, net TEXT NOT NULL, pf TEXT NOT NULL DEFAULT '', ts INTEGER NOT NULL, PRIMARY KEY (pid, cid)) WITHOUT ROWID",
+  "CREATE INDEX IF NOT EXISTS votes_net ON votes (net, pid)",
+  "CREATE TABLE IF NOT EXISTS counts (pid TEXT NOT NULL, pf TEXT NOT NULL, n INTEGER NOT NULL, PRIMARY KEY (pid, pf)) WITHOUT ROWID",
+  "CREATE TABLE IF NOT EXISTS suggestions (id INTEGER PRIMARY KEY AUTOINCREMENT, x TEXT NOT NULL, pf TEXT NOT NULL DEFAULT '', name TEXT NOT NULL DEFAULT '', link TEXT NOT NULL DEFAULT '', net TEXT NOT NULL, ts INTEGER NOT NULL, sent INTEGER NOT NULL DEFAULT 0)",
+  "CREATE INDEX IF NOT EXISTS sug_net ON suggestions (net)"
+];
+
+let READY = null;   // promesse : schéma créé et sel chargé, une fois par instance
+let SALT = '';
+let MEM = null;     // { at, body } : totaux gardés 15 secondes en mémoire
+
+async function ready(env) {
+  if (!READY) READY = (async () => {
+    await env.DB.batch(SCHEMA.map(s => env.DB.prepare(s)));
+    const fresh = hex(crypto.getRandomValues(new Uint8Array(32)));
+    await env.DB.prepare("INSERT OR IGNORE INTO meta (k, v) VALUES ('salt', ?1)").bind(fresh).run();
+    const row = await env.DB.prepare("SELECT v FROM meta WHERE k = 'salt'").first();
+    SALT = (env.SALT || '') + row.v;
+  })().catch(e => { READY = null; throw e; });
+  return READY;
+}
+
+const hex = u8 => [...u8].map(b => b.toString(16).padStart(2, '0')).join('');
+async function sha(s) { return hex(new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)))); }
+const day = () => new Date().toISOString().slice(0, 10);
+
+function origins(env) { return String(env.ORIGINS || 'https://tech2027.fr').split(',').map(s => s.trim()).filter(Boolean); }
+function allowed(req, env) {
+  const o = req.headers.get('Origin') || '';
+  if (origins(env).includes(o)) return o;
+  if (env.DEV === '1' && /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(o)) return o;
+  return '';
+}
+function cors(req, env) {
+  return { 'Access-Control-Allow-Origin': allowed(req, env) || origins(env)[0], 'Vary': 'Origin',
+    'Access-Control-Allow-Methods': 'GET, POST, OPTIONS', 'Access-Control-Allow-Headers': 'content-type', 'Access-Control-Max-Age': '86400' };
+}
+function json(req, env, data, status, extra) {
+  return new Response(JSON.stringify(data), { status: status || 200,
+    headers: Object.assign({ 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', 'x-content-type-options': 'nosniff' }, cors(req, env), extra || {}) });
+}
+async function body(req) {
+  const t = await req.text();
+  if (!t || t.length > 4000) return null;
+  try { const o = JSON.parse(t); return o && typeof o === 'object' && !Array.isArray(o) ? o : null; } catch (e) { return null; }
+}
+function limits(env) {
+  const o = {};
+  String(env.LIMITS || 'fd:24,fi:10,nu:5,cp:34,v:300').split(',').forEach(p => { const m = /^\s*([a-z]{1,4}):(\d{1,4})\s*$/.exec(p); if (m) o[m[1]] = +m[2]; });
+  return o;
+}
+function validPid(id, env) {
+  const m = /^([a-z]{1,4})-([1-9]\d{0,3})$/.exec(id); if (!m) return false;
+  const max = limits(env)[m[1]]; return !!max && +m[2] <= max;
+}
+async function who(req, c) {
+  const ip = req.headers.get('CF-Connecting-IP') || '0.0.0.0';
+  return [ (await sha(SALT + '|c|' + c)).slice(0, 32), (await sha(SALT + '|n|' + day() + '|' + ip)).slice(0, 24) ];
+}
+const clean = (s, max) => String(s == null ? '' : s).replace(/[\x00-\x1f\x7f\u2028\u2029]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, max);
+
+async function totals(env) {
+  if (MEM && Date.now() - MEM.at < 15000) return MEM.body;
+  const rs = await env.DB.prepare('SELECT pid, pf, n FROM counts WHERE n > 0').all();
+  const t = {}, p = {}; let n = 0;
+  for (const r of rs.results) {
+    t[r.pid] = (t[r.pid] || 0) + r.n; n += r.n;
+    if (r.pf) { (p[r.pid] = p[r.pid] || {})[r.pf] = r.n; }
+  }
+  MEM = { at: Date.now(), body: { t, p, n } };
+  return MEM.body;
+}
+
+async function vote(req, env) {
+  const b = await body(req); if (!b) return json(req, env, { error: 'bad_request' }, 400);
+  const id = String(b.id || ''), on = b.on !== false, pf = PF[b.pf] ? b.pf : '', c = String(b.c || '');
+  if (!validPid(id, env) || !/^[a-f0-9]{16,64}$/.test(c)) return json(req, env, { error: 'bad_request' }, 400);
+  const [cid, net] = await who(req, c), db = env.DB, now = Date.now();
+  const cur = await db.prepare('SELECT pf FROM votes WHERE pid = ?1 AND cid = ?2').bind(id, cid).first();
+  let mine = !!cur;
+  if (on && !cur) {
+    const r = await db.prepare('SELECT COUNT(*) AS a, COALESCE(SUM(pid = ?2), 0) AS p FROM votes WHERE net = ?1').bind(net, id).first();
+    if (r.p >= NET_PID_CAP || r.a >= NET_DAY_CAP) return json(req, env, { error: 'limit' }, 429);
+    try {
+      await db.batch([
+        db.prepare('INSERT INTO votes (pid, cid, net, pf, ts) VALUES (?1, ?2, ?3, ?4, ?5)').bind(id, cid, net, pf, now),
+        db.prepare('INSERT INTO counts (pid, pf, n) VALUES (?1, ?2, 1) ON CONFLICT (pid, pf) DO UPDATE SET n = n + 1').bind(id, pf)
+      ]);
+    } catch (e) { if (!/UNIQUE|constraint/i.test(String(e && e.message))) throw e; }   // déjà voté entre-temps : rien à compter
+    mine = true; MEM = null;
+  } else if (on && cur && pf && cur.pf !== pf) {
+    await db.batch([
+      db.prepare('UPDATE counts SET n = n - (SELECT COUNT(*) FROM votes WHERE pid = ?1 AND cid = ?2 AND pf = ?3) WHERE pid = ?1 AND pf = ?3').bind(id, cid, cur.pf),
+      db.prepare('INSERT INTO counts (pid, pf, n) SELECT ?1, ?4, 1 WHERE EXISTS (SELECT 1 FROM votes WHERE pid = ?1 AND cid = ?2 AND pf = ?3) ON CONFLICT (pid, pf) DO UPDATE SET n = n + 1').bind(id, cid, cur.pf, pf),
+      db.prepare('UPDATE votes SET pf = ?4 WHERE pid = ?1 AND cid = ?2 AND pf = ?3').bind(id, cid, cur.pf, pf)
+    ]);
+    MEM = null;
+  } else if (!on && cur) {
+    await db.batch([
+      db.prepare('UPDATE counts SET n = n - (SELECT COUNT(*) FROM votes WHERE pid = ?1 AND cid = ?2) WHERE pid = ?1 AND pf = ?3').bind(id, cid, cur.pf),
+      db.prepare('DELETE FROM votes WHERE pid = ?1 AND cid = ?2').bind(id, cid)
+    ]);
+    mine = false; MEM = null;
+  }
+  const t = await db.prepare('SELECT COALESCE(SUM(n), 0) AS n FROM counts WHERE pid = ?1').bind(id).first();
+  return json(req, env, { id, on: mine, n: t.n });
+}
+
+async function toNotion(env, row) {
+  if (!env.NOTION_TOKEN || !env.NOTION_DB) return false;
+  const txt = s => [{ type: 'text', text: { content: s } }];
+  const props = {
+    'Proposal': { title: txt(row.x) },
+    'Status': { select: { name: 'To review' } },
+    'Profile': { select: { name: PF[row.pf] || 'Not given' } },
+    'Received': { date: { start: new Date(row.ts).toISOString() } }
+  };
+  if (row.name) props['Name'] = { rich_text: txt(row.name) };
+  if (row.link) props['Link'] = { url: row.link };
+  const r = await fetch('https://api.notion.com/v1/pages', { method: 'POST',
+    headers: { 'authorization': 'Bearer ' + env.NOTION_TOKEN, 'notion-version': '2022-06-28', 'content-type': 'application/json' },
+    body: JSON.stringify({ parent: { database_id: env.NOTION_DB }, properties: props }) });
+  if (!r.ok) return false;
+  await env.DB.prepare('UPDATE suggestions SET sent = 1 WHERE id = ?1').bind(row.id).run();
+  return true;
+}
+
+async function suggest(req, env, ctx) {
+  const b = await body(req); if (!b) return json(req, env, { error: 'bad_request' }, 400);
+  if (b.w) return json(req, env, { ok: true });   // champ piège rempli : un robot, on n'enregistre rien
+  const x = clean(b.x, 400), pf = PF[b.pf] ? b.pf : '', name = clean(b.name, 80), link = clean(b.link, 200), c = String(b.c || '');
+  if (x.length < 20 || !/^[a-f0-9]{16,64}$/.test(c)) return json(req, env, { error: 'bad_request' }, 400);
+  if (link && !/^https:\/\/([a-z]{2,3}\.)?linkedin\.com\/in\/[^\s?#]{2,100}\/?$/i.test(link)) return json(req, env, { error: 'bad_link' }, 400);
+  const [, net] = await who(req, c), db = env.DB, now = Date.now();
+  const r = await db.prepare('SELECT COUNT(*) AS n FROM suggestions WHERE net = ?1').bind(net).first();
+  if (r.n >= SUG_NET_CAP) return json(req, env, { error: 'limit' }, 429);
+  const ins = await db.prepare('INSERT INTO suggestions (x, pf, name, link, net, ts) VALUES (?1, ?2, ?3, ?4, ?5, ?6)').bind(x, pf, name, link, net, now).run();
+  ctx.waitUntil(toNotion(env, { id: ins.meta.last_row_id, x, pf, name, link, ts: now }).catch(() => false));
+  return json(req, env, { ok: true });
+}
+
+export default {
+  async fetch(req, env, ctx) {
+    const url = new URL(req.url);
+    if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors(req, env) });
+    try {
+      if (req.method === 'GET' && url.pathname === '/') return json(req, env, { ok: true, service: 'tech2027-votes' });
+      if (req.method === 'GET' && url.pathname === '/v1/votes') { await ready(env); return json(req, env, await totals(env), 200, { 'cache-control': 'public, max-age=15' }); }
+      if (req.method === 'POST' && (url.pathname === '/v1/vote' || url.pathname === '/v1/suggest')) {
+        if (!allowed(req, env)) return json(req, env, { error: 'origin' }, 403);
+        await ready(env);
+        return url.pathname === '/v1/vote' ? await vote(req, env) : await suggest(req, env, ctx);
+      }
+      return json(req, env, { error: 'not_found' }, 404);
+    } catch (e) {
+      console.error('error', e && e.message);
+      return json(req, env, { error: 'server' }, 500);
+    }
+  },
+  // Toutes les heures : renvoie vers Notion les suggestions qui n'ont pas pu partir.
+  async scheduled(event, env, ctx) {
+    await ready(env);
+    const rs = await env.DB.prepare('SELECT id, x, pf, name, link, ts FROM suggestions WHERE sent = 0 AND ts < ?1 ORDER BY id LIMIT 10').bind(Date.now() - 60000).all();
+    for (const row of rs.results) { try { await toNotion(env, row); } catch (e) {} }
+  }
+};
