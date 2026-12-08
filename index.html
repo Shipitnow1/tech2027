@@ -959,6 +959,39 @@ footer{border-top:1px solid var(--line);padding:22px 0 44px;font-size:14px;color
   span.cell{font-size:0}span.cell::after{content:"–";font-size:13px}
   .maphead p{display:none}
 }
+
+/* ===== Style 2026-12-08 : mouvement, fiches en affiche, cartes, barre basse ===== */
+.tile,.vcard{border:0;border-radius:20px;box-shadow:0 1px 2px rgba(12,15,20,.05),0 8px 24px -12px rgba(12,15,20,.14)}
+.rep{gap:18px}
+.tile{padding:24px}
+.fhead{position:relative;overflow:hidden;background:radial-gradient(120% 140% at 0% 0%,color-mix(in srgb,var(--cc) 55%,#0C0F14) 0%,#0C0F14 62%);color:#F5F6F8;border-radius:24px;padding:36px 34px;margin-top:22px;gap:30px}
+.fhead::after{content:"";position:absolute;right:-60px;top:-60px;width:260px;height:260px;border-radius:50%;background:var(--cc);opacity:.22;filter:blur(30px);pointer-events:none}
+.fhead > *{position:relative;z-index:1}
+.fhead .av{width:140px;height:140px;box-shadow:0 0 0 4px var(--cc),0 18px 40px -16px rgba(0,0,0,.6)}
+.fhead h2{color:#fff;font-size:clamp(38px,6vw,72px);letter-spacing:-.025em;line-height:.98}
+.fhead p{color:rgba(245,246,248,.72)}
+.fhead .fstat{color:rgba(245,246,248,.86)}
+.fhead .oleg{color:rgba(245,246,248,.7)}
+.fhead .tact .btn{background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.25)}
+.fprof .fp{border:0;border-radius:18px;box-shadow:0 1px 2px rgba(12,15,20,.05),0 8px 22px -14px rgba(12,15,20,.18);transition:transform .2s ease,box-shadow .2s ease}
+.fprof .fp:hover{transform:translateY(-2px);box-shadow:0 2px 4px rgba(12,15,20,.06),0 14px 30px -14px rgba(12,15,20,.24)}
+@media (max-width:700px){.fhead{flex-direction:column;align-items:flex-start;padding:26px 22px;gap:18px}.fhead .av{width:96px;height:96px}}
+@media (prefers-reduced-motion:no-preference){
+  [data-view]:not([hidden]),#fiche:not([hidden]){animation:vin .42s cubic-bezier(.2,.7,.2,1) both}
+  @keyframes vin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  .rv{opacity:0;transform:translateY(18px);transition:opacity .6s cubic-bezier(.2,.7,.2,1),transform .6s cubic-bezier(.2,.7,.2,1)}
+  .rv.in{opacity:1;transform:none}
+  .tabs a{transition:background .2s ease,color .2s ease}
+  .btn,.chip{transition:background .15s ease,border-color .15s ease,color .15s ease,transform .15s ease}
+  .btn:active,.chip:active{transform:scale(.97)}
+}
+@media (max-width:700px){
+  body{padding-bottom:calc(66px + env(safe-area-inset-bottom))}
+  .brand{display:block;font-size:12px}
+  .tabs{position:fixed;left:0;right:0;bottom:0;z-index:40;margin:0;display:grid;grid-template-columns:repeat(4,1fr);gap:0;padding:6px 6px calc(6px + env(safe-area-inset-bottom));background:rgba(12,15,20,.92);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-top:1px solid var(--hero-line)}
+  .tabs a{text-align:center;font-size:12.5px;padding:10px 4px;border-radius:12px}
+  .tabs a[aria-current="page"]{background:rgba(245,246,248,.14);color:#fff}
+}
 </style>
 
 <script type="application/json" id="data">
@@ -1372,7 +1405,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 44px;font-size:14px;color
     var grp = function(g){ var max = Math.max.apply(null, g), top = g.filter(function(x){ return x === max; }).length > 1 ? -1 : g.indexOf(max);
       return '<span class="pos ' + (top < 0 ? 'part' : CLS[top]) + '">' + (top < 0 ? 'Partagé' : LAB[top]) + '</span>' + vbar(g) + '<small>' + g.map(function(x, i){ return x ? x + ' ' + LAB[i].toLowerCase() + (i === 2 && x > 1 ? 's' : '') : ''; }).filter(Boolean).join(', ') + '</small>'; };
     var h = '<nav class="fnav" aria-label="Changer de candidat"><a class="back" href="#tout">Tous les candidats</a><div class="scroll">' + C.map(function(x){ return '<a class="chip" href="#fiche-' + x.h + '"' + (x.k === k ? ' aria-current="page"' : '') + '>' + av(x.k, 28) + esc(x.s) + '</a>'; }).join('') + '</div></nav>' +
-      '<header class="fhead">' + av(k, 96) + '<div><h2>' + esc(c.n) + '</h2><p>' + esc(c.p) + '</p><p class="fstat">' + ms.length + ' mesures relevées : ' + n.A + ' lues dans une source du candidat, ' + n.D + ' dites en débat, ' + n.B + ' rapportées par la presse.' +
+      '<header class="fhead" style="--cc:' + (c.col || '#1F3BFF') + '">' + av(k, 140) + '<div><h2>' + esc(c.n) + '</h2><p>' + esc(c.p) + '</p><p class="fstat">' + ms.length + ' mesures relevées : ' + n.A + ' lues dans une source du candidat, ' + n.D + ' dites en débat, ' + n.B + ' rapportées par la presse.' +
       (n.D ? '' : ' Absent du débat IA de BFMTV du 4 décembre 2026.') + '</p>' + obar(n) + '</div></header>' +
       (DL || PUB ? '<div class="tact fimg"><button type="button" class="btn dl" data-img="c:' + k + '">Image à partager</button></div>' : '') + '<aside class="fteam"><div><b>Vous faites partie de l\'équipe ' + esc(deNom(c.n)) + ' ?</b><span>Proposez une correction ou un ajout, avec sa source publique.</span></div><button type="button" class="btn team" data-c="' + k + '">Proposer une modification</button></aside>';
     h += '<h3 class="fh">Ses mesures, sujet par sujet</h3><p class="fsub">Cliquez une ligne pour voir sa source. Une rubrique vide veut dire que les sources consultées n\'en parlent pas.</p><div class="fprof">' + T.map(function(t){
@@ -2080,7 +2113,17 @@ footer{border-top:1px solid var(--line);padding:22px 0 44px;font-size:14px;color
   }
   hit();
   window.addEventListener('hashchange', hit);
+
 })();
+</script>
+<script>
+  /* Apparition douce au défilement */
+  (function(){
+    if (!('IntersectionObserver' in window) || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
+    var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { rootMargin: '0px 0px -8% 0px' });
+    function arm(){ document.querySelectorAll('.tile, .vcard, .fd .fdcol, .xs, .mb, .ftheme').forEach(function(el){ if (el.dataset.rv) return; el.dataset.rv = 1; var r = el.getBoundingClientRect(); if (r.top < innerHeight) return; el.classList.add('rv'); io.observe(el); }); }
+    arm(); window.addEventListener('hashchange', function(){ setTimeout(arm, 60); });
+  })();
 </script>
 </body>
 </html>
