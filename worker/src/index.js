@@ -25,7 +25,14 @@ const SCHEMA = [
   "CREATE INDEX IF NOT EXISTS notes_net ON notes (net, pid)",
   "CREATE INDEX IF NOT EXISTS notes_cid ON notes (cid)",
   "CREATE TABLE IF NOT EXISTS rates (pid TEXT NOT NULL, pf TEXT NOT NULL, " + [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(k => 'c' + k + ' INTEGER NOT NULL DEFAULT 0').join(', ') + ", PRIMARY KEY (pid, pf)) WITHOUT ROWID",
-  "CREATE TABLE IF NOT EXISTS ask (day TEXT NOT NULL, net TEXT NOT NULL, n INTEGER NOT NULL DEFAULT 0, neu REAL NOT NULL DEFAULT 0, PRIMARY KEY (day, net)) WITHOUT ROWID"
+  "CREATE TABLE IF NOT EXISTS ask (day TEXT NOT NULL, net TEXT NOT NULL, n INTEGER NOT NULL DEFAULT 0, neu REAL NOT NULL DEFAULT 0, PRIMARY KEY (day, net)) WITHOUT ROWID",
+  // Participations validées par email : une personne = une empreinte d'adresse email. L'adresse elle-même n'est gardée que pour qui demande à être tenu informé.
+  "CREATE TABLE IF NOT EXISTS people (id TEXT PRIMARY KEY, prof TEXT NOT NULL DEFAULT '{}', pf TEXT NOT NULL DEFAULT '', cv TEXT NOT NULL, cts INTEGER NOT NULL, news INTEGER NOT NULL DEFAULT 0, created INTEGER NOT NULL, updated INTEGER NOT NULL) WITHOUT ROWID",
+  "CREATE TABLE IF NOT EXISTS links (cid TEXT PRIMARY KEY, person TEXT NOT NULL, ts INTEGER NOT NULL) WITHOUT ROWID",
+  "CREATE INDEX IF NOT EXISTS links_person ON links (person)",
+  "CREATE TABLE IF NOT EXISTS tokens (t TEXT PRIMARY KEY, kind TEXT NOT NULL, person TEXT NOT NULL, cid TEXT NOT NULL DEFAULT '', prof TEXT NOT NULL DEFAULT '{}', news INTEGER NOT NULL DEFAULT 0, mail TEXT NOT NULL DEFAULT '', net TEXT NOT NULL, exp INTEGER NOT NULL) WITHOUT ROWID",
+  "CREATE INDEX IF NOT EXISTS tokens_net ON tokens (net)",
+  "CREATE TABLE IF NOT EXISTS news (person TEXT PRIMARY KEY, mail TEXT NOT NULL, ts INTEGER NOT NULL) WITHOUT ROWID"
 ];
 
 let READY = null;   // promesse : schéma créé et sel chargé, une fois par instance
@@ -98,9 +105,13 @@ async function totals(env) {
     a.forEach((v, k) => { o.a[k] += v; }); if (x.pf) o[x.pf] = a;
   }
   const um = await env.DB.prepare("SELECT v FROM meta WHERE k = 'raters'").first(), u = um ? Math.max(0, +um.v || 0) : 0;
+  const { rv, uv, rp } = await validated(env);
   let ask = false;
   if (env.AI) { const a = await env.DB.prepare("SELECT neu FROM ask WHERE day = ?1 AND net = '*'").bind(day()).first(); ask = !a || a.neu < budget(env); }
-  MEM = { at: Date.now(), body: ask ? { t, p, n, r, u, ask: true } : { t, p, n, r, u } };
+  const out = { t, p, n, r, u, rv, uv, rp }; if (ask) out.ask = true;
+  // La validation par email n'ouvre sur le site que quand l'envoi et la vérification anti-robot sont configurés.
+  if (env.EMAIL && env.MAIL_FROM && env.TURNSTILE_SECRET) out.pj = true;
+  MEM = { at: Date.now(), body: out };
   return MEM.body;
 }
 
@@ -230,6 +241,161 @@ async function rebuild(env) {
   MEM = null;
 }
 
+// ---------- Participations validées ----------
+// Une personne compte une fois : pour chaque proposition, sa note la plus récente, quel que soit le navigateur.
+// Les résultats par profil ne sont publiés que pour un groupe d'au moins MIN_GROUP personnes.
+const MIN_GROUP = 10;
+const CLAIM_NET_CAP = 5;        // demandes de lien par réseau et par jour
+const CLAIM_MAIL_CAP = 3;       // liens envoyés à une même adresse par jour
+const TOKEN_HOURS = 48;
+const CONSENT_V = 'c1-2026-12-09';
+const PROF = {   // valeurs permises, rien d'autre n'est gardé
+  r: ['fond', 'sal_st', 'sal_gg', 'inv', 'indep', 'etu', 'pub', 'autre'],
+  s: ['1', '2-10', '11-50', '51-250', '251-5000', '5000+', 'na'],
+  sec: ['logiciel', 'ia', 'deeptech', 'fintech', 'sante', 'climat', 'conso', 'services', 'public', 'autre'],
+  st: ['none', 'seed', 'a', 'b', 'ipo', 'na'],
+  reg: ['ara', 'bfc', 'bre', 'cvl', 'cor', 'ges', 'hdf', 'idf', 'nor', 'naq', 'occ', 'pdl', 'pac', 'om', 'etr'],
+  age: ['18-24', '25-34', '35-44', '45-54', '55-64', '65+'],
+  g: ['f', 'h', 'a'],
+  src: ['linkedin', 'x', 'presse', 'bao', 'org', 'newsletter', 'recherche', 'autre'],
+  el: ['o', 'n']
+};
+const R2PF = { fond: 'f', sal_st: 's', sal_gg: 's', inv: 'i' };
+const DISPOSABLE = new Set(('yopmail.com yopmail.fr yopmail.net mailinator.com guerrillamail.com guerrillamail.net sharklasers.com grr.la 10minutemail.com 10minutemail.net tempmail.com temp-mail.org temp-mail.io tempmailo.com throwawaymail.com trashmail.com trashmail.fr jetable.org jetable.fr getnada.com nada.email dispostable.com maildrop.cc mailnesia.com mohmal.com mintemail.com fakeinbox.com spamgourmet.com emailondeck.com tempinbox.com moakt.com burnermail.io mailpoof.com tmpmail.org tmpmail.net discard.email 33mail.com spambox.us anonaddy.me trbvm.com mail.tm emailfake.com crazymailing.com mailcatch.com inboxkitten.com mytemp.email').split(' '));
+
+function profIn(o) {
+  const p = {}; if (!o || typeof o !== 'object') return p;
+  for (const k of Object.keys(PROF)) if (PROF[k].includes(o[k])) p[k] = o[k];
+  return p;
+}
+function mailIn(e) {
+  const m = String(e || '').trim().toLowerCase();
+  if (m.length > 120 || !/^[a-z0-9._%+-]{1,64}@[a-z0-9.-]{1,80}\.[a-z]{2,24}$/.test(m)) return '';
+  return m;
+}
+function canon(m) {   // une adresse Gmail avec des points ou un +suffixe reste la même personne
+  let [u, d] = m.split('@'); if (d === 'googlemail.com') d = 'gmail.com';
+  u = u.replace(/\+.*$/, ''); if (d === 'gmail.com') u = u.replace(/\./g, '');
+  return u + '@' + d;
+}
+const personOf = async m => (await sha(SALT + '|e|' + canon(m))).slice(0, 32);
+const tok = () => hex(crypto.getRandomValues(new Uint8Array(24)));
+function site(env) { return String(env.SITE || origins(env)[0] || 'https://tech2027.fr').replace(/\/+$/, ''); }
+
+async function human(req, env, t) {
+  if (!env.TURNSTILE_SECRET) return env.DEV === '1';
+  const f = new FormData(); f.append('secret', env.TURNSTILE_SECRET); f.append('response', String(t || '').slice(0, 2048));
+  const ip = req.headers.get('CF-Connecting-IP'); if (ip) f.append('remoteip', ip);
+  try { const r = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', { method: 'POST', body: f }); const j = await r.json(); return !!j.success; } catch (e) { return false; }
+}
+async function mail(env, to, subject, text, html) {
+  if (env.EMAIL && env.MAIL_FROM) { await env.EMAIL.send({ from: { email: env.MAIL_FROM, name: 'Présidentielle Tech 2027' }, to, subject, text, html }); return 'sent'; }
+  if (env.DEV === '1') return 'dev';
+  throw new Error('mail_off');
+}
+const escH = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+function letter(kind, link) {
+  const v = kind === 'v';
+  const subject = v ? 'Validez votre participation à Présidentielle Tech 2027' : 'Supprimer vos réponses à Présidentielle Tech 2027';
+  const lines = v ? ['Bonjour,', 'Pour que vos réponses au test comptent dans les résultats, ouvrez ce lien dans les 48 heures :', link, 'Une adresse email correspond à une seule participation : si vous revenez plus tard avec la même adresse, vous modifiez vos réponses, vous n\'en ajoutez pas.', 'Si vous n\'avez rien demandé, ignorez ce message : rien ne sera enregistré.']
+                   : ['Bonjour,', 'Pour supprimer votre participation, votre profil et vos notes, ouvrez ce lien dans les 48 heures :', link, 'Si vous n\'avez rien demandé, ignorez ce message.'];
+  const text = lines.join('\n\n') + '\n\nPrésidentielle Tech 2027 · tech2027.fr';
+  const html = '<div style="font-family:Arial,sans-serif;font-size:15px;line-height:1.5;color:#15181F">' + lines.map(l => l === link ? '<p><a href="' + escH(link) + '" style="display:inline-block;background:#4C6BFF;color:#fff;padding:10px 16px;border-radius:8px;text-decoration:none">' + (v ? 'Valider ma participation' : 'Supprimer mes données') + '</a></p>' : '<p>' + escH(l) + '</p>').join('') + '<p style="color:#6B7280;font-size:13px">Présidentielle Tech 2027 · tech2027.fr</p></div>';
+  return { subject, text, html };
+}
+
+// Demande de validation : envoie un lien à l'adresse donnée. Rien n'est enregistré comme participation avant le clic.
+async function claim(req, env, kind) {
+  const b = await body(req); if (!b) return json(req, env, { error: 'bad_request' }, 400);
+  if (b.w) return json(req, env, { ok: true });   // champ piège
+  const m = mailIn(b.e), c = String(b.c || '');
+  if (!m || !/^[a-f0-9]{16,64}$/.test(c)) return json(req, env, { error: 'bad_request' }, 400);
+  if (kind === 'v' && b.ok !== true) return json(req, env, { error: 'consent' }, 400);
+  if (DISPOSABLE.has(m.split('@')[1])) return json(req, env, { error: 'disposable' }, 400);
+  if (!(await human(req, env, b.ts))) return json(req, env, { error: 'captcha' }, 403);
+  const [cid, net] = await who(req, c), db = env.DB, now = Date.now(), person = await personOf(m);
+  const k = await db.prepare('SELECT COALESCE(SUM(net = ?1), 0) AS a, COALESCE(SUM(person = ?2), 0) AS p FROM tokens WHERE net = ?1 OR person = ?2').bind(net, person).first();
+  if (k.a >= CLAIM_NET_CAP || k.p >= CLAIM_MAIL_CAP) return json(req, env, { error: 'limit' }, 429);
+  if (kind === 'x') { const ex = await db.prepare('SELECT 1 FROM people WHERE id = ?1').bind(person).first(); if (!ex) return json(req, env, { ok: true }); }   // même réponse : on ne révèle pas qui a participé
+  const t = tok(), prof = JSON.stringify(profIn(b.p)), news = b.news === true ? 1 : 0;
+  await db.prepare('INSERT INTO tokens (t, kind, person, cid, prof, news, mail, net, exp) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9)')
+    .bind(await sha(t), kind, person, kind === 'v' ? cid : '', prof, news, news ? m : '', net, now + TOKEN_HOURS * 3600e3).run();
+  const link = new URL(req.url).origin + '/v1/confirm?t=' + t, L = letter(kind, link);
+  let how;
+  try { how = await mail(env, m, L.subject, L.text, L.html); } catch (e) {
+    await db.prepare('DELETE FROM tokens WHERE t = ?1').bind(await sha(t)).run();
+    console.error('mail', String(e && e.message).slice(0, 200)); return json(req, env, { error: 'mail' }, 502);
+  }
+  return json(req, env, how === 'dev' ? { ok: true, dev: link } : { ok: true });
+}
+
+// Le lien de l'email : valide la participation, ou supprime tout.
+async function confirm(req, env) {
+  const t = new URL(req.url).searchParams.get('t') || '', go = h => Response.redirect(site(env) + '/#' + h, 302);
+  if (!/^[a-f0-9]{48}$/.test(t)) return go('participation-lien');
+  const db = env.DB, now = Date.now(), th = await sha(t);
+  const row = await db.prepare('SELECT * FROM tokens WHERE t = ?1').bind(th).first();
+  if (!row || row.exp < now) { if (row) await db.prepare('DELETE FROM tokens WHERE t = ?1').bind(th).run(); return go('participation-lien'); }
+  if (row.kind === 'x') { await forgetPerson(env, row.person); await db.prepare('DELETE FROM tokens WHERE person = ?1').bind(row.person).run(); return go('participation-supprimee'); }
+  const prof = JSON.parse(row.prof || '{}'), pf = R2PF[prof.r] || '';
+  const old = await db.prepare('SELECT prof FROM people WHERE id = ?1').bind(row.person).first();
+  const merged = Object.keys(prof).length ? prof : (old ? JSON.parse(old.prof || '{}') : {});
+  const q = [
+    db.prepare('INSERT INTO people (id, prof, pf, cv, cts, news, created, updated) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?5, ?5) ON CONFLICT (id) DO UPDATE SET prof = ?2, pf = ?3, cv = ?4, cts = ?5, news = MAX(news, ?6), updated = ?5')
+      .bind(row.person, JSON.stringify(merged), R2PF[merged.r] || pf, CONSENT_V, now, row.news),
+    db.prepare('INSERT INTO links (cid, person, ts) VALUES (?1, ?2, ?3) ON CONFLICT (cid) DO UPDATE SET person = ?2, ts = ?3').bind(row.cid, row.person, now),
+    db.prepare('DELETE FROM tokens WHERE t = ?1').bind(th)
+  ];
+  if (row.news && row.mail) q.push(db.prepare('INSERT INTO news (person, mail, ts) VALUES (?1, ?2, ?3) ON CONFLICT (person) DO UPDATE SET mail = ?2, ts = ?3').bind(row.person, row.mail, now));
+  await db.batch(q); MEM = null;
+  return go('participation-validee');
+}
+
+async function forgetPerson(env, person) {
+  const db = env.DB;
+  await db.batch([
+    db.prepare('DELETE FROM notes WHERE cid IN (SELECT cid FROM links WHERE person = ?1)').bind(person),
+    db.prepare('DELETE FROM links WHERE person = ?1').bind(person),
+    db.prepare('DELETE FROM news WHERE person = ?1').bind(person),
+    db.prepare('DELETE FROM people WHERE id = ?1').bind(person)
+  ]);
+  await rebuild(env);
+}
+
+// Ce navigateur appartient-il à une participation validée ? Modifier son profil, ou tout supprimer, depuis ce navigateur.
+async function me(req, env, act) {
+  const b = await body(req); if (!b) return json(req, env, { error: 'bad_request' }, 400);
+  const c = String(b.c || ''); if (!/^[a-f0-9]{16,64}$/.test(c)) return json(req, env, { error: 'bad_request' }, 400);
+  const [cid] = await who(req, c), db = env.DB;
+  const l = await db.prepare('SELECT l.person, p.prof, p.news, p.updated FROM links l JOIN people p ON p.id = l.person WHERE l.cid = ?1').bind(cid).first();
+  if (!l) return json(req, env, { v: false });
+  if (act === 'forget') { await forgetPerson(env, l.person); return json(req, env, { v: false, gone: true }); }
+  if (act === 'profile') {
+    const p = profIn(b.p);
+    await db.prepare('UPDATE people SET prof = ?2, pf = ?3, updated = ?4 WHERE id = ?1').bind(l.person, JSON.stringify(p), R2PF[p.r] || '', Date.now()).run();
+    if (!b.news) await db.batch([db.prepare('UPDATE people SET news = 0 WHERE id = ?1').bind(l.person), db.prepare('DELETE FROM news WHERE person = ?1').bind(l.person)]);
+    MEM = null; return json(req, env, { v: true, p, news: !!b.news && !!l.news });
+  }
+  return json(req, env, { v: true, p: JSON.parse(l.prof || '{}'), news: !!l.news });
+}
+
+async function validated(env) {
+  const rs = await env.DB.prepare(`WITH v AS (SELECT l.person, p.prof, n.pid, n.n, ROW_NUMBER() OVER (PARTITION BY l.person, n.pid ORDER BY n.ts DESC) AS rk
+      FROM notes n JOIN links l ON l.cid = n.cid JOIN people p ON p.id = l.person)
+    SELECT pid, n, json_extract(prof, '$.r') AS role, COUNT(*) AS k FROM v WHERE rk = 1 GROUP BY pid, n, role`).all();
+  const rv = {}, byRole = {};
+  for (const x of rs.results) {
+    if (!(x.n >= 1 && x.n <= 10)) continue;
+    (rv[x.pid] = rv[x.pid] || [0, 0, 0, 0, 0, 0, 0, 0, 0, 0])[x.n - 1] += x.k;
+    if (x.role) { const o = byRole[x.role] = byRole[x.role] || {}; (o[x.pid] = o[x.pid] || [0, 0, 0, 0, 0, 0, 0, 0, 0, 0])[x.n - 1] += x.k; }
+  }
+  const uvr = await env.DB.prepare("SELECT COUNT(*) AS n, json_extract(prof, '$.r') AS role FROM people WHERE EXISTS (SELECT 1 FROM links l JOIN notes n ON n.cid = l.cid WHERE l.person = people.id) GROUP BY role").all();
+  let uv = 0; const big = {};
+  for (const x of uvr.results) { uv += x.n; if (x.role && x.n >= MIN_GROUP) big[x.role] = x.n; }
+  const rp = {}; for (const r of Object.keys(big)) rp[r] = { n: big[r], r: byRole[r] || {} };
+  return { rv, uv, rp };
+}
+
 async function toNotion(env, row) {
   if (!env.NOTION_TOKEN || !env.NOTION_DB) return false;
   const txt = s => [{ type: 'text', text: { content: s } }];
@@ -270,6 +436,13 @@ export default {
     try {
       if (req.method === 'GET' && url.pathname === '/') return json(req, env, { ok: true, service: 'tech2027-votes' });
       if (req.method === 'GET' && url.pathname === '/v1/votes') { await ready(env); return json(req, env, await totals(env), 200, { 'cache-control': 'public, max-age=15' }); }
+      if (req.method === 'GET' && url.pathname === '/v1/confirm') { await ready(env); return await confirm(req, env); }
+      if (req.method === 'POST' && ['/v1/claim', '/v1/unclaim', '/v1/me', '/v1/profile', '/v1/forget'].includes(url.pathname)) {
+        if (!allowed(req, env)) return json(req, env, { error: 'origin' }, 403);
+        await ready(env);
+        const p = url.pathname;
+        return p === '/v1/claim' ? await claim(req, env, 'v') : p === '/v1/unclaim' ? await claim(req, env, 'x') : await me(req, env, p === '/v1/me' ? '' : p.slice(4));
+      }
       if (req.method === 'POST' && (url.pathname === '/v1/vote' || url.pathname === '/v1/rate' || url.pathname === '/v1/suggest' || url.pathname === '/v1/ask')) {
         if (!allowed(req, env)) return json(req, env, { error: 'origin' }, 403);
         await ready(env);
@@ -288,5 +461,8 @@ export default {
     for (const row of rs.results) { try { await toNotion(env, row); } catch (e) {} }
     if (new Date(event && event.scheduledTime || Date.now()).getUTCHours() === 3 || (event && event.cron === 'rebuild')) await rebuild(env);
     await env.DB.prepare('DELETE FROM ask WHERE day < ?1').bind(new Date(Date.now() - 7 * 864e5).toISOString().slice(0, 10)).run();   // compteurs de l'assistant : une semaine, pas plus
+    await env.DB.prepare('DELETE FROM tokens WHERE exp < ?1').bind(Date.now()).run();   // liens non utilisés : 48 heures
+    const keep = Date.parse(env.KEEP_UNTIL || '2027-06-30T23:59:59Z');   // fin de conservation annoncée sur le site
+    if (Date.now() > keep) { await env.DB.batch(['DELETE FROM news', 'DELETE FROM links', 'DELETE FROM people', 'DELETE FROM tokens'].map(s => env.DB.prepare(s))); MEM = null; }
   }
 };
