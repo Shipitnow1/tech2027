@@ -125,8 +125,8 @@ h1 em{font-style:normal;color:var(--dot)}
     <div class="top">
       <p class="pill"><span id="pr-count"></span> propositions · <span id="m-count"></span> mesures de candidats · <span id="m-src"></span> sources · vérifié le <span id="m-date"></span></p>
       <h1>Ce que la tech demande au prochain président.</h1>
-      <p class="lede"><span class="pr-n"></span> propositions pour la tech, rassemblées et expliquées une par une. Notez leur importance de 1 à 10, voyez ce qu'en dit chaque candidat, partagez vos priorités.</p>
-      <div class="hcta"><a class="hbtn pri" href="#test">Faire le test · 3 minutes</a><a class="hbtn" href="#propositions">Voir les propositions</a></div>
+      <p class="lede"><span class="pr-n"></span> propositions pour la tech, rassemblées et expliquées une par une. Notez leur importance de 1 (peu important) à 10 (très important), voyez ce qu'en dit chaque candidat, partagez vos priorités.</p>
+      <div class="hcta"><a class="hbtn pri" href="#test">Faire le test · 3 minutes</a></div>
       <form class="hask" id="hask" hidden><label class="sr" for="hask-q">Poser une question à l'assistant</label><input id="hask-q" type="text" maxlength="300" autocomplete="off" placeholder="Posez votre question à l'assistant"><button type="submit">Demander</button></form>
       <ol class="h3f">
         <li><i>1</i><b>Comprenez</b><span>Chaque proposition est expliquée : ce qu'elle change pour vous, pour l'écosystème, et les questions qu'elle pose.</span></li>
@@ -141,7 +141,7 @@ h1 em{font-style:normal;color:var(--dot)}
   <div class="wrap">
     <div id="prl-demo"></div>
     <div class="prl-h"><div><h2 id="h-prl">Les propositions</h2>
-    <p class="sub"><span class="pr-n"></span> propositions rassemblées à partir des manifestes de l'écosystème, et soutenues par une ou plusieurs organisations. Chacune est expliquée, avec la position de chaque candidat. Les points à droite de chaque carte : plein, le candidat se prononce ; cerclé, il parle d'un sujet voisin ; vide, rien trouvé.</p></div><div class="vhs" id="vh-stat"></div></div>
+    <p class="sub"><span class="pr-n"></span> propositions rassemblées à partir des manifestes de l'écosystème, et soutenues par une ou plusieurs organisations. Les points à droite de chaque carte : plein, le candidat se prononce ; cerclé, il parle d'un sujet voisin ; vide, rien trouvé.</p></div><div class="vhs" id="vh-stat"></div></div>
     <div class="prf">
       <div class="row" id="prl-t" role="group" aria-label="Filtrer par thème"></div>
       <div class="row" id="prl-o" role="group" aria-label="Filtrer par organisation"></div>
@@ -764,6 +764,7 @@ body[data-vw="proposition"] .dpa{display:none}
 footer{border-top:1px solid var(--line);padding:22px 0 44px;font-size:14px;color:var(--muted);margin-top:30px}
 </style>
 <section class="wrap cols" id="methode" data-view="methode">
+  <nav class="msum" aria-label="Sommaire de la méthode"><p>Sur cette page</p><a href="#pourquoi" data-msum="pourquoi">Pourquoi ce site</a><a href="#methode" data-msum="m1">Ce qui entre sur le site</a><a href="#methode" data-msum="m2">Comment il est tenu à jour</a><a href="#methode" data-msum="m3">Ce que le site ne fait pas</a><a href="#methode" data-msum="m4">Corriger une erreur</a><a href="#donnees" data-msum="donnees">Données, citation et presse</a></nav>
   <div class="method">
     <div class="why" id="pourquoi">
       <h2>Pourquoi ce site</h2>
@@ -782,7 +783,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 44px;font-size:14px;color
     <h2>Méthode</h2>
     <p class="lede">Ce qui entre sur le site, comment il est tenu à jour, ce qu'il ne fait pas, et comment corriger une erreur.</p>
 
-    <div class="mb">
+    <div class="mb" id="m1">
       <h3><span class="n">1</span>Ce qui entre sur le site</h3>
     <p><b>Qui figure ici.</b> Les sept candidats déclarés à 5 % ou plus dans la moyenne de <a href="https://sondage-presidentielle.fr/en" rel="noopener">sondage-presidentielle.fr</a> au 3 décembre 2026, dans l'ordre de cette moyenne.</p>
     <p><b>Ce qui est retenu.</b> Une mesure entre si elle figure sur le site ou dans un document du candidat ou de son parti, ou si un média nommé la rapporte avec sa date. Les comparateurs servent à trouver, jamais à prouver.</p>
@@ -802,7 +803,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 44px;font-size:14px;color
     <p><b>Pour, contre ou pas de ligne.</b> Une case dit « pour » ou « contre » seulement si une ligne du candidat l'écrit ; un clic l'ouvre avec sa source. Une case disparaît si sa ligne n'est plus sur le site. Ce tableau ne compte rien et ne classe personne.</p>
     </div>
 
-    <div class="mb">
+    <div class="mb" id="m2">
       <h3><span class="n">2</span>Comment il est tenu à jour</h3>
     <ol class="flow" aria-label="Les quatre étapes de la vérification quotidienne">
       <li><b>Source officielle</b><span>Le site et le programme de chaque candidat sont relus chaque jour.</span></li>
@@ -813,14 +814,14 @@ footer{border-top:1px solid var(--line);padding:22px 0 44px;font-size:14px;color
     <p><b>La mise à jour.</b> Chaque jour, le site officiel et le programme de chaque candidat sont relus, et chaque ligne est comparée à sa source. Un changement n'entre que si sa source a été ouverte lors de deux passages distincts. Une ligne que la page citée ne porte plus est signalée sous la ligne, puis retirée si elle n'y revient pas sous sept jours.</p>
     </div>
 
-    <div class="mb">
+    <div class="mb" id="m3">
       <h3><span class="n">3</span>Ce que le site ne fait pas</h3>
     <p><b>Ni note ni classement.</b> Aucun candidat n'est noté ni classé, aucune ligne ne juge la mesure qu'elle décrit, et le site ne donne aucune consigne de vote.</p>
     <p><b>Ce qui n'est pas retenu.</b> Les intentions prêtées, les propositions anciennes non reprises, et tout ce dont la source n'a pas pu être ouverte.</p>
     <p><b>Les limites.</b> Les programmes bougent. Une mesure peut avoir changé depuis sa date de vérification, affichée sur chaque ligne. Une case vide veut dire que les sources consultées n'en parlent pas, pas que le candidat y est opposé.</p>
     </div>
 
-    <div class="mb">
+    <div class="mb" id="m4">
       <h3><span class="n">4</span>Corriger une erreur</h3>
     <p><b>Une erreur, une mesure manquante ?</b> Utilisez « Signaler une erreur » sous la ligne concernée, avec le lien vers la source. Un signalement est traité comme une proposition d'équipe : il n'entre que si sa source publique le confirme.</p>
     <p><b>Les équipes de campagne.</b> Chaque équipe peut proposer de corriger, d'ajouter ou de retirer une ligne de son candidat depuis la vue <a href="#equipes">« Équipes de campagne »</a>. Les sept équipes disposent du même formulaire et des mêmes règles. Une proposition n'entre que si elle renvoie à une source publique.</p>
@@ -830,7 +831,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 44px;font-size:14px;color
       <h3><span class="n">5</span>Données, citation et presse</h3>
     <p><b>Les propositions.</b> Le site a rassemblé les propositions publiées par quatre organisations de la tech et de l'investissement, et a réuni en une seule celles qui demandent la même chose. Une proposition est dite « soutenue par » une organisation quand elle figure dans son manifeste. Le site ne soutient aucune proposition. Pour aider à comprendre, il ajoute à chacune une explication en clair, ce qu'elle changerait pour les personnes concernées et pour l'écosystème, et les questions qu'une mesure de ce type soulève d'habitude : ces textes sont écrits par le site, ne contiennent aucun fait nouveau et ne prennent pas parti. Les faits de la partie « Où en est-on aujourd'hui » viennent de sources officielles citées, avec leur date de lecture. Les arguments et les chiffres des organisations sont présentés comme les leurs.</p>
     <p><b>Les candidats, proposition par proposition.</b> Le site a relié une par une ses lignes de candidats aux propositions. Trois cas : le candidat se prononce sur la mesure elle-même, pour ou contre ; il parle d'un sujet voisin ; le site n'a rien trouvé. « Rien trouvé » veut dire rien dans les publications lues par le site, pas une absence de position. Le 9 décembre 2026, les cases vides ont été vérifiées en relisant : Édouard Philippe (Travail et salaires, Entreprises et industrie, Finances publiques), Bruno Retailleau (thème Entreprises), David Lisnard (« Réussir une nouvelle ambition française »), Jean-Luc Mélenchon (« Partager les richesses », « Un pacte productif »), Marine Le Pen (contre-budget 2027 du groupe RN), Raphaël Glucksmann (« Notre vision pour la France », Acte I). Gabriel Attal : son site n'a pas de page d'ensemble lisible par le site, seules ses pages déjà citées ont été relues. Aucun score n'est calculé à partir de ces cases.</p>
-    <p><b>Les notes.</b> Chacun peut donner à chaque proposition une note d'importance de 1 à 10, sans compte, la changer ou l'effacer. Le serveur garde une note par navigateur et par proposition, et plafonne le nombre de notes venant d'un même réseau. Dans le test, les propositions arrivent dans un ordre tiré au sort, et ni la moyenne ni les positions des candidats ne sont montrées avant la note, pour ne pas l'influencer. Ailleurs sur le site, la moyenne d'une proposition n'apparaît qu'une fois qu'on l'a notée. Une moyenne n'est affichée qu'à partir de dix notes. Le classement « les mieux notées » utilise une moyenne corrigée : chaque proposition reçoit dix notes fictives égales à la moyenne générale, pour qu'une proposition notée deux fois ne passe pas devant une proposition notée deux cents fois. Ce n'est pas un sondage : les notes disent ce que pensent les visiteurs du site, qui ne sont pas un échantillon représentatif. Le profil (fondateur, salarié, investisseur) est facultatif et déclaré par le visiteur. Les propositions envoyées par les visiteurs sont relues avant publication et présentées à part de celles des organisations. Les notes ne portent jamais sur les candidats, et la page de résultats ne calcule aucun score de proximité avec eux : elle montre leurs lignes, avec leur source.</p>
+    <p><b>Les notes.</b> Chacun peut donner à chaque proposition une note d'importance de 1 (peu important) à 10 (très important), sans compte, la changer ou l'effacer. Le serveur garde une note par navigateur et par proposition, et plafonne le nombre de notes venant d'un même réseau. Dans le test, les propositions arrivent dans un ordre tiré au sort, et ni la moyenne ni les positions des candidats ne sont montrées avant la note, pour ne pas l'influencer. Ailleurs sur le site, la moyenne d'une proposition n'apparaît qu'une fois qu'on l'a notée. Une moyenne n'est affichée qu'à partir de dix notes. Le classement « les mieux notées » utilise une moyenne corrigée : chaque proposition reçoit dix notes fictives égales à la moyenne générale, pour qu'une proposition notée deux fois ne passe pas devant une proposition notée deux cents fois. Ce n'est pas un sondage : les notes disent ce que pensent les visiteurs du site, qui ne sont pas un échantillon représentatif. Le profil (fondateur, salarié, investisseur) est facultatif et déclaré par le visiteur. Les propositions envoyées par les visiteurs sont relues avant publication et présentées à part de celles des organisations. Les notes ne portent jamais sur les candidats, et la page de résultats ne calcule aucun score de proximité avec eux : elle montre leurs lignes, avec leur source.</p>
     <p><b>Les priorités et le partage.</b> Les propositions que vous soutenez forment vos priorités. La carte et le lien que vous partagez sont fabriqués dans votre navigateur : le site ne sait pas qui partage quoi, et le nom que vous écrivez sur la carte ne quitte pas votre appareil.</p>
     <p><b>L'assistant.</b> Un assistant automatique répond aux questions à partir des données du site seulement : propositions, lignes des candidats, repères d'autres pays. Sous sa réponse, la page affiche les lignes et les sources sur lesquelles il s'appuie, reprises telles quelles. Il ne donne pas d'avis, n'estime pas l'effet d'une proposition, ne classe pas les candidats et ne donne aucune consigne de vote. La réponse est rédigée par un modèle d'IA hébergé par Cloudflare, et la question n'est pas conservée. Il peut se tromper : les lignes et leurs sources font foi.</p>
     <p><b>Et ailleurs.</b> Sous certaines questions et sur les fiches des propositions, le site montre ce qui se fait dans d'autres pays : toujours les États-Unis et la Chine, plus des pays souvent cités sur le sujet ou d'une économie comparable à la France (Allemagne, Royaume-Uni, Corée du Sud, Estonie…), et les modèles que les candidats citent eux-mêmes. Un fait par pays, lu sur une source officielle (gouvernement, parlement, administration fiscale, organisation internationale) ou, à défaut, sur une source de référence nommée, avec sa date de lecture. Les pays ne mesurent pas toujours la même chose : quand deux chiffres ne se comparent pas directement, la fiche le dit. Le site ne dit pas quel pays fait mieux et ne rapproche aucun candidat d'un pays. Quand la comparaison n'est pas encore faite pour une proposition, ou qu'aucun fait n'a pu être lu pour un pays, la fiche le dit aussi.</p>
@@ -1092,6 +1093,133 @@ body.ask-on .askonly{display:inline-flex!important}
 .mpl li>.rsn{margin:0}
 @media (max-width:700px){.tsr{bottom:calc(65px + env(safe-area-inset-bottom));padding-top:12px;padding-bottom:12px}.tsl{font-size:15px;margin-bottom:8px}.tsa .hbtn{height:38px;font-size:13.5px;padding:0 12px}.tsa{margin-top:10px}}
 @media (max-width:640px){.nb.big .nbs{gap:4px}.nb.big .nbs button{height:48px;font-size:15px;border-radius:10px}.tsk{display:none}.tsp .btn{white-space:normal;text-align:right}.rsn{min-width:48px;font-size:21px}}
+</style>
+<style>
+/* v67 */
+@media (min-width:701px) and (max-width:979px){
+  /* En-tête : logo et réglages en haut, onglets centrés en dessous */
+  .bar .barin,html.sc .bar .barin{grid-template-areas:"b l . r" "t t t t"!important;grid-template-columns:auto auto 1fr auto!important;grid-template-rows:auto auto!important;height:auto!important;row-gap:2px;padding-top:8px!important;padding-bottom:6px!important}
+  .bar .barin>.tabs{grid-area:t!important;justify-self:center!important;margin:0!important}
+  .bar .barin>.br{grid-area:r!important;justify-self:end!important}
+  .kbtn span,.kbtn kbd{display:none}
+  .kbtn{padding:0!important;width:34px;justify-content:center}
+  /* Accueil : les cartes d'exploration par deux */
+  .hmt0~.hmx div{grid-template-columns:repeat(2,minmax(0,1fr))}
+  /* Votes au Sénat et au Parlement européen : l'hémicycle à droite */
+  .vo,.vo thead,.vo tbody{display:block!important;width:100%!important;min-width:0!important}
+  .vo thead tr,.vo tbody tr{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.8fr) minmax(0,1fr);column-gap:20px;align-items:start}
+  .vo thead tr{padding:0 16px}
+  .vo tbody tr{padding:16px;border-bottom:1px solid var(--line)}
+  .vo tbody tr:last-child{border-bottom:0}
+  .vo tbody th{display:contents}
+  .vo tbody th>*{grid-column:1}
+  .vo tbody td{grid-column:2;grid-row:1 / span 5;border:0!important;min-width:0!important}
+  .vo tbody td+td{grid-column:3;grid-row:1 / span 2}
+  .vo tbody th>figure.hemi{grid-column:3;grid-row:3 / span 4;margin:6px 0 0;max-width:240px}
+}
+@media (min-width:980px) and (max-width:1059px){
+  .kbtn span,.kbtn kbd{display:none}
+  .kbtn{padding:0!important;width:34px;justify-content:center}
+}
+/* Candidats : 4 cartes par ligne sur grand écran, 2 sur tablette (8 cartes, aucune seule) */
+@media (min-width:900px){.cdx-g{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
+@media (min-width:600px) and (max-width:899px){.cdx-g{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+/* Comparer : entre 900 et 1200 px, colonnes plus larges qu'on fait défiler */
+@media (min-width:901px) and (max-width:1199px){.cpw .cpg{grid-auto-columns:minmax(210px,1fr)!important;scroll-snap-type:x proximity}.cpw .cpcol{scroll-snap-align:start}}
+</style>
+<style>
+/* v66 */
+.abi b.c .flg,.abfr .c2 .flg,.abfr>b.c .flg{width:20px;height:13px;vertical-align:-2px}
+.abc h4 .flg{width:22px;height:15px;vertical-align:-2px;margin-right:8px}
+.qabc .flg{width:16px;height:11px;margin-right:4px}
+.abnote .flc,.inlk .flc{white-space:normal}
+</style>
+<style>
+/* v65 */
+.hxr ol{min-height:0}
+.hero.heroc{padding-bottom:28px!important}
+@media (min-width:981px){
+  /* 2. Les quatre chiffres en carré, à droite du texte */
+  .hy{align-items:center}
+  .hy .hx-s{grid-column:auto!important;grid-template-columns:1fr 1fr!important;margin:0!important;align-self:center}
+  /* 3. Bas de l'accueil à la largeur du site, les quatre cartes sur une ligne */
+  .hmt0,.hmt0~.hmx{width:min(1140px,calc(100vw - 40px));margin-left:calc(50% - min(570px,calc(50vw - 20px)))}
+  .hmt0~.hmx div{grid-template-columns:repeat(4,minmax(0,1fr))}
+  /* 5. Candidats : « 130 jours » et « Comment lire » sous la carte, côte à côte, à leur taille */
+  .bento{grid-template-columns:1fr!important}
+  .bside{flex-direction:row!important;gap:16px;align-items:stretch}
+  .bside>*{flex:1 1 0;min-width:0}
+  /* 6. Fiche : France et pays dans une même grille, sans trou */
+  #pr-ab .abpar{display:block;column-count:2;column-gap:14px}
+  #pr-ab .abo,#pr-ab .abw{display:contents}
+  #pr-ab .abo>b.c{display:none}
+  #pr-ab .abfr,#pr-ab .abi,#pr-ab .abnone,#pr-ab .inlk{break-inside:avoid;margin:0 0 14px}
+  #pr-ab .abi{display:flex}
+  /* 7. Résultats : la carte suit pendant qu'on fait défiler */
+  .mpg>.mpc{position:sticky;top:calc(var(--barh) + 16px)}
+  /* 8. Méthode : sommaire à droite */
+  #methode.cols{grid-template-columns:minmax(0,1fr) 230px!important;column-gap:48px;align-items:start}
+  #methode .method{grid-column:1;grid-row:1}
+  .msum{grid-column:2;grid-row:1;position:sticky;top:calc(var(--barh) + 24px);display:flex;flex-direction:column;gap:2px;border-left:1px solid var(--line);padding-left:16px;margin-top:6px}
+  .msum p{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+  .msum a{font-size:14px;color:var(--muted);text-decoration:none;padding:6px 0}
+  .msum a:hover{color:var(--ink)}
+  /* 9. Votes au Sénat et au Parlement européen : l'hémicycle à droite, à côté du vote */
+  .vo thead tr,.vo tbody tr{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.8fr) minmax(0,1fr);column-gap:24px;align-items:start}
+  .vo thead tr{padding:0 20px}
+  .vo tbody tr{padding:18px 20px;border-bottom:1px solid var(--line)}
+  .vo tbody tr:last-child{border-bottom:0}
+  .vo tbody th{display:contents}
+  .vo tbody th>*{grid-column:1}
+  .vo tbody td{grid-column:2;grid-row:1 / span 5;border:0!important}
+  .vo tbody td+td{grid-column:3;grid-row:1 / span 2}
+  .vo tbody th>figure.hemi{grid-column:3;grid-row:3 / span 4;margin:6px 0 0;max-width:260px}
+}
+@media (max-width:980px){.msum{display:none}}
+.cdc-cmp{justify-content:center;gap:10px;border-style:dashed!important;background:color-mix(in srgb,var(--surface) 70%,transparent)!important}
+.cdc-cmp .cdc-ci{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,#4C6BFF 16%,transparent);color:#8FA2FF}
+.cdc-cmp .cdc-ci svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8}
+.cdc-cmp b{font-size:18px;letter-spacing:-.01em}
+.cdc-cmp p{font-size:14px;color:var(--muted);line-height:1.5;margin:0}
+</style>
+<style>
+/* v64 */
+.nbs button:nth-child(1){box-shadow:inset 0 -2px 0 color-mix(in srgb,#4C6BFF 15%,transparent)}
+.nbs button:nth-child(2){box-shadow:inset 0 -2px 0 color-mix(in srgb,#4C6BFF 24%,transparent)}
+.nbs button:nth-child(3){box-shadow:inset 0 -2px 0 color-mix(in srgb,#4C6BFF 33%,transparent)}
+.nbs button:nth-child(4){box-shadow:inset 0 -2px 0 color-mix(in srgb,#4C6BFF 42%,transparent)}
+.nbs button:nth-child(5){box-shadow:inset 0 -2px 0 color-mix(in srgb,#4C6BFF 51%,transparent)}
+.nbs button:nth-child(6){box-shadow:inset 0 -2px 0 color-mix(in srgb,#4C6BFF 60%,transparent)}
+.nbs button:nth-child(7){box-shadow:inset 0 -2px 0 color-mix(in srgb,#4C6BFF 69%,transparent)}
+.nbs button:nth-child(8){box-shadow:inset 0 -2px 0 color-mix(in srgb,#4C6BFF 78%,transparent)}
+.nbs button:nth-child(9){box-shadow:inset 0 -2px 0 color-mix(in srgb,#4C6BFF 87%,transparent)}
+.nbs button:nth-child(10){box-shadow:inset 0 -2px 0 color-mix(in srgb,#4C6BFF 96%,transparent)}
+.nbs button.on{box-shadow:none}
+</style>
+<style>
+/* v63 */
+@media (min-width:1000px){
+  .cpw{max-width:1180px!important}
+  .cpg{grid-auto-columns:minmax(148px,1fr)!important}
+  .cpcol header small{white-space:normal!important}
+  .cpcol header{position:relative;padding:12px!important;align-items:flex-start!important}
+  .cpcol header a{flex-direction:column;align-items:flex-start!important;gap:8px!important;width:100%}
+  .cpcol header .n{position:absolute;top:14px;right:12px}
+  .cpcol header small{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.25}
+  .cpm{font-size:14px!important;padding:12px!important}
+}
+footer{padding-bottom:104px}
+@media (max-width:700px){
+  .cnav{width:calc(100% + 40px);max-width:none;align-self:flex-start;box-sizing:border-box;flex-wrap:nowrap!important;flex-direction:row!important;justify-content:flex-start!important;overflow-x:auto;scrollbar-width:none;margin:16px -20px 0!important;padding:0 20px 4px}
+  .cnav::-webkit-scrollbar{display:none}
+  .cnav a{flex:none;white-space:nowrap;width:auto!important}
+}
+.mpg + .pjw{margin-top:28px}
+</style>
+<style>
+/* v62 : doublons retirés. L'assistant reste ouvert par le bouton « Une question ? » ; les trois étapes sont sur l'accueil. */
+.tabs a[data-v="question"]{display:none!important}
+#hask,.h3f{display:none!important}
 </style>
 <style>
 /* v61 */
@@ -2815,33 +2943,33 @@ body.kpo{overflow:hidden}
   function abRows(k){ return (AB.q[k] || []).map(function(a, i){ return { a: a, i: i }; }).sort(function(x, y){ return abRank(x.a.c) - abRank(y.a.c) || x.i - y.i; }).map(function(o){ return o.a; }); }
   function abTitle(k){ var q = (D.pcr || []).filter(function(z){ return z.k === k; })[0]; return (AB.t && AB.t[k]) || (q ? q.h : ''); }
   function abCards(k){ return '<div class="abw">' + abRows(k).map(function(a){ var r = abRank(a.c);
-    return '<div class="abi' + (r === 1 || r === 2 ? ' fix' : '') + '"><b class="c">' + esc(a.c) + '</b>' + (a.x ? '<p>' + esc(a.x) + '</p>' : '<p class="no">' + esc(a.n || NOFACT) + '</p>') + (a.s && a.s.length ? '<small>' + abSrc(a.s) + '</small>' : '') + '</div>'; }).join('') + '</div>' +
-    (AB.nt && AB.nt[k] ? '<p class="abnote">' + esc(AB.nt[k]) + '</p>' : ''); }
+    return '<div class="abi' + (r === 1 || r === 2 ? ' fix' : '') + '"><b class="c">' + flagText(esc(a.c)) + '</b>' + (a.x ? '<p>' + esc(a.x) + '</p>' : '<p class="no">' + esc(a.n || NOFACT) + '</p>') + (a.s && a.s.length ? '<small>' + abSrc(a.s) + '</small>' : '') + '</div>'; }).join('') + '</div>' +
+    (AB.nt && AB.nt[k] ? '<p class="abnote">' + flagText(esc(AB.nt[k])) + '</p>' : ''); }
   function abOth(k){ var r = abRows(k).filter(function(a){ return abRank(a.c) > 0; });
     return '<div class="abw">' + r.map(function(a){ var n = abRank(a.c);
-      return '<div class="abi' + (n === 1 || n === 2 ? ' fix' : '') + '"><b class="c">' + esc(a.c) + '</b>' + (a.x ? '<p>' + esc(a.x) + '</p>' : '<p class="no">' + esc(a.n || NOFACT) + '</p>') + (a.s && a.s.length ? '<small>' + abSrc(a.s) + '</small>' : '') + '</div>'; }).join('') + '</div>'; }
+      return '<div class="abi' + (n === 1 || n === 2 ? ' fix' : '') + '"><b class="c">' + flagText(esc(a.c)) + '</b>' + (a.x ? '<p>' + esc(a.x) + '</p>' : '<p class="no">' + esc(a.n || NOFACT) + '</p>') + (a.s && a.s.length ? '<small>' + abSrc(a.s) + '</small>' : '') + '</div>'; }).join('') + '</div>'; }
   function abFr(p){
     var off = (p.enj || []).filter(function(e){ return !e.by; }), fr = p.ab && AB.q[p.ab] ? abRows(p.ab).filter(function(a){ return abRank(a.c) === 0 && (a.c !== 'France' || !off.length); }) : [];
     var li = off.map(function(e){ return '<li><p>' + esc(e.x) + '</p><small>' + abSrc(e.s) + '</small></li>'; }).concat(fr.map(function(a){
-      return '<li>' + (a.c !== 'France' ? '<b class="c2">' + esc(a.c) + '</b>' : '') + (a.x ? '<p>' + esc(a.x) + '</p>' : '<p class="no">' + esc(a.n || NOFACT) + '</p>') + (a.s && a.s.length ? '<small>' + abSrc(a.s) + '</small>' : '') + '</li>'; }));
-    return '<div class="abfr"><b class="c">En France aujourd\'hui</b>' + (li.length ? '<ul>' + li.join('') + '</ul>' : '<p class="no">La situation en France n\'est pas encore décrite ici avec une source.</p>') + '</div>';
+      return '<li>' + (a.c !== 'France' ? '<b class="c2">' + flagText(esc(a.c)) + '</b>' : '') + (a.x ? '<p>' + esc(a.x) + '</p>' : '<p class="no">' + esc(a.n || NOFACT) + '</p>') + (a.s && a.s.length ? '<small>' + abSrc(a.s) + '</small>' : '') + '</li>'; }));
+    return '<div class="abfr"><b class="c">' + flag('France') + 'En France aujourd\'hui</b>' + (li.length ? '<ul>' + li.join('') + '</ul>' : '<p class="no">La situation en France n\'est pas encore décrite ici avec une source.</p>') + '</div>';
   }
   function abPar(p){
     var k = p.ab && AB.q[p.ab] ? p.ab : '';
-    var ins = k && INAB[k] ? '<p class="inlk">' + INAB[k].map(function(it){ return '<a href="#inspirations" data-insp="' + it.id + '">Inspiration du monde : ' + esc(it.c) + ', ' + esc(it.t.split(' : ')[0]) + ' →</a>'; }).join('') + '</p>' : '';
+    var ins = k && INAB[k] ? '<p class="inlk">' + INAB[k].map(function(it){ return '<a href="#inspirations" data-insp="' + it.id + '">Inspiration du monde : ' + flagText(esc(it.c)) + ', ' + esc(it.t.split(' : ')[0]) + ' →</a>'; }).join('') + '</p>' : '';
     return '<div class="abpar">' + abFr(p) + '<div class="abo"><b class="c">Ailleurs</b>' + (k ? abOth(k) + ins : '<p class="abnone">La comparaison avec les États-Unis, la Chine et d\'autres pays n\'est pas encore faite pour cette proposition.</p>') + '</div></div>' +
-      (k && AB.nt && AB.nt[k] ? '<p class="abnote">' + esc(AB.nt[k]) + '</p>' : '');
+      (k && AB.nt && AB.nt[k] ? '<p class="abnote">' + flagText(esc(AB.nt[k])) + '</p>' : '');
   }
   function abSrc(s){ return (s || []).map(function(x){ return '<a href="' + esc(x.u) + '" rel="noopener">' + esc(x.l) + '</a>, ' + esc(x.d); }).join(' · '); }
   function modelBox(i){ return (ABM[i] || []).map(function(mo){ return '<h4>Le modèle cité</h4><div class="abm"><p><b>' + esc(mo.n) + '</b><span>' + esc(mo.w) + '</span></p><p>' + esc(mo.x) + '</p><p class="abs">' + abSrc(mo.s) + '</p></div>'; }).join(''); }
   function abBtn(k){ var l = AB.q[k]; if (!l) return '';
-    return '<button type="button" class="qab" data-q="' + k + '"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18"/></svg><span class="qabl">' + ABL + '</span><span class="qabc">' + esc(l.map(function(e){ return e.c.replace(/ \(.*\)$/, ''); }).join(' · ')) + '</span><span class="qaba" aria-hidden="true">→</span></button>'; }
+    return '<button type="button" class="qab" data-q="' + k + '"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18"/></svg><span class="qabl">' + ABL + '</span><span class="qabc">' + l.map(function(e){ return flagText(esc(e.c.replace(/ \(.*\)$/, ''))); }).join(' · ') + '</span><span class="qaba" aria-hidden="true">→</span></button>'; }
   function abLinks(i){ return (QOF[i] || []).map(function(q){ return '<button type="button" class="btn abgo" data-q="' + q.k + '">' + ABL + ' ' + esc(q.h) + '</button>'; }).join(''); }
   function openAbroad(qk){
     var q = (D.pcr || []).filter(function(x){ return x.k === qk; })[0], list = AB.q[qk]; if (!q || !list) return;
     dp.innerHTML = '<div class="dpb" style="--cc:#4C6BFF"><div class="dpn"><span class="dpk">' + ABL + '</span><span class="dpnb"><button type="button" class="dpx" aria-label="Fermer" title="Fermer">✕</button></span></div>' +
       '<h3 class="dpt">' + esc(q.h) + '</h3><p class="abr">' + esc(AB.rule) + '</p>' +
-      list.map(function(e){ return '<section class="abc"><h4>' + esc(e.c) + '</h4>' + (e.x ? '<p>' + esc(e.x) + '</p><p class="abs">' + abSrc(e.s) + '</p>' : '<p class="abn">' + esc(e.n || NOFACT) + '</p>') + '</section>'; }).join('') +
+      list.map(function(e){ return '<section class="abc"><h4>' + flagText(esc(e.c)) + '</h4>' + (e.x ? '<p>' + esc(e.x) + '</p><p class="abs">' + abSrc(e.s) + '</p>' : '<p class="abn">' + esc(e.n || NOFACT) + '</p>') + '</section>'; }).join('') +
       (DPI !== null ? '<p class="dpl"><button type="button" class="link abback">Revenir à la ligne</button></p>' : '') + '</div>';
     dp.scrollTop = 0;
     if (!docked()) { if (!dp.classList.contains('open')) lastFocus = document.activeElement; dp.classList.add('open'); scrimSync(); var x = dp.querySelector('.dpx'); if (x) x.focus({ preventScroll: true }); }
@@ -3099,7 +3227,7 @@ body.kpo{overflow:hidden}
   function vMineN(){ return Object.keys(VMINE).length; }
   function vInfo(id){
     var n = rN(id), me = VMINE[id], pl = n > 1 ? 's' : '';
-    if (!me) return 'Votre note d\'importance, de 1 à 10' + (n ? ' · ' + frN(n) + ' note' + pl : '');
+    if (!me) return '1 = peu important · 10 = très important' + (n ? ' · ' + frN(n) + ' note' + pl : '');
     return '<b>Votre note : ' + me + '/10</b> <button type="button" data-n="0" aria-label="' + esc('Effacer ma note : ' + VPI[id].h) + '">Effacer</button>' + (n >= RMIN ? ' · moyenne ' + fr1(rAvg(id)) + ' sur ' + frN(n) + ' notes' : n ? ' · ' + frN(n) + ' note' + pl : '');
   }
   function vBtn(id, h, big){
@@ -3134,7 +3262,7 @@ body.kpo{overflow:hidden}
     if (home) $('vh-list').innerHTML = vTop(6).map(function(e){ var p = PRI[e.id]; return '<li>' + (p ? '<a href="#proposition-' + p.k + '"><b>' + esc(e.h) + '</b><small><i>' + esc(SHORT[p.t]) + '</i>' + esc(e.who) + '</small></a>' : '<a href="#propositions" data-p="' + e.id + '"><b>' + esc(e.h) + '</b><small>' + esc(e.who) + '</small></a>') + vBtn(e.id, e.h) + '</li>'; }).join('');
     if (home) $('h-vh').textContent = VT.n ? 'Les propositions les mieux notées' : 'Les propositions soutenues par plusieurs organisations';
     if (home) $('vh-demo').innerHTML = vDemo();
-    if (strip) strip.innerHTML = vDemo() + '<p><b>Notez.</b> Donnez à chaque proposition une note d\'importance de 1 à 10 : sans compte, et vous pouvez la changer. <span class="fdvn"></span></p><a class="btn vpri" href="#test">Faire le test</a><button type="button" class="btn" data-sg="1">' + VL_SG + '</button>';
+    if (strip) strip.innerHTML = vDemo() + '<p><b>Notez.</b> Donnez à chaque proposition une note d\'importance, de 1 (peu important) à 10 (très important) : sans compte, et vous pouvez la changer. <span class="fdvn"></span></p><a class="btn vpri" href="#test">Faire le test</a><button type="button" class="btn" data-sg="1">' + VL_SG + '</button>';
     if (comm) comm.innerHTML = '<h3>Propositions des visiteurs</h3><p class="sub">Envoyées par des lecteurs du site et relues avant publication. Elles ne viennent pas des organisations.</p>' +
       (L.length ? '<ol>' + L.map(function(it){ return '<li class="plain" id="p-' + it.id + '"><b>' + esc(it.x) + '</b>' + (it.by ? '<small>' + esc(it.by) + '</small>' : '') + vBtn(it.id, it.x) + vSpan(it.id) + '</li>'; }).join('') + '</ol>' : '<p class="fdce">Aucune proposition publiée pour l\'instant. Proposez la première.</p>') +
       '<button type="button" class="btn vpri" data-sg="1">' + VL_SG + '</button>';
@@ -3360,6 +3488,8 @@ body.kpo{overflow:hidden}
       '<div class="prduo"><div><b class="t">Pour vous</b><p>' + esc(p.me) + '</p></div><div><b class="t">Pour l\'écosystème</b><p>' + esc(p.eco) + '</p></div></div>' +
       '<div class="prrate"><p class="l">Quelle importance pour vous ?</p>' + vBtn(p.id, p.h, 1) + '<div class="nhw" data-v="' + p.id + '"></div>' +
       '<button type="button" class="btn askonly" data-ask="' + esc('Explique-moi la proposition « ' + p.h + ' » et ce qu\'en disent les candidats.') + '">Poser une question à l\'assistant</button></div></section>';
+    h += '<section><h3>Ce qu\'en dit chaque candidat</h3><p class="lead">' + esc(clSay(p)) + '.</p><div class="prx">' + clRows(p) + '</div>' +
+      '<p class="clnote">« Se prononce » : la ligne porte sur la mesure elle-même, pour ou contre. « Sujet voisin » : le candidat parle du même sujet, pas de cette mesure. « Rien trouvé » : rien dans ses publications lues par le site, ce qui ne veut pas dire qu\'il n\'a pas de position. Vérifié proposition par proposition le 9 décembre 2026 ; les pages relues sont listées dans la <a href="#methode">méthode</a>.</p></section>';
     h += '<section id="pr-ab"><h3>En France et ailleurs</h3>' + (p.ab && AB.q[p.ab] ? '<p class="lead">' + esc(abTitle(p.ab)) + '.</p>' : '') + abPar(p) +
       (mo ? '<h4>Le modèle cité</h4><ul class="pre"><li class="off"><p><b>' + esc(mo.n) + ', ' + esc(mo.w) + '.</b> ' + esc(mo.x) + '</p><small>' + abSrc(mo.s) + '</small></li></ul>' : '') +
       '<p class="abnote">Un fait par pays, avec sa source. Toujours les États-Unis et la Chine, et d\'autres pays quand ils sont souvent cités sur le sujet ou comparables à la France. Le site ne dit pas quel pays fait mieux.</p></section>';
@@ -3373,8 +3503,6 @@ body.kpo{overflow:hidden}
           '<small>' + esc(o.lab[it.s] || '') + ' · ' + prSrc(o) + (c.also && PIT[c.id] ? PIT[c.id].filter(function(q){ return q !== p && !q.o.filter(function(z){ return z.id === c.id; })[0].also; }).map(function(q){ return ' · <a href="#proposition-' + q.k + '">Voir : ' + esc(q.h) + '</a>'; }).join('') : '') + '</small></article>'; }).join('') +
       (p.obj ? '' : '<p class="lead">Pas davantage de détail publié sur les pages que le site a pu lire.</p>') + '</section>';
     h += '<section><h3>Les questions qu\'elle pose</h3><p class="lead">Des questions, pas des réponses : celles qu\'une mesure de ce type soulève d\'habitude. Le site ne tranche pas.</p><ul class="prq">' + (p.q || []).map(function(x){ return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></section>';
-    h += '<section><h3>Ce qu\'en dit chaque candidat</h3><p class="lead">' + esc(clSay(p)) + '.</p><div class="prx">' + clRows(p) + '</div>' +
-      '<p class="clnote">« Se prononce » : la ligne porte sur la mesure elle-même, pour ou contre. « Sujet voisin » : le candidat parle du même sujet, pas de cette mesure. « Rien trouvé » : rien dans ses publications lues par le site, ce qui ne veut pas dire qu\'il n\'a pas de position. Vérifié proposition par proposition le 9 décembre 2026 ; les pages relues sont listées dans la <a href="#methode">méthode</a>.</p></section>';
     if (p.g && p.g.length) h += '<section><h3>Les mots</h3><dl class="gls">' + p.g.map(function(i){ var g = D.gloss[i]; return '<div><dt>' + esc(g[0]) + '</dt><dd>' + esc(g[2]) + '</dd></div>'; }).join('') + '</dl></section>';
     h += '<section><h3>Partager cette proposition</h3><div class="prh-s">' + shareRow(SITE + '#proposition-' + p.k, '« ' + p.h + ' » : une des propositions pour la tech à la présidentielle 2027.', 'v:' + p.id) + '</div></section>';
     var links = [], seenU = {}, add = function(l, u){ if (u && !seenU[u]) { seenU[u] = 1; links.push('<li><a href="' + esc(u) + '" rel="noopener">' + esc(l) + '</a></li>'); } };
@@ -3489,8 +3617,8 @@ body.kpo{overflow:hidden}
     var mine = mpMine(), sh = SHARED && SHARED.join() !== CARD.join() ? SHARED : null, h = '', top = rsTop(), left = PR.length - mine.length;
     if (sh) h += '<div class="mps"><p class="tag">Partagé avec vous</p><h2>Les priorités qu\'on vous a envoyées</h2><p class="sub">Notez-les à votre tour, ou faites le test pour trouver les vôtres.</p><ol class="mpl">' + mpRows(sh) + '</ol><div class="mpa"><a class="hbtn pri" href="#test">Faire le test</a></div></div>';
     h += '<p class="tag">Mes résultats</p><h2 id="h-mp" tabindex="-1">' + (mine.length ? 'Vos priorités pour la tech en 2027' : 'Vous n\'avez encore rien noté') + '</h2>';
-    if (!mine.length) { box.innerHTML = h + pjMsg() + (PJ.v ? pjBlock() : '') + '<p class="sub">Faites le test : chaque proposition est expliquée, vous notez son importance de 1 à 10, et vous voyez à la fin ce qu\'en dit chaque candidat.</p>' + vDemo() + '<div class="mpa"><a class="hbtn pri" href="#test">Faire le test</a><a class="hbtn" href="#tout">Voir les propositions</a></div>'; return; }
-    h += '<p class="sub">Vous avez noté ' + mine.length + ' proposition' + (mine.length > 1 ? 's' : '') + ' sur ' + PR.length + '.' + (left ? ' <a href="#test">Continuez le test</a> pour affiner vos résultats.' : '') + '</p>' + vDemo() + pjMsg() + pjBlock();
+    if (!mine.length) { box.innerHTML = h + pjMsg() + (PJ.v ? pjBlock() : '') + '<p class="sub">Faites le test : chaque proposition est expliquée, vous notez son importance, de 1 (peu important) à 10 (très important), et vous voyez à la fin ce qu\'en dit chaque candidat.</p>' + vDemo() + '<div class="mpa"><a class="hbtn pri" href="#test">Faire le test</a><a class="hbtn" href="#tout">Voir les propositions</a></div>'; return; }
+    h += '<p class="sub">Vous avez noté ' + mine.length + ' proposition' + (mine.length > 1 ? 's' : '') + ' sur ' + PR.length + '.' + (left ? ' <a href="#test">Continuez le test</a> pour affiner vos résultats.' : '') + '</p>' + vDemo() + pjMsg();
     if (CARD.length) h += '<div class="mpg"><div class="mpc"><img id="mp-img" alt="' + esc('Carte de vos priorités : ' + CARD.map(function(id){ return PRI[id].h; }).join(' ; ')) + '" width="1080" height="1350">' +
       '<label class="mpname">Votre nom sur la carte (facultatif)<input id="mp-name" type="text" maxlength="40" autocomplete="name" value="' + esc(mpName()) + '"></label>' +
       '<div class="mpph"><input type="file" id="mp-photo" class="sr" accept="image/*" tabindex="-1" aria-hidden="true"><button type="button" class="hbtn" data-mpph="add"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>' + (window.MPPHOTO ? 'Changer de photo' : 'Ajouter ma photo') + '</button>' + (window.MPPHOTO ? '<button type="button" class="hbtn" data-mpph="del">Retirer la photo</button>' : '') + '</div>' +
@@ -3498,6 +3626,7 @@ body.kpo{overflow:hidden}
       '<div class="mpd"><h3>Partagez votre carte</h3>' + shareRow(mpLink(CARD), MPT, 'mes') + lkBlock() + '<h3>Sur la carte</h3><ol class="mpl">' + mpRows(CARD, 'card') + '</ol>' +
       '<p class="mpn">La carte reprend vos cinq notes les plus hautes, à partir de 6 sur 10. Elle est fabriquée dans votre navigateur, comme le lien : le site ne sait pas qui partage quoi, et votre nom ne quitte pas votre appareil.</p></div></div>';
     else h += '<p class="sub">Aucune de vos notes n\'atteint 6 sur 10 : la carte à partager reprend vos notes les plus hautes, à partir de 6.</p>';
+    h += pjBlock();
     h += '<section class="rs" aria-labelledby="h-rs"><h3 id="h-rs">Ce qu\'en disent les candidats, sur vos priorités</h3><p class="sub">Vos ' + top.length + ' proposition' + (top.length > 1 ? 's' : '') + ' les mieux notées, avec ce qu\'en dit chaque candidat : il se prononce sur la mesure, pour ou contre ; il parle d\'un sujet voisin ; ou le site n\'a rien trouvé. Aucun score, aucun classement : c\'est la ligne qui parle, avec sa source.</p>' +
       '<div class="rst" role="group" aria-label="Présentation"><button type="button" class="chip" data-rv="p" aria-pressed="' + (RSV === 'p') + '">Par proposition</button><button type="button" class="chip" data-rv="c" aria-pressed="' + (RSV === 'c') + '">Par candidat</button></div>' +
       '<div class="rsl">' + (RSV === 'c' ? rsByCand(top) : rsByProp(top)) + '</div><p class="xnone">« Rien trouvé » veut dire rien dans les publications du candidat lues par le site, pas qu\'il n\'a pas de position. La <a href="#methode">méthode</a> dit ce qui a été lu.</p></section>';
@@ -3574,18 +3703,14 @@ body.kpo{overflow:hidden}
     };
     var how = '<section class="hw" aria-labelledby="h-hw"><p class="tag">Comment ça marche</p><h2 id="h-hw">Trois minutes pour savoir ce qui compte pour vous</h2><ol class="hw-s">' +
       '<li style="--tc:#4C6BFF"><span class="hw-i">' + ico.read + '</span><i>1</i><b>Lisez</b><span>Chaque proposition de l\'écosystème est expliquée en quelques lignes : ce qu\'elle change pour vous, pour l\'écosystème, et où en est la France.</span></li>' +
-      '<li style="--tc:#A57CFF"><span class="hw-i">' + ico.rate + '</span><i>2</i><b>Notez</b><span>Vous donnez à chacune une importance de 1 à 10, sans compte et sans voir l\'avis des autres. Le test express en tire 12 au sort.</span></li>' +
+      '<li style="--tc:#A57CFF"><span class="hw-i">' + ico.rate + '</span><i>2</i><b>Notez</b><span>Vous notez chacune de 1 à 10 : plus la note est haute, plus elle compte pour vous. Sans compte, sans voir l\'avis des autres.</span></li>' +
       '<li style="--tc:#2EC4B6"><span class="hw-i">' + ico.cmp + '</span><i>3</i><b>Comparez</b><span>À la fin, vos priorités et ce qu\'en dit chaque candidat, avec sa source. Puis la moyenne des autres visiteurs.</span></li>' +
       '<li style="--tc:#FF7A8A"><span class="hw-i">' + ico.share + '</span><i>4</i><b>Partagez</b><span>Vos priorités forment une carte et un lien à envoyer à votre réseau. Validez votre participation pour qu\'elle compte dans les résultats.</span></li></ol></section>';
     var why = '<section class="hy" aria-labelledby="h-hy"><div class="hy-t"><p class="tag">Pourquoi ce site existe</p><h2 id="h-hy">Des demandes et des programmes enfin côte à côte</h2>' +
       '<p>Avant la présidentielle de 2027, les organisations de la tech publient leurs demandes et les candidats leurs programmes. Ces textes sont longs, dispersés, écrits dans des vocabulaires différents, et presque jamais comparés.</p>' +
-      '<p>Ce site les rassemble : ' + PR.length + ' propositions venues de ' + nO + ' organisations, ' + nM + ' mesures relevées chez les ' + nC + ' principaux candidats, et des comparaisons avec la France et l\'étranger. Il les explique simplement, pour que chacun puisse se faire son avis.</p>' +
+      '<p>Ce site les rassemble, les compare avec ce qui se fait ailleurs et les explique simplement, pour que chacun puisse se faire son avis.</p>' +
       '<p class="hy-l"><a href="#pourquoi">Qui tient ce site</a> · <a href="#methode">La méthode</a> · <a href="#inspirations">Les inspirations du monde</a></p></div>' +
-      '<ul class="hy-r">' +
-      '<li>' + ico.no + '<b>Aucune consigne de vote</b><span>Le site ne soutient aucune proposition et aucun candidat.</span></li>' +
-      '<li>' + ico.eq + '<b>Les mêmes règles pour tous</b><span>Chaque candidat est traité de la même façon, sans classement ni score.</span></li>' +
-      '<li>' + ico.src + '<b>Une source derrière chaque ligne</b><span>Programme, débat, presse : chaque mesure renvoie à son origine.</span></li>' +
-      '<li>' + ico.date + '<b>Daté et mis à jour</b><span>Chaque fait porte sa date de lecture ; les nouvelles mesures sont relevées chaque jour.</span></li></ul></section>';
+      '<!--hy-s--></section>';
     var nx = T.reduce(function(n, t){ return n + Math.min(2, tsFree(t.k).length); }, 0);
     var hero = '<section class="hx" aria-labelledby="h-hm"><div class="hx-bg" aria-hidden="true"><i class="o1"></i><i class="o2"></i><i class="o3"></i><span class="hx-grid"></span></div>' +
       '<div class="hx-a"><p class="tag">Présidentielle 2027 · le test tech</p>' +
@@ -3598,7 +3723,7 @@ body.kpo{overflow:hidden}
       '<div class="hx-v" aria-hidden="true"><div class="hxd"><div class="hxd-c"></div><span class="hxd-cur"></span></div>' +
       '<div class="hxr"><p>Vos priorités</p><ol></ol></div></div></section>';
     var stats = '<dl class="hx-s"><div><dt data-cu="' + PR.length + '">' + PR.length + '</dt><dd>propositions expliquées</dd></div><div><dt data-cu="' + nO + '">' + nO + '</dt><dd>organisations de la tech</dd></div><div><dt data-cu="' + nC + '">' + nC + '</dt><dd>candidats suivis</dd></div><div><dt data-cu="' + nM + '">' + nM + '</dt><dd>mesures sourcées</dd></div></dl>';
-    why = why.replace('<ul class="hy-r">', stats + '<ul class="hy-r">');
+    why = why.replace('<!--hy-s-->', stats);
     how = how.replace('Trois minutes pour savoir ce qui compte pour vous', 'Comment se passe le test');
     if (open) return hero + how + why;
     return '<section class="hm" aria-labelledby="h-hm"><p class="tag">Présidentielle 2027</p><h1 id="h-hm">Ce que la tech demande. Ce que les candidats proposent. Ce qui compte pour vous.</h1>' +
@@ -3616,19 +3741,19 @@ body.kpo{overflow:hidden}
     if (tsDone()) {
       var nx = T.reduce(function(n, t){ return n + Math.min(2, tsFree(t.k).length); }, 0), two = nx && left > nx;
       h = tsHome(k) + '<div class="hmt' + (k ? '' : ' hmt0') + '">' + (k ? '<p class="tag">Le test</p><h2 id="h-ts" tabindex="-1">' + (left ? 'Continuez le test' : 'Vous avez noté toutes les propositions') + '</h2>' +
-        '<p class="sub">Chaque proposition est expliquée en quelques lignes, avec son contexte. Vous notez son importance de 1 à 10. À la fin : vos priorités, et ce qu\'en dit chaque candidat.</p>' : '<p class="tag">Bon à savoir</p>') + vDemo() +
+        '<p class="sub">Chaque proposition est expliquée en quelques lignes, avec son contexte. Vous notez son importance, de 1 (peu important) à 10 (très important). À la fin : vos priorités, et ce qu\'en dit chaque candidat.</p>' : '<p class="tag">Bon à savoir</p>') + vDemo() +
         (left && k ? '<div class="tsm">' + (two ? '<button type="button" class="tsb pri" data-ts="x"><b>Test express</b><span>' + nx + ' propositions tirées au sort, deux par thème · environ 3 minutes</span></button>' : '') +
           '<button type="button" class="tsb' + (two ? '' : ' pri') + '" data-ts="f"><b>' + (k ? 'Noter les ' + left + ' propositions restantes' : 'Test complet') + '</b><span>' + (k ? '' : 'Les ' + PR.length + ' propositions · ') + 'environ ' + Math.max(1, Math.round(left / 5)) + ' minutes</span></button></div>' : '') +
         (k ? '<div class="mpa"><a class="hbtn' + (left ? '' : ' pri') + '" href="#priorites">Voir mes résultats · ' + k + ' note' + (k > 1 ? 's' : '') + '</a></div>' : '') + (k || PJ.v ? pjBlock() : '') +
         '<div class="tspf"><span class="vtq">' + (VPF ? 'Profil noté : ' + VPS[VPF] + '.' : 'Vous êtes (facultatif) :') + '</span>' + (VPF ? '' : ['f', 's', 'i'].map(function(p){ return '<button type="button" class="chip" data-pf="' + p + '">' + VPS[p] + '</button>'; }).join('')) + '</div>' +
-        '<ul class="tsn"><li>Sans compte. Vous pouvez changer ou effacer une note à tout moment. À la fin, une adresse email suffit pour que votre participation compte, une seule fois.</li><li>Les moyennes et les positions des candidats n\'apparaissent qu\'à la fin, pour ne pas influencer vos notes.</li><li>L\'ordre des propositions est tiré au sort pour chaque visiteur.</li></ul></div>' + tsMore();
+        '<ul class="tsn"><li>Sans compte. Vous pouvez changer ou effacer une note à tout moment. À la fin, une adresse email suffit pour que votre participation compte, une seule fois.</li><li>L\'ordre des propositions est tiré au sort pour chaque visiteur.</li></ul></div>' + tsMore();
       box.innerHTML = h; if (focus) fo(); return;
     }
     var id = TS.o[TS.i], p = PRI[id], n = TS.o.length, os = prOrgs(p);
     h = '<div class="tsp"><span><b>' + (TS.i + 1) + '</b> / ' + n + '</span><i><u style="width:' + Math.round(100 * TS.i / n) + '%"></u></i><button type="button" class="btn" data-ts="end">Arrêter et voir mes résultats</button></div>' +
       '<article class="tsq" style="--tc:' + tc(p.t) + '">' + ill(p) + '<p class="tag">' + esc(TN[p.t]) + '</p><h2 id="h-ts" tabindex="-1">' + esc(p.h) + '</h2><p class="tsw">Soutenue par ' + esc(os.map(function(o){ return o.n; }).join(', ')) + '</p>' +
       '<p class="big">' + esc(p.sum || '') + '</p>' + tsCtx(p) + '</article>' +
-      '<div class="tsr"><p class="tsl">Quelle importance pour vous ?</p>' + vBtn(id, p.h, 2) + '<div class="tsx"><span>1 · pas une priorité</span><span>10 · priorité absolue</span></div>' +
+      '<div class="tsr"><p class="tsl">Quelle importance pour vous ?</p>' + vBtn(id, p.h, 2) + '<div class="tsx"><span>1 · peu important</span><span>10 · très important</span></div>' +
       '<div class="tsa"><button type="button" class="hbtn" data-ts="prev"' + (TS.i ? '' : ' disabled') + '>← Précédente</button><button type="button" class="hbtn" data-ts="next">' + (VMINE[id] ? 'Suivante →' : 'Je ne sais pas, passer →') + '</button></div>' +
       '<p class="tsk">Au clavier : touches 1 à 9, 0 pour 10, flèches pour passer d\'une proposition à l\'autre.</p></div>';
     box.innerHTML = h; if (focus) { try { window.scrollTo({ top: 0, behavior: 'instant' }); } catch (err) { window.scrollTo(0, 0); } fo(); }
@@ -3730,7 +3855,7 @@ body.kpo{overflow:hidden}
   function hxStep(){
     clearTimeout(HXD.t);
     var el = document.querySelector('.hxd'); if (!el || !el.offsetParent) { HXD.t = setTimeout(hxStep, 1500); return; }
-    if (!HXD.ps) HXD.ps = PR.slice().sort(function(){ return Math.random() - .5; }).slice(0, 8);
+    if (!HXD.ps) { HXD.ps = PR.slice().sort(function(){ return Math.random() - .5; }).slice(0, 10); HXD.done = [[HXD.ps[8], 7], [HXD.ps[9], 5]]; }
     var p = HXD.ps[HXD.i % HXD.ps.length], n = [8, 6, 10, 4, 9, 7, 5, 9][HXD.i % 8], c = el.querySelector('.hxd-c'), cur = el.querySelector('.hxd-cur'), r = document.querySelector('.hxr ol');
     var list = function(){ if (r) r.innerHTML = HXD.done.slice().sort(function(a, b){ return b[1] - a[1]; }).slice(0, 3).map(function(x){ return '<li style="--tc:' + tc(x[0].t) + ';--w:' + x[1] * 10 + '%"><span>' + esc(x[0].h) + '</span><b>' + x[1] + '</b></li>'; }).join(''); };
     if (RM) { c.innerHTML = hxCard(p, n); HXD.done = [[p, n], [HXD.ps[1], 7], [HXD.ps[2], 6]]; list(); return; }
@@ -3745,6 +3870,12 @@ body.kpo{overflow:hidden}
     }, 900);
   }
   setTimeout(hxStep, 400);
+  document.addEventListener('click', function(e){
+    var a = e.target.closest('a[data-msum]'); if (!a) return;
+    var t = document.getElementById(a.dataset.msum); if (!t) return;
+    e.preventDefault(); if (VIEW !== 'methode') { location.hash = 'methode'; }
+    setTimeout(function(){ var y = t.getBoundingClientRect().top + window.scrollY - (parseInt(getComputedStyle(document.documentElement).getPropertyValue('--barh')) || 53) - 16; window.scrollTo({ top: y, behavior: RM ? 'auto' : 'smooth' }); }, VIEW === 'methode' ? 0 : 120);
+  });
   function cdxRender(){
     var el = $('cdx'); if (!el) return; var th = T.map(function(t){ return t.k; });
     el.innerHTML = '<div class="cdx-h"><h3 id="h-cdx">Les sept candidats</h3><p>Chaque carte montre ce que le site a relevé chez le candidat, réparti par sujet. Ouvrez une fiche pour lire chaque mesure avec sa source.</p></div><div class="cdx-g">' + C.map(function(c){
@@ -3755,7 +3886,8 @@ body.kpo{overflow:hidden}
         '<p class="cdc-n"><b>' + n + '</b> mesure' + (n > 1 ? 's' : '') + ' relevée' + (n > 1 ? 's' : '') + '</p><div class="cdc-bar" role="img" aria-label="' + esc('Répartition par sujet : ' + th.filter(function(k){ return cnt[k]; }).map(function(k){ return SHORT[k] + ' ' + cnt[k]; }).join(', ')) + '">' + bar + '</div>' +
         '<ul class="cdc-th">' + top.map(function(k){ return '<li style="--tc:' + tc(k) + '">' + esc(SHORT[k]) + ' <small>' + cnt[k] + '</small></li>'; }).join('') + '</ul>' +
         (ex ? '<p class="cdc-x"><span>Par exemple</span>' + esc(ex.x) + '</p>' : '') + '<span class="cdc-go">Voir sa fiche<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>';
-    }).join('') + '</div><p class="cdx-n">Le nombre de mesures dépend de ce que chaque candidat a publié à ce jour : il ne dit rien de leur qualité, et le site ne classe pas les candidats.</p>';
+    }).join('') + '<a class="cdc cdc-cmp" href="#comparer"><span class="cdc-ci" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="7" height="16" rx="2"/><rect x="14" y="4" width="7" height="16" rx="2"/></svg></span><b>Comparer côte à côte</b><p>Choisissez des candidats et un sujet : leurs mesures en colonnes, chacune avec sa source.</p><span class="cdc-go">Comparer<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>' +
+      '</div><p class="cdx-n">Le nombre de mesures dépend de ce que chaque candidat a publié à ce jour : il ne dit rien de leur qualité, et le site ne classe pas les candidats.</p>';
   }
   setTimeout(cdxRender, 0);
   /* Drapeaux : dessinés ici, sans image ni service extérieur. */
@@ -3769,11 +3901,15 @@ body.kpo{overflow:hidden}
     'Israël': '<rect width="30" height="20" fill="#fff"/><rect y="2" width="30" height="3" fill="#0038B8"/><rect y="15" width="30" height="3" fill="#0038B8"/><path d="M15 6.2l3.3 5.7h-6.6zM15 13.8l-3.3-5.7h6.6z" fill="none" stroke="#0038B8" stroke-width=".9"/>',
     'Corée du Sud': '<rect width="30" height="20" fill="#fff"/><path d="M11 10a4 4 0 0 1 8 0z" fill="#CD2E3A"/><path d="M11 10a4 4 0 0 0 8 0z" fill="#0047A0"/><g stroke="#000" stroke-width="1"><path d="M4 4.5l3-2M4.8 5.7l3-2M22.2 2.5l3 2M23 3.7l-0.8.6M26 5.7l-3-2"/><path d="M4 15.5l3 2M4.8 14.3l3 2M22.2 17.5l3-2M23 16.3l3-2"/></g>',
     'Canada': '<rect width="30" height="20" fill="#fff"/><rect width="7.5" height="20" fill="#D52B1E"/><rect x="22.5" width="7.5" height="20" fill="#D52B1E"/><path d="M15 4.2l1.1 2.2 1.6-.6-.5 3.1 1.9-1.5.5 1.1 1.8-.3-.7 2.1.9.5-3.2 2.4.4 1.2-2.8-.4V17h-1v-3.2l-2.8.4.4-1.2-3.2-2.4.9-.5-.7-2.1 1.8.3.5-1.1 1.9 1.5-.5-3.1 1.6.6z" fill="#D52B1E"/>',
-    'Union européenne': '<rect width="30" height="20" fill="#003399"/><g fill="#FFCC00"><circle cx="15" cy="4.5" r=".9"/><circle cx="17.75" cy="5.24" r=".9"/><circle cx="19.76" cy="7.25" r=".9"/><circle cx="20.5" cy="10" r=".9"/><circle cx="19.76" cy="12.75" r=".9"/><circle cx="17.75" cy="14.76" r=".9"/><circle cx="15" cy="15.5" r=".9"/><circle cx="12.25" cy="14.76" r=".9"/><circle cx="10.24" cy="12.75" r=".9"/><circle cx="9.5" cy="10" r=".9"/><circle cx="10.24" cy="7.25" r=".9"/><circle cx="12.25" cy="5.24" r=".9"/></g>'
+    'Union européenne': '<rect width="30" height="20" fill="#003399"/><g fill="#FFCC00"><circle cx="15" cy="4.5" r=".9"/><circle cx="17.75" cy="5.24" r=".9"/><circle cx="19.76" cy="7.25" r=".9"/><circle cx="20.5" cy="10" r=".9"/><circle cx="19.76" cy="12.75" r=".9"/><circle cx="17.75" cy="14.76" r=".9"/><circle cx="15" cy="15.5" r=".9"/><circle cx="12.25" cy="14.76" r=".9"/><circle cx="10.24" cy="12.75" r=".9"/><circle cx="9.5" cy="10" r=".9"/><circle cx="10.24" cy="7.25" r=".9"/><circle cx="12.25" cy="5.24" r=".9"/></g>',
+    'Chine': '<rect width="30" height="20" fill="#DE2910"/><g fill="#FFDE00"><polygon points="5.00,2.00 4.33,4.07 2.15,4.07 3.91,5.35 3.24,7.43 5.00,6.15 6.76,7.43 6.09,5.35 7.85,4.07 5.67,4.07"/><polygon points="9.61,1.08 9.67,1.80 9.00,2.09 9.71,2.25 9.77,2.97 10.15,2.35 10.86,2.52 10.38,1.97 10.76,1.35 10.09,1.63"/><polygon points="11.22,3.38 11.62,3.98 11.17,4.55 11.87,4.36 12.27,4.96 12.30,4.24 13.00,4.04 12.32,3.79 12.35,3.06 11.90,3.63"/><polygon points="11.04,6.73 11.64,7.13 11.45,7.83 12.02,7.38 12.62,7.78 12.37,7.10 12.94,6.65 12.21,6.68 11.96,6.00 11.76,6.70"/><polygon points="9.03,9.23 9.75,9.29 9.92,10.00 10.20,9.33 10.92,9.39 10.37,8.91 10.65,8.24 10.03,8.62 9.48,8.14 9.65,8.85"/></g>'
   };
+  FLAGS['China'] = FLAGS['Chine']; FLAGS['United States'] = FLAGS['États-Unis']; FLAGS['United Kingdom'] = FLAGS['Royaume-Uni']; FLAGS['Germany'] = FLAGS['Allemagne'];
+  FLAGS['Estonia'] = FLAGS['Estonie']; FLAGS['Finland'] = FLAGS['Finlande']; FLAGS['Israel'] = FLAGS['Israël']; FLAGS['South Korea'] = FLAGS['Corée du Sud']; FLAGS['European Union'] = FLAGS['Union européenne'];
   function flag(c){ var f = FLAGS[c]; return f ? '<svg class="flg" viewBox="0 0 30 20" aria-hidden="true" focusable="false">' + f + '</svg>' : ''; }
   var FLAGRE = new RegExp('(' + Object.keys(FLAGS).sort(function(a, b){ return b.length - a.length; }).map(function(k){ return k.replace(/[-]/g, '\\-'); }).join('|') + ')(?![\\wÀ-ÿ-])', 'g');
   function flagText(t){ return String(t).replace(FLAGRE, function(m){ return '<span class="flc">' + flag(m) + m + '</span>'; }); }
+  Array.prototype.forEach.call(document.querySelectorAll('.qabc'), function(el){ if (!el.querySelector('.flg')) el.innerHTML = el.textContent.split(' · ').map(function(c){ return flagText(esc(c)); }).join(' · '); });
   /* Assistant : un panneau qui s'ouvre par-dessus la page, sans quitter ce qu'on lisait */
   (function(){
     var sec = document.getElementById('question'); if (!sec) return;
@@ -3945,7 +4081,7 @@ body.kpo{overflow:hidden}
         li.push('<li>' + (a.c !== 'France' ? '<b class="c2">' + flag(a.c) + esc(a.c) + '</b>' : '') + (a.x ? '<p>' + flagText(esc(a.x)) + '</p>' : '<p class="no">' + esc(a.n || NOFACT) + '</p>') + (a.s && a.s.length ? '<small>' + abSrc(a.s) + '</small>' : '') + '</li>');
       });
     });
-    return '<div class="abfr"><b class="c">En France aujourd\'hui</b>' + (li.length ? '<ul>' + li.join('') + '</ul>' : '<p class="no">La situation en France n\'est pas encore décrite ici avec une source.</p>') + '</div>';
+    return '<div class="abfr"><b class="c">' + flag('France') + 'En France aujourd\'hui</b>' + (li.length ? '<ul>' + li.join('') + '</ul>' : '<p class="no">La situation en France n\'est pas encore décrite ici avec une source.</p>') + '</div>';
   }
   function inProps(it){
     var ps = PR.filter(function(p){ return p.ab && it.ab.indexOf(p.ab) >= 0; });
@@ -3971,7 +4107,7 @@ body.kpo{overflow:hidden}
       '<div class="inf" role="group" aria-label="Filtrer par thème">' + inChips('th', 'Tous les thèmes') + '</div><div class="inf" role="group" aria-label="Filtrer par région">' + inChips('rg', 'Toutes les régions') + '</div>' +
       '<p class="inn" aria-live="polite">' + list.length + ' mesure' + (list.length > 1 ? 's' : '') + '</p>' +
       '<div class="inl">' + list.map(inCard).join('') + '</div>' +
-      '<p class="abnote">' + esc(IN.rule || '') + ' Sources lues le ' + frDate(IN.checked || '') + '.</p>';
+      '<p class="abnote">Sources lues le ' + frDate(IN.checked || '') + '.</p>';
   }
   document.addEventListener('click', function(e){
     var a = e.target.closest('a[data-insp]'); if (!a) return;
