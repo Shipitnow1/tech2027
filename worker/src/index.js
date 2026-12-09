@@ -2,17 +2,25 @@
 // Un vote par navigateur et par proposition, plafonné par réseau et par jour.
 // Aucune adresse IP n'est conservée : seulement une empreinte salée, qui change chaque jour.
 
+import DATA from './ask-data.js';
+import { makeIndex, retrieve, messages, clean as cleanAnswer, SCHEMA as ASK_SCHEMA } from './ask.js';
+
 const PF = { f: 'Founder', s: 'Employee', i: 'Investor' };   // libellés de la file Notion
 const NET_PID_CAP = 25;    // votes par proposition, par réseau et par jour
 const NET_DAY_CAP = 1500;  // votes par réseau et par jour
 const SUG_NET_CAP = 3;     // suggestions par réseau et par jour
+const ASK_NET_CAP = 15;    // questions à l'assistant par réseau et par jour
+const ASK_MODEL = '@cf/google/gemma-4-26b-a4b-it';   // mesuré le 9 décembre 2026 : environ 31 neurones par question, réflexion coupée
+const ASK_BUDGET = 9000;   // neurones par jour avant la pause : le compte gratuit en donne 10 000
+const IX = makeIndex(DATA);
 const SCHEMA = [
   "CREATE TABLE IF NOT EXISTS meta (k TEXT PRIMARY KEY, v TEXT NOT NULL) WITHOUT ROWID",
   "CREATE TABLE IF NOT EXISTS votes (pid TEXT NOT NULL, cid TEXT NOT NULL, net TEXT NOT NULL, pf TEXT NOT NULL DEFAULT '', ts INTEGER NOT NULL, PRIMARY KEY (pid, cid)) WITHOUT ROWID",
   "CREATE INDEX IF NOT EXISTS votes_net ON votes (net, pid)",
   "CREATE TABLE IF NOT EXISTS counts (pid TEXT NOT NULL, pf TEXT NOT NULL, n INTEGER NOT NULL, PRIMARY KEY (pid, pf)) WITHOUT ROWID",
   "CREATE TABLE IF NOT EXISTS suggestions (id INTEGER PRIMARY KEY AUTOINCREMENT, x TEXT NOT NULL, pf TEXT NOT NULL DEFAULT '', name TEXT NOT NULL DEFAULT '', link TEXT NOT NULL DEFAULT '', net TEXT NOT NULL, ts INTEGER NOT NULL, sent INTEGER NOT NULL DEFAULT 0)",
-  "CREATE INDEX IF NOT EXISTS sug_net ON suggestions (net)"
+  "CREATE INDEX IF NOT EXISTS sug_net ON suggestions (net)",
+  "CREATE TABLE IF NOT EXISTS ask (day TEXT NOT NULL, net TEXT NOT NULL, n INTEGER NOT NULL DEFAULT 0, neu REAL NOT NULL DEFAULT 0, PRIMARY KEY (day, net)) WITHOUT ROWID"
 ];
 
 let READY = null;   // promesse : schéma créé et sel chargé, une fois par instance
@@ -56,7 +64,7 @@ async function body(req) {
 }
 function limits(env) {
   const o = {};
-  String(env.LIMITS || 'fd:24,fi:10,nu:5,cp:34,v:300').split(',').forEach(p => { const m = /^\s*([a-z]{1,4}):(\d{1,4})\s*$/.exec(p); if (m) o[m[1]] = +m[2]; });
+  String(env.LIMITS || 'fd:24,fi:10,nu:5,cp:34,p:300,v:300').split(',').forEach(p => { const m = /^\s*([a-z]{1,4}):(\d{1,4})\s*$/.exec(p); if (m) o[m[1]] = +m[2]; });
   return o;
 }
 function validPid(id, env) {
@@ -77,8 +85,45 @@ async function totals(env) {
     t[r.pid] = (t[r.pid] || 0) + r.n; n += r.n;
     if (r.pf) { (p[r.pid] = p[r.pid] || {})[r.pf] = r.n; }
   }
-  MEM = { at: Date.now(), body: { t, p, n } };
+  let ask = false;
+  if (env.AI) { const a = await env.DB.prepare("SELECT neu FROM ask WHERE day = ?1 AND net = '*'").bind(day()).first(); ask = !a || a.neu < budget(env); }
+  MEM = { at: Date.now(), body: ask ? { t, p, n, ask: true } : { t, p, n } };
   return MEM.body;
+}
+
+const budget = env => { const b = +env.ASK_BUDGET; return b > 0 ? b : ASK_BUDGET; };
+
+// Une question à l'assistant. La question n'est ni écrite en base ni dans les journaux : on ne garde que des compteurs.
+async function ask(req, env) {
+  if (!env.AI) return json(req, env, { error: 'off' }, 503);
+  const b = await body(req); if (!b) return json(req, env, { error: 'bad_request' }, 400);
+  const q = clean(b.q, 600), prev = clean(b.prev, 300), c = String(b.c || '');
+  if (q.length < 3 || !/^[a-f0-9]{16,64}$/.test(c)) return json(req, env, { error: 'bad_request' }, 400);
+  const [, net] = await who(req, c), db = env.DB, d = day();
+  const rs = await db.prepare("SELECT net, n, neu FROM ask WHERE day = ?1 AND net IN ('*', ?2)").bind(d, net).all();
+  let used = 0, mine = 0; for (const r of rs.results) { if (r.net === '*') used = r.neu; else mine = r.n; }
+  if (used >= budget(env)) return json(req, env, { error: 'budget' }, 429);
+  if (mine >= ASK_NET_CAP) return json(req, env, { error: 'limit' }, 429);
+  const up = "INSERT INTO ask (day, net, n, neu) VALUES (?1, ?2, 1, 0) ON CONFLICT (day, net) DO UPDATE SET n = n + 1";
+  await db.batch([db.prepare(up).bind(d, net), db.prepare(up).bind(d, '*')]);   // comptée avant l'appel : dix onglets ouverts ne passent pas le plafond
+  const sel = retrieve(IX, q, prev);
+  let out;
+  try {
+    out = await env.AI.run(env.ASK_MODEL || ASK_MODEL, { messages: messages(IX, q, prev, sel), max_tokens: 500, temperature: 0.2,
+      response_format: { type: 'json_schema', json_schema: ASK_SCHEMA }, chat_template_kwargs: { enable_thinking: false } });
+  } catch (e) {
+    const m = String(e && e.message);
+    console.error('ask', m.slice(0, 200));
+    if (/neuron|allocation|quota|limit|429|4006/i.test(m)) { await db.prepare("UPDATE ask SET neu = ?2 WHERE day = ?1 AND net = '*'").bind(d, budget(env)).run(); MEM = null; return json(req, env, { error: 'budget' }, 429); }
+    return json(req, env, { error: 'model' }, 502);
+  }
+  const u = (out && out.usage) || {};
+  const neu = typeof u.neurons === 'number' ? u.neurons : ((u.prompt_tokens || 3500) * 9091 + (u.completion_tokens || 250) * 27273) / 1e6;
+  await db.prepare("UPDATE ask SET neu = neu + ?2 WHERE day = ?1 AND net = '*'").bind(d, neu).run();
+  const text = out && out.choices ? out.choices[0] && out.choices[0].message && out.choices[0].message.content : out && out.response;
+  const a = cleanAnswer(IX, text);
+  if (!a) return json(req, env, { error: 'model' }, 502);
+  return json(req, env, a);
 }
 
 async function vote(req, env) {
@@ -156,10 +201,10 @@ export default {
     try {
       if (req.method === 'GET' && url.pathname === '/') return json(req, env, { ok: true, service: 'tech2027-votes' });
       if (req.method === 'GET' && url.pathname === '/v1/votes') { await ready(env); return json(req, env, await totals(env), 200, { 'cache-control': 'public, max-age=15' }); }
-      if (req.method === 'POST' && (url.pathname === '/v1/vote' || url.pathname === '/v1/suggest')) {
+      if (req.method === 'POST' && (url.pathname === '/v1/vote' || url.pathname === '/v1/suggest' || url.pathname === '/v1/ask')) {
         if (!allowed(req, env)) return json(req, env, { error: 'origin' }, 403);
         await ready(env);
-        return url.pathname === '/v1/vote' ? await vote(req, env) : await suggest(req, env, ctx);
+        return url.pathname === '/v1/vote' ? await vote(req, env) : url.pathname === '/v1/ask' ? await ask(req, env) : await suggest(req, env, ctx);
       }
       return json(req, env, { error: 'not_found' }, 404);
     } catch (e) {
@@ -172,5 +217,6 @@ export default {
     await ready(env);
     const rs = await env.DB.prepare('SELECT id, x, pf, name, link, ts FROM suggestions WHERE sent = 0 AND ts < ?1 ORDER BY id LIMIT 10').bind(Date.now() - 60000).all();
     for (const row of rs.results) { try { await toNotion(env, row); } catch (e) {} }
+    await env.DB.prepare('DELETE FROM ask WHERE day < ?1').bind(new Date(Date.now() - 7 * 864e5).toISOString().slice(0, 10)).run();   // compteurs de l'assistant : une semaine, pas plus
   }
 };

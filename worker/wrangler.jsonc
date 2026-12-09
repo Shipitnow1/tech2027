@@ -5,11 +5,15 @@
   "compatibility_date": "2026-08-01",
   // La base est créée toute seule au premier déploiement.
   "d1_databases": [{ "binding": "DB", "database_name": "tech2027-votes" }],
+  // L'assistant : modèles hébergés par Cloudflare, part gratuite de 10 000 neurones par jour.
+  "ai": { "binding": "AI" },
   "triggers": { "crons": ["17 * * * *"] },
   "vars": {
     "ORIGINS": "https://tech2027.fr,https://www.tech2027.fr",
-    // Nombre de propositions par organisation, et plafond pour celles des visiteurs (v).
-    "LIMITS": "fd:24,fi:10,nu:5,cp:34,v:300",
+    // Plafond des identifiants de vote : propositions (p), propositions des visiteurs (v), et les anciens identifiants par organisation, gardés le temps de la bascule.
+    "LIMITS": "fd:24,fi:10,nu:5,cp:34,p:300,v:300",
+    // Neurones par jour avant que l'assistant se mette en pause jusqu'au lendemain (minuit UTC).
+    "ASK_BUDGET": "9000",
     // La file de relecture dans Notion. La clé, elle, est un secret posé dans Cloudflare : NOTION_TOKEN.
     "NOTION_DB": "430b1b2360bd81b1b45ff8ca08379f9a"
   },
