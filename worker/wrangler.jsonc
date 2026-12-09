@@ -15,7 +15,11 @@
     // Neurones par jour avant que l'assistant se mette en pause jusqu'au lendemain (minuit UTC).
     "ASK_BUDGET": "9000",
     // La file de relecture dans Notion. La clé, elle, est un secret posé dans Cloudflare : NOTION_TOKEN.
-    "NOTION_DB": "430b1b2360bd81b1b45ff8ca08379f9a"
+    "NOTION_DB": "430b1b2360bd81b1b45ff8ca08379f9a",
+    // Adresse d'expédition des liens de validation (domaine activé dans Cloudflare Email Sending).
+    "MAIL_FROM": "participer@tech2027.fr"
   },
+  // Envoi des emails de validation de participation. La clé anti-robot, elle, est un secret posé dans Cloudflare : TURNSTILE_SECRET.
+  "send_email": [{ "name": "EMAIL" }],
   "observability": { "enabled": true }
 }
