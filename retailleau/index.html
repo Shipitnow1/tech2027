@@ -914,7 +914,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 44px;font-size:14px;color
     <p>Notes et propositions. Le serveur de notes est hébergé par Cloudflare. Pour chaque note, il enregistre la proposition, la note de 1 à 10, la date, le profil si vous l'indiquez, le fait qu'elle a été donnée pendant le test ou non, un identifiant aléatoire créé dans votre navigateur, et une empreinte de votre adresse IP qui change chaque jour et ne permet pas de retrouver l'adresse. L'adresse IP elle-même n'est pas conservée. Votre navigateur garde en mémoire vos notes, votre profil et l'avancement du test ; vous les effacez en effaçant vos notes ou en vidant les données du site. Une proposition envoyée est conservée avec le nom et le lien que vous choisissez de donner.</p>
     <p>Participation validée. Si vous validez votre participation, le serveur de notes (Cloudflare) enregistre : une empreinte de votre adresse email, calculée avec une clé secrète, qui sert seulement à reconnaître une même personne et ne permet pas de retrouver l'adresse ; le lien entre cette empreinte et l'identifiant aléatoire de chaque navigateur depuis lequel vous avez validé ; les réponses de profil que vous choisissez de donner (rôle, taille et secteur de votre structure, financement de votre entreprise, région, tranche d'âge, genre, inscription sur les listes électorales, façon dont vous avez connu le site) ; la date et la version de votre consentement. Pour envoyer le lien de validation, votre adresse est transmise au service d'email de Cloudflare, puis n'est pas conservée, sauf si vous demandez à être tenu informé de la publication des résultats : elle est alors gardée pour ce seul usage. Une vérification anti-robot (Cloudflare Turnstile) est chargée quand vous ouvrez le formulaire ; elle analyse des signaux techniques de votre navigateur et ne dépose pas de cookie publicitaire.</p>
     <p>Ces données servent uniquement à établir les résultats du site : chaque personne compte une fois, avec sa note la plus récente pour chaque proposition. Les résultats sont publiés de façon agrégée ; ceux d'un profil ne sont affichés qu'à partir de 10 personnes. Rien n'est vendu, cédé ni publié nominativement. Parce que des notes sur des propositions politiques peuvent révéler des opinions politiques, ce traitement repose sur votre consentement explicite (article 9, paragraphe 2, point a, du RGPD), que vous donnez en cochant la case prévue et que vous pouvez retirer à tout moment : le bouton « Supprimer ma participation », ou un lien de suppression envoyé à votre adresse, efface votre profil, le lien avec vos navigateurs et les notes données depuis ces navigateurs. Il faut avoir au moins 15 ans pour valider une participation. Les liens envoyés par email expirent au bout de 48 heures. Toutes les données de participation et les adresses gardées pour vous tenir informé sont supprimées au plus tard le 30 juin 2027. Cloudflare, Inc. est établi aux États-Unis et adhère au Data Privacy Framework UE–États-Unis.</p>
-    <p>Assistant et partage. Quand vous posez une question à l'assistant, elle est envoyée au serveur du site, hébergé par Cloudflare, qui la fait traiter par un modèle d'IA hébergé par Cloudflare pour rédiger la réponse. Le site ne conserve pas la question : il tient seulement un compteur de questions par jour, avec la même empreinte d'adresse IP que pour les notes, effacé au bout d'une semaine. La carte et le lien de vos priorités sont fabriqués dans votre navigateur ; le nom que vous écrivez sur la carte n'est pas envoyé au site.</p>
+    <p>Assistant et partage. Quand vous posez une question à l'assistant, elle est envoyée au serveur du site, hébergé par Cloudflare, qui la fait traiter par un modèle d'IA hébergé par Cloudflare pour rédiger la réponse. Le site ne conserve pas la question : il tient seulement un compteur de questions par jour, avec la même empreinte d'adresse IP que pour les notes, effacé au bout d'une semaine. La carte et le lien de vos priorités sont fabriqués dans votre navigateur ; le nom que vous écrivez sur la carte et la photo que vous y ajoutez ne sont pas envoyés au site.</p>
     <p>Les boutons « Signaler une erreur » et « Proposer une modification » ouvrent votre propre messagerie : rien n'est envoyé tant que vous n'envoyez pas le message vous-même. Les messages reçus servent uniquement à traiter votre demande, sur la base de l'intérêt légitime de l'éditeur à corriger le site. Ils ne sont ni publiés ni cédés ; seuls l'éditeur et ses prestataires techniques (messagerie, outils de traitement) y ont accès. Ils sont supprimés au plus tard le 31 décembre 2027.</p>
     <p>Les polices de caractères sont servies par le site lui-même. En dehors de la mesure de fréquentation et de la vérification anti-robot décrites ci-dessus, aucune page ne se connecte à un service tiers. L'hébergeur enregistre les adresses IP des visiteurs dans ses journaux techniques, pour la sécurité du service.</p>
     <p>Vous pouvez demander l'accès à vos données, leur rectification ou leur effacement, ou vous opposer à leur traitement, en écrivant à <a href="mailto:tech2027@maximeparadis.com">tech2027@maximeparadis.com</a>. Vous pouvez aussi adresser une réclamation à la CNIL (<a href="https://www.cnil.fr" rel="noopener">cnil.fr</a>). Responsable du traitement : Maxime Paradis.</p>
@@ -1094,6 +1094,19 @@ body.ask-on .askonly{display:inline-flex!important}
 @media (max-width:640px){.nb.big .nbs{gap:4px}.nb.big .nbs button{height:48px;font-size:15px;border-radius:10px}.tsk{display:none}.tsp .btn{white-space:normal;text-align:right}.rsn{min-width:48px;font-size:21px}}
 </style>
 <style>
+/* v61 */
+.mpph{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.mpph .hbtn{display:inline-flex;align-items:center;gap:8px;font-size:14px;padding:10px 14px}
+.mpph svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}
+.mpc .mpn{margin-top:8px}
+.lk{margin-top:22px;padding:18px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(140deg,color-mix(in srgb,#0A66C2 12%,var(--surface)),var(--surface) 60%)}
+.lk h3{margin-top:0!important;display:flex;align-items:center;gap:8px}
+.lk h3::before{content:"in";display:inline-grid;place-items:center;width:22px;height:22px;border-radius:5px;background:#0A66C2;color:#fff;font:700 13px var(--body);text-transform:none;letter-spacing:0}
+.lkv{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.lk textarea{width:100%;box-sizing:border-box;margin-top:10px;font:400 14px/1.55 var(--body);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px;resize:vertical}
+.lk textarea:focus{outline:2px solid color-mix(in srgb,#0A66C2 60%,transparent);outline-offset:1px}
+.lka{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.lka .hbtn{font-size:14px;padding:10px 14px}
 /* v60 */
 /* Accueil centré sur le test : deux colonnes, démonstration animée à droite */
 .hx,.hw,.hy{width:min(1140px,calc(100vw - 40px));margin-left:calc(50% - min(570px,calc(50vw - 20px)))}
@@ -3425,8 +3438,15 @@ body.kpo{overflow:hidden}
     rr(72, 64, 52, 52, 12, '#15181F'); rr(82.5, 88.5, 8, 17, 2.5, '#4C6BFF'); rr(94, 81, 8, 24.5, 2.5, '#F5F6F8'); rr(105.5, 73.5, 8, 32, 2.5, '#FF5A5F');
     x.textBaseline = 'middle'; x.fillStyle = '#EDEFF4'; x.font = '700 28px ' + DISP; x.fillText('Présidentielle Tech 2027', 140, 91);
     x.fillStyle = '#9AA1B2'; x.font = '400 22px ' + MONO; x.textAlign = 'right'; x.fillText('tech2027.fr', W - 72, 91); x.textAlign = 'left';
-    var lab = (name ? 'Les priorités de ' + name : 'Mes priorités').toUpperCase(); x.font = '500 22px ' + MONO; var tw = Math.min(W - 188, x.measureText(lab).width);
-    rr(72, 176, tw + 44, 52, 26, '#4C6BFF'); x.fillStyle = '#FFFFFF'; x.fillText(lab, 94, 203, W - 188);
+    var ph = window.MPPHOTO || null, PS = 188, PX = W - 72 - PS, PY = 150, lw = W - 188 - (ph ? PS + 24 : 0);
+    if (ph) {
+      var rg = x.createLinearGradient(PX, PY, PX + PS, PY + PS); rg.addColorStop(0, '#4C6BFF'); rg.addColorStop(.5, '#F5F6F8'); rg.addColorStop(1, '#FF5A5F');
+      x.save(); x.beginPath(); x.arc(PX + PS / 2, PY + PS / 2, PS / 2 + 7, 0, 6.2832); x.fillStyle = rg; x.fill(); x.beginPath(); x.arc(PX + PS / 2, PY + PS / 2, PS / 2 + 2, 0, 6.2832); x.fillStyle = '#08090C'; x.fill();
+      x.beginPath(); x.arc(PX + PS / 2, PY + PS / 2, PS / 2 - 2, 0, 6.2832); x.clip();
+      var sw = ph.naturalWidth || ph.width, sh = ph.naturalHeight || ph.height, sd = Math.min(sw, sh); x.drawImage(ph, (sw - sd) / 2, (sh - sd) / 2, sd, sd, PX, PY, PS, PS); x.restore();
+    }
+    var lab = (name ? 'Les priorités de ' + name : 'Mes priorités').toUpperCase(); x.font = '500 22px ' + MONO; var tw = Math.min(lw, x.measureText(lab).width);
+    rr(72, 176, tw + 44, 52, 26, '#4C6BFF'); x.fillStyle = '#FFFFFF'; x.fillText(lab, 94, 203, lw);
     x.fillStyle = '#EDEFF4'; x.font = '700 58px ' + DISP; x.fillText('Pour la tech en 2027', 72, 296);
     var items = ids.map(function(id){ return PRI[id]; }).filter(Boolean), size = items.length <= 2 ? 68 : items.length === 3 ? 58 : items.length === 4 ? 50 : 46, lay, top = 372, bot = 1168, tot = 0;
     do { size -= 2; x.font = '600 ' + size + 'px ' + DISP; lay = items.map(function(p){ return wrap(x, p.h, W - 222).slice(0, 4); });
@@ -3472,8 +3492,10 @@ body.kpo{overflow:hidden}
     if (!mine.length) { box.innerHTML = h + pjMsg() + (PJ.v ? pjBlock() : '') + '<p class="sub">Faites le test : chaque proposition est expliquée, vous notez son importance de 1 à 10, et vous voyez à la fin ce qu\'en dit chaque candidat.</p>' + vDemo() + '<div class="mpa"><a class="hbtn pri" href="#test">Faire le test</a><a class="hbtn" href="#tout">Voir les propositions</a></div>'; return; }
     h += '<p class="sub">Vous avez noté ' + mine.length + ' proposition' + (mine.length > 1 ? 's' : '') + ' sur ' + PR.length + '.' + (left ? ' <a href="#test">Continuez le test</a> pour affiner vos résultats.' : '') + '</p>' + vDemo() + pjMsg() + pjBlock();
     if (CARD.length) h += '<div class="mpg"><div class="mpc"><img id="mp-img" alt="' + esc('Carte de vos priorités : ' + CARD.map(function(id){ return PRI[id].h; }).join(' ; ')) + '" width="1080" height="1350">' +
-      '<label class="mpname">Votre nom sur la carte (facultatif)<input id="mp-name" type="text" maxlength="40" autocomplete="name" value="' + esc(mpName()) + '"></label></div>' +
-      '<div class="mpd"><h3>Partager mes priorités</h3>' + shareRow(mpLink(CARD), MPT, 'mes') + '<h3>Sur la carte</h3><ol class="mpl">' + mpRows(CARD, 'card') + '</ol>' +
+      '<label class="mpname">Votre nom sur la carte (facultatif)<input id="mp-name" type="text" maxlength="40" autocomplete="name" value="' + esc(mpName()) + '"></label>' +
+      '<div class="mpph"><input type="file" id="mp-photo" class="sr" accept="image/*" tabindex="-1" aria-hidden="true"><button type="button" class="hbtn" data-mpph="add"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>' + (window.MPPHOTO ? 'Changer de photo' : 'Ajouter ma photo') + '</button>' + (window.MPPHOTO ? '<button type="button" class="hbtn" data-mpph="del">Retirer la photo</button>' : '') + '</div>' +
+      '<p class="mpn">Facultatif. Votre photo reste sur votre appareil : elle sert seulement à fabriquer l\'image, n\'est jamais envoyée au site et disparaît quand vous fermez la page.</p></div>' +
+      '<div class="mpd"><h3>Partagez votre carte</h3>' + shareRow(mpLink(CARD), MPT, 'mes') + lkBlock() + '<h3>Sur la carte</h3><ol class="mpl">' + mpRows(CARD, 'card') + '</ol>' +
       '<p class="mpn">La carte reprend vos cinq notes les plus hautes, à partir de 6 sur 10. Elle est fabriquée dans votre navigateur, comme le lien : le site ne sait pas qui partage quoi, et votre nom ne quitte pas votre appareil.</p></div></div>';
     else h += '<p class="sub">Aucune de vos notes n\'atteint 6 sur 10 : la carte à partager reprend vos notes les plus hautes, à partir de 6.</p>';
     h += '<section class="rs" aria-labelledby="h-rs"><h3 id="h-rs">Ce qu\'en disent les candidats, sur vos priorités</h3><p class="sub">Vos ' + top.length + ' proposition' + (top.length > 1 ? 's' : '') + ' les mieux notées, avec ce qu\'en dit chaque candidat : il se prononce sur la mesure, pour ou contre ; il parle d\'un sujet voisin ; ou le site n\'a rien trouvé. Aucun score, aucun classement : c\'est la ligne qui parle, avec sa source.</p>' +
@@ -3771,6 +3793,45 @@ body.kpo{overflow:hidden}
     });
     document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && !wrap.hidden) window.askPanel(false); });
   })();
+  /* v61 : photo sur la carte, texte pour LinkedIn */
+  var LK = { v: 0, key: '', txt: '' };
+  function lkText(v){
+    var ids = CARD.slice(0, 3), ps = ids.map(function(id){ return PRI[id]; }).filter(Boolean), link = mpLink(CARD);
+    var num = ['1.', '2.', '3.'], med = ['🥇', '🥈', '🥉'];
+    if (v === 2) return 'Mes priorités tech pour la présidentielle 2027 : ' + ps.map(function(p){ return p.h.charAt(0).toLowerCase() + p.h.slice(1); }).join(', ').replace(/, ([^,]*)$/, ' et $1') + '.\n\nEt vous ? 3 minutes pour trouver les vôtres : ' + link + '\n\n#Présidentielle2027 #Tech';
+    if (v === 1) return 'La présidentielle 2027 se jouera aussi sur la tech. 🇫🇷\n\nJe viens de faire le test Présidentielle Tech 2027 : on note les ' + PR.length + ' propositions de l\'écosystème tech, puis on découvre ce qu\'en dit chacun des ' + C.length + ' principaux candidats, sources à l\'appui.\n\nMon top ' + ps.length + ' :\n' + ps.map(function(p, i){ return med[i] + ' ' + p.h; }).join('\n') +
+      '\n\nCurieux de voir les vôtres ! Le test prend 3 minutes, sans compte 👉 ' + link + '\n\nPartagez votre top 3 en commentaire 👇\n\n#Présidentielle2027 #Tech #Startups #Innovation';
+    return 'J\'ai fait le test Présidentielle Tech 2027. En 3 minutes, on note ce que l\'écosystème tech demande aux candidats, puis on voit ce qu\'en dit chacun d\'eux, avec ses sources.\n\nMes priorités pour la tech en 2027 :\n' + ps.map(function(p, i){ return num[i] + ' ' + p.h + ' (' + VMINE[p.id] + '/10)'; }).join('\n') +
+      '\n\nLe site ne donne aucune consigne de vote : il met les demandes et les programmes côte à côte.\n\nEt vous, qu\'est-ce qui compte pour vous ? Faites le test : ' + link + '\n\n#Présidentielle2027 #Tech #Startups #Innovation';
+  }
+  function lkBlock(){
+    var key = CARD.join() + '|' + LK.v; if (key !== LK.key) { LK.key = key; LK.txt = lkText(LK.v); }
+    return '<div class="lk"><h3>Un texte pour LinkedIn</h3><p class="mpn">À copier, modifier si vous voulez, puis coller dans votre publication avec la carte en image.</p>' +
+      '<div class="lkv" role="group" aria-label="Ton du texte">' + ['Sobre', 'Enthousiaste', 'Court'].map(function(l, i){ return '<button type="button" class="chip" data-lk="' + i + '" aria-pressed="' + (LK.v === i) + '">' + l + '</button>'; }).join('') + '</div>' +
+      '<label class="sr" for="lk-t">Texte à publier</label><textarea id="lk-t" rows="11">' + esc(LK.txt) + '</textarea>' +
+      '<div class="lka"><button type="button" class="hbtn pri" data-lkc>Copier le texte</button>' + (navigator.canShare ? '<button type="button" class="hbtn" data-lks>Partager l\'image et le texte</button>' : '') +
+      '<a class="hbtn" data-lko href="https://www.linkedin.com/feed/?shareActive=true&amp;text=' + encodeURIComponent(LK.txt) + '" target="_blank" rel="noopener">Ouvrir LinkedIn</a></div>' +
+      '<p class="mpn">Conseil : téléchargez d\'abord la carte (ou utilisez « Partager l\'image et le texte » sur téléphone), puis ajoutez-la à votre publication.</p></div>';
+  }
+  function lkCopy(b){ var t = $('lk-t'); if (!t) return; var v = t.value, ok = function(){ flash(b, 'Texte copié'); };
+    try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(v).then(ok, function(){ t.select(); document.execCommand('copy'); ok(); }); else { t.select(); document.execCommand('copy'); ok(); } } catch (err) {} }
+  document.addEventListener('input', function(e){ if (e.target.id !== 'lk-t') return; LK.txt = e.target.value; var a = document.querySelector('[data-lko]'); if (a) a.href = 'https://www.linkedin.com/feed/?shareActive=true&text=' + encodeURIComponent(LK.txt); });
+  document.addEventListener('change', function(e){
+    if (e.target.id !== 'mp-photo') return; var f = e.target.files && e.target.files[0]; if (!f || !/^image\//.test(f.type)) return;
+    var rd = new FileReader(); rd.onload = function(){ var im = new Image(); im.onload = function(){ window.MPPHOTO = im; mpRender(); setTimeout(mpDraw, 0); }; im.src = rd.result; }; rd.readAsDataURL(f);
+  });
+  document.addEventListener('click', function(e){
+    var b = e.target.closest && e.target.closest('[data-mpph],[data-lk],[data-lkc],[data-lks],[data-lko]'); if (!b) return;
+    if (b.dataset.mpph === 'add') { var i = $('mp-photo'); if (i) { i.value = ''; i.click(); } return; }
+    if (b.dataset.mpph === 'del') { window.MPPHOTO = null; mpRender(); setTimeout(mpDraw, 0); return; }
+    if (b.hasAttribute('data-lk')) { LK.v = +b.dataset.lk; LK.key = ''; mpRender(); setTimeout(mpDraw, 0); var t = $('lk-t'); if (t) t.focus({ preventScroll: true }); return; }
+    if (b.hasAttribute('data-lkc')) { lkCopy(b); return; }
+    if (b.hasAttribute('data-lko')) { lkCopy(b); return; }
+    if (b.hasAttribute('data-lks')) {
+      mpFonts().then(function(){ drawPrio(CARD, mpName()).toBlob(function(bl){ if (!bl) return; var file = new File([bl], 'mes-priorites-tech2027.png', { type: 'image/png' }), t = $('lk-t'), d = { files: [file], text: t ? t.value : LK.txt };
+        try { if (navigator.canShare && navigator.canShare({ files: [file] })) navigator.share(d).catch(function(){}); else flash(b, 'Partage d\'image impossible ici'); } catch (err) {} }, 'image/png'); });
+    }
+  });
   /* v58 : participation validée par email */
   var PJ = { v: false, p: {}, news: false, st: '', mail: '', err: '', open: false, edit: false, del: 0, busy: false, x: false }, PJMSG = '', PJKEY = VX.turnstile || '0x4AAAAAAGnmybRseXypdOPB', PJTS = '', PJLOADED = false;
   var PJF = [
