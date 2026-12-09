@@ -73,6 +73,13 @@ if D.get('abroad'):
             if e.get('n'): e['n'] = TDATA.get(e['n'], e['n'])
             if e.get('x'): abx(e, qk + ':' + fr)
             absrc(e.get('s'))
+# Propositions des visiteurs : chacune porte xe et xk, comme une ligne.
+for it in D.get('community') or []:
+    ok = it.get('xe') and it.get('xk') == format(zlib.crc32(it['x'].encode('utf-8')), '08x')
+    e = it['xe'] if ok else None
+    it.pop('xe', None); it.pop('xk', None)
+    if e: it['x'] = e
+    else: missing.append('community:' + str(it.get('id'))); it['x'] = it['x'] + ' (French original)'
 data = json.dumps(D, ensure_ascii=False).replace('</', '<\\/')
 
 t = src[:m.start(2)] + '__DATA__' + src[m.end(2):]
