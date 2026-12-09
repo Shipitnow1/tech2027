@@ -1,5 +1,6 @@
-// Présidentielle Tech 2027 : serveur de votes et de suggestions.
-// Un vote par navigateur et par proposition, plafonné par réseau et par jour.
+// Présidentielle Tech 2027 : serveur de notes, de votes et de suggestions.
+// Une note d'importance de 1 à 10 par navigateur et par proposition, plafonnée par réseau et par jour.
+// (/v1/vote, le soutien d'un clic des versions 51 et 52 du site, reste servi pour les pages encore ouvertes.)
 // Aucune adresse IP n'est conservée : seulement une empreinte salée, qui change chaque jour.
 
 import DATA from './ask-data.js';
@@ -20,12 +21,16 @@ const SCHEMA = [
   "CREATE TABLE IF NOT EXISTS counts (pid TEXT NOT NULL, pf TEXT NOT NULL, n INTEGER NOT NULL, PRIMARY KEY (pid, pf)) WITHOUT ROWID",
   "CREATE TABLE IF NOT EXISTS suggestions (id INTEGER PRIMARY KEY AUTOINCREMENT, x TEXT NOT NULL, pf TEXT NOT NULL DEFAULT '', name TEXT NOT NULL DEFAULT '', link TEXT NOT NULL DEFAULT '', net TEXT NOT NULL, ts INTEGER NOT NULL, sent INTEGER NOT NULL DEFAULT 0)",
   "CREATE INDEX IF NOT EXISTS sug_net ON suggestions (net)",
+  "CREATE TABLE IF NOT EXISTS notes (pid TEXT NOT NULL, cid TEXT NOT NULL, net TEXT NOT NULL, pf TEXT NOT NULL DEFAULT '', n INTEGER NOT NULL, mode TEXT NOT NULL DEFAULT '', ts INTEGER NOT NULL, PRIMARY KEY (pid, cid)) WITHOUT ROWID",
+  "CREATE INDEX IF NOT EXISTS notes_net ON notes (net, pid)",
+  "CREATE INDEX IF NOT EXISTS notes_cid ON notes (cid)",
+  "CREATE TABLE IF NOT EXISTS rates (pid TEXT NOT NULL, pf TEXT NOT NULL, " + [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(k => 'c' + k + ' INTEGER NOT NULL DEFAULT 0').join(', ') + ", PRIMARY KEY (pid, pf)) WITHOUT ROWID",
   "CREATE TABLE IF NOT EXISTS ask (day TEXT NOT NULL, net TEXT NOT NULL, n INTEGER NOT NULL DEFAULT 0, neu REAL NOT NULL DEFAULT 0, PRIMARY KEY (day, net)) WITHOUT ROWID"
 ];
 
 let READY = null;   // promesse : schéma créé et sel chargé, une fois par instance
 let SALT = '';
-let MEM = null;     // { at, body } : totaux gardés 15 secondes en mémoire
+let MEM = null;     // { at, body } : totaux gardés 20 secondes en mémoire
 
 async function ready(env) {
   if (!READY) READY = (async () => {
@@ -78,16 +83,24 @@ async function who(req, c) {
 const clean = (s, max) => String(s == null ? '' : s).replace(/[\x00-\x1f\x7f\u2028\u2029]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, max);
 
 async function totals(env) {
-  if (MEM && Date.now() - MEM.at < 15000) return MEM.body;
+  if (MEM && Date.now() - MEM.at < 20000) return MEM.body;
   const rs = await env.DB.prepare('SELECT pid, pf, n FROM counts WHERE n > 0').all();
   const t = {}, p = {}; let n = 0;
   for (const r of rs.results) {
     t[r.pid] = (t[r.pid] || 0) + r.n; n += r.n;
     if (r.pf) { (p[r.pid] = p[r.pid] || {})[r.pf] = r.n; }
   }
+  // Notes : pour chaque proposition, le nombre de notes à chaque valeur de 1 à 10, tous profils (a) puis par profil déclaré.
+  const rr = await env.DB.prepare('SELECT * FROM rates').all(), r = {};
+  for (const x of rr.results) {
+    const a = COLS.map(c => Math.max(0, x[c] || 0)); if (!a.some(v => v > 0)) continue;
+    const o = r[x.pid] = r[x.pid] || { a: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0] };
+    a.forEach((v, k) => { o.a[k] += v; }); if (x.pf) o[x.pf] = a;
+  }
+  const um = await env.DB.prepare("SELECT v FROM meta WHERE k = 'raters'").first(), u = um ? Math.max(0, +um.v || 0) : 0;
   let ask = false;
   if (env.AI) { const a = await env.DB.prepare("SELECT neu FROM ask WHERE day = ?1 AND net = '*'").bind(day()).first(); ask = !a || a.neu < budget(env); }
-  MEM = { at: Date.now(), body: ask ? { t, p, n, ask: true } : { t, p, n } };
+  MEM = { at: Date.now(), body: ask ? { t, p, n, r, u, ask: true } : { t, p, n, r, u } };
   return MEM.body;
 }
 
@@ -161,6 +174,62 @@ async function vote(req, env) {
   return json(req, env, { id, on: mine, n: t.n });
 }
 
+// Une note d'importance de 1 à 10 sur une proposition. n = 0 efface la note. Une note par navigateur et par proposition : la dernière remplace la précédente.
+const COLS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(k => 'c' + k);   // noms de colonnes fixes : jamais de texte venu du visiteur dans une requête
+const RATERS_UP = "INSERT INTO meta (k, v) SELECT 'raters', '1' WHERE (SELECT COUNT(*) FROM notes WHERE cid = ?1) = 1 ON CONFLICT (k) DO UPDATE SET v = CAST(CAST(v AS INTEGER) + 1 AS TEXT)";
+const RATERS_DOWN = "UPDATE meta SET v = CAST(MAX(0, CAST(v AS INTEGER) - 1) AS TEXT) WHERE k = 'raters' AND NOT EXISTS (SELECT 1 FROM notes WHERE cid = ?1)";
+async function rate(req, env) {
+  const b = await body(req); if (!b) return json(req, env, { error: 'bad_request' }, 400);
+  const id = String(b.id || ''), n = b.n, pf = PF[b.pf] ? b.pf : '', c = String(b.c || ''), mode = b.m === 't' ? 't' : '';
+  if (!validPid(id, env) || !Number.isInteger(n) || n < 0 || n > 10 || !/^[a-f0-9]{16,64}$/.test(c)) return json(req, env, { error: 'bad_request' }, 400);
+  const [cid, net] = await who(req, c), db = env.DB, now = Date.now();
+  const dec = cur => db.prepare(`UPDATE rates SET ${COLS[cur.n - 1]} = ${COLS[cur.n - 1]} - 1 WHERE pid = ?1 AND pf = ?2 AND EXISTS (SELECT 1 FROM notes WHERE pid = ?1 AND cid = ?3 AND n = ?4 AND pf = ?2)`).bind(id, cur.pf, cid, cur.n);
+  for (let turn = 0; turn < 2; turn++) {
+    const cur = await db.prepare('SELECT n, pf FROM notes WHERE pid = ?1 AND cid = ?2').bind(id, cid).first();
+    if (!cur && n === 0) break;
+    if (!cur) {
+      const k = await db.prepare('SELECT COUNT(*) AS a, COALESCE(SUM(pid = ?2), 0) AS p FROM notes WHERE net = ?1').bind(net, id).first();
+      if (k.p >= NET_PID_CAP || k.a >= NET_DAY_CAP) return json(req, env, { error: 'limit' }, 429);
+      try {
+        await db.batch([
+          db.prepare('INSERT INTO notes (pid, cid, net, pf, n, mode, ts) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7)').bind(id, cid, net, pf, n, mode, now),
+          db.prepare(`INSERT INTO rates (pid, pf, ${COLS[n - 1]}) VALUES (?1, ?2, 1) ON CONFLICT (pid, pf) DO UPDATE SET ${COLS[n - 1]} = ${COLS[n - 1]} + 1`).bind(id, pf),
+          db.prepare(RATERS_UP).bind(cid)
+        ]);
+        MEM = null; break;
+      } catch (e) { if (!/UNIQUE|constraint/i.test(String(e && e.message))) throw e; continue; }   // notée entre-temps par le même navigateur : on repasse en modification
+    }
+    if (n === 0) {
+      await db.batch([dec(cur), db.prepare('DELETE FROM notes WHERE pid = ?1 AND cid = ?2 AND n = ?3 AND pf = ?4').bind(id, cid, cur.n, cur.pf), db.prepare(RATERS_DOWN).bind(cid)]);
+      MEM = null; break;
+    }
+    const npf = pf || cur.pf;
+    if (n !== cur.n || npf !== cur.pf) {
+      await db.batch([
+        dec(cur),
+        db.prepare('UPDATE notes SET n = ?5, pf = ?6, mode = CASE WHEN n = ?5 THEN mode ELSE ?7 END, ts = ?8 WHERE pid = ?1 AND cid = ?2 AND n = ?3 AND pf = ?4').bind(id, cid, cur.n, cur.pf, n, npf, mode, now),
+        db.prepare(`INSERT INTO rates (pid, pf, ${COLS[n - 1]}) SELECT ?1, ?2, 1 WHERE EXISTS (SELECT 1 FROM notes WHERE pid = ?1 AND cid = ?3 AND n = ?4 AND pf = ?2 AND ts = ?5) ON CONFLICT (pid, pf) DO UPDATE SET ${COLS[n - 1]} = ${COLS[n - 1]} + 1`).bind(id, npf, cid, n, now)
+      ]);
+      MEM = null;
+    }
+    break;
+  }
+  const me = await db.prepare('SELECT n FROM notes WHERE pid = ?1 AND cid = ?2').bind(id, cid).first();
+  const rs = await db.prepare('SELECT * FROM rates WHERE pid = ?1').bind(id).all(), a = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
+  for (const x of rs.results) COLS.forEach((col, k) => { a[k] += Math.max(0, x[col] || 0); });
+  return json(req, env, { id, n: me ? me.n : 0, a });
+}
+// Une fois par jour : les compteurs sont recalculés à partir des notes elles-mêmes, pour qu'un incident ne laisse aucun écart.
+async function rebuild(env) {
+  const db = env.DB;
+  await db.batch([
+    db.prepare('DELETE FROM rates'),
+    db.prepare('INSERT INTO rates (pid, pf, ' + COLS.join(', ') + ') SELECT pid, pf, ' + COLS.map((c, k) => 'SUM(n = ' + (k + 1) + ')').join(', ') + ' FROM notes GROUP BY pid, pf'),
+    db.prepare("INSERT INTO meta (k, v) VALUES ('raters', CAST((SELECT COUNT(DISTINCT cid) FROM notes) AS TEXT)) ON CONFLICT (k) DO UPDATE SET v = excluded.v")
+  ]);
+  MEM = null;
+}
+
 async function toNotion(env, row) {
   if (!env.NOTION_TOKEN || !env.NOTION_DB) return false;
   const txt = s => [{ type: 'text', text: { content: s } }];
@@ -201,10 +270,10 @@ export default {
     try {
       if (req.method === 'GET' && url.pathname === '/') return json(req, env, { ok: true, service: 'tech2027-votes' });
       if (req.method === 'GET' && url.pathname === '/v1/votes') { await ready(env); return json(req, env, await totals(env), 200, { 'cache-control': 'public, max-age=15' }); }
-      if (req.method === 'POST' && (url.pathname === '/v1/vote' || url.pathname === '/v1/suggest' || url.pathname === '/v1/ask')) {
+      if (req.method === 'POST' && (url.pathname === '/v1/vote' || url.pathname === '/v1/rate' || url.pathname === '/v1/suggest' || url.pathname === '/v1/ask')) {
         if (!allowed(req, env)) return json(req, env, { error: 'origin' }, 403);
         await ready(env);
-        return url.pathname === '/v1/vote' ? await vote(req, env) : url.pathname === '/v1/ask' ? await ask(req, env) : await suggest(req, env, ctx);
+        return url.pathname === '/v1/vote' ? await vote(req, env) : url.pathname === '/v1/rate' ? await rate(req, env) : url.pathname === '/v1/ask' ? await ask(req, env) : await suggest(req, env, ctx);
       }
       return json(req, env, { error: 'not_found' }, 404);
     } catch (e) {
@@ -217,6 +286,7 @@ export default {
     await ready(env);
     const rs = await env.DB.prepare('SELECT id, x, pf, name, link, ts FROM suggestions WHERE sent = 0 AND ts < ?1 ORDER BY id LIMIT 10').bind(Date.now() - 60000).all();
     for (const row of rs.results) { try { await toNotion(env, row); } catch (e) {} }
+    if (new Date(event && event.scheduledTime || Date.now()).getUTCHours() === 3 || (event && event.cron === 'rebuild')) await rebuild(env);
     await env.DB.prepare('DELETE FROM ask WHERE day < ?1').bind(new Date(Date.now() - 7 * 864e5).toISOString().slice(0, 10)).run();   // compteurs de l'assistant : une semaine, pas plus
   }
 };

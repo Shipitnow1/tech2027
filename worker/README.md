@@ -21,3 +21,14 @@ Corps : `{ "q": "la question", "prev": "la question d'avant, facultative", "c": 
 - Plafonds : 15 questions par réseau et par jour ; pause jusqu'au lendemain (minuit UTC) quand le jour a consommé `ASK_BUDGET` neurones (9 000 ; le compte gratuit en donne 10 000). Mesure du 9 décembre 2026 : environ 31 neurones par question avec `@cf/google/gemma-4-26b-a4b-it`, réflexion coupée.
 - `GET /v1/votes` ajoute `"ask": true` quand l'assistant peut répondre : la page l'affiche alors.
 - Essais : `node test_ask.mjs`.
+
+## Les notes (`POST /v1/rate`)
+
+Depuis la version 53 du site, une proposition ne reçoit plus un soutien d'un clic mais une note d'importance de 1 à 10.
+
+- Corps : `{ "id": "p-12", "n": 8, "c": "<identifiant du navigateur>", "pf": "f|s|i" (facultatif), "m": "t" (facultatif : note donnée pendant le test) }`. `n = 0` efface la note.
+- Une note par navigateur et par proposition : la dernière remplace la précédente. Plafonds par réseau et par jour : 25 nouvelles notes par proposition, 1 500 en tout. Changer une note déjà donnée reste possible.
+- Réponse : `{ "id", "n": la note gardée, "a": [nombre de notes à 1, à 2, ... à 10] }`.
+- `GET /v1/votes` renvoie en plus `r` (par proposition : `a` pour tous les profils, puis `f`, `s`, `i`) et `u` (nombre de navigateurs ayant au moins une note). Les champs `t`, `p`, `n` de l'ancien soutien restent servis pour les pages encore ouvertes.
+- Tables : `notes` (une ligne par note, avec l'empreinte du navigateur, l'empreinte du réseau du jour, le profil, le mode) et `rates` (compteurs par proposition et par profil). Tous les jours à 3 h UTC, la tâche horaire recalcule `rates` et le nombre de participants à partir de `notes`.
+- Essais : `node test_rate.mjs`.

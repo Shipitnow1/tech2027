@@ -23,7 +23,7 @@ for p in d.get('props', []):
         it, o = ITEM[c['id']]
         tx.append(o['n'] + ' écrit : ' + (' '.join(c['m']) if c.get('m') else (c.get('px') or it.get('x') or it['h'])))
     enj = [("Chiffre avancé par l'organisation, non vérifié par le site : " if e.get('by') else 'Repère de source officielle : ') + e['x'] for e in p.get('enj', [])]
-    props.append({'id': p['id'], 't': p['t'], 'h': p['h'], 'who': who(p), 'sub': p.get('sub', ''), 'ab': p.get('ab', ''), 'obj': p.get('obj', ''), 'tx': tx, 'enj': enj})
+    props.append({'id': p['id'], 't': p['t'], 'h': p['h'], 'who': who(p), 'sub': p.get('sub', ''), 'ab': p.get('ab', ''), 'obj': (p.get('sum', '') + ' ' + p.get('obj', '')).strip(), 'tx': tx, 'enj': enj})
 pcr = {x['k']: x['h'] for x in d.get('pcr', [])}
 ab = d.get('abroad', {})
 out = {
