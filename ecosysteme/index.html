@@ -915,6 +915,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 44px;font-size:14px;color
     <p>La fréquentation est mesurée par GoatCounter, un outil sans cookie ni identifiant. À chaque page vue, il reçoit l'adresse de la page, le site d'où vous venez, la taille de l'écran, le navigateur et votre adresse IP, qu'il ne conserve pas : il n'en garde qu'une localisation approximative. Aucune donnée ne permet de vous reconnaître d'une visite à l'autre. Seul l'éditeur voit ces statistiques, qui servent uniquement à savoir quelles pages sont lues, sur la base de son intérêt légitime à connaître la fréquentation du site.</p>
     <p>Notes et propositions. Le serveur de notes est hébergé par Cloudflare. Pour chaque note, il enregistre la proposition, la note de 1 à 10, la date, le profil si vous l'indiquez, le fait qu'elle a été donnée pendant le test ou non, un identifiant aléatoire créé dans votre navigateur, et une empreinte de votre adresse IP qui change chaque jour et ne permet pas de retrouver l'adresse. L'adresse IP elle-même n'est pas conservée. Votre navigateur garde en mémoire vos notes, votre profil et l'avancement du test ; vous les effacez en effaçant vos notes ou en vidant les données du site. Une proposition envoyée est conservée avec le nom et le lien que vous choisissez de donner.</p>
     <p>Participation validée. Si vous validez votre participation, le serveur de notes (Cloudflare) enregistre : une empreinte de votre adresse email, calculée avec une clé secrète, qui sert seulement à reconnaître une même personne et ne permet pas de retrouver l'adresse ; le lien entre cette empreinte et l'identifiant aléatoire de chaque navigateur depuis lequel vous avez validé ; les réponses de profil que vous choisissez de donner (rôle, taille et secteur de votre structure, financement de votre entreprise, région, tranche d'âge, genre, inscription sur les listes électorales, façon dont vous avez connu le site) ; la date et la version de votre consentement. Pour envoyer le lien de validation, votre adresse est transmise au service d'email de Cloudflare, puis n'est pas conservée, sauf si vous demandez à être tenu informé de la publication des résultats : elle est alors gardée pour ce seul usage. Une vérification anti-robot (Cloudflare Turnstile) est chargée quand vous ouvrez le formulaire ; elle analyse des signaux techniques de votre navigateur et ne dépose pas de cookie publicitaire.</p>
+    <p>Rappels pour finir le test. Si vous demandez à recevoir le lien pour finir le test plus tard, le serveur de notes (Cloudflare) garde votre adresse email, l'identifiant aléatoire de votre navigateur et la date de votre demande. Ils servent seulement à vous envoyer ce lien, qui vous permet de reprendre le test depuis n'importe quel appareil, puis au plus deux rappels, deux et six jours plus tard, si vous n'avez pas fini, sur la base de votre consentement. Tout est effacé dès que vous avez noté toutes les propositions, dès que vous cliquez sur « Ne plus rien recevoir » dans un email, et au plus tard après le dernier rappel. Votre adresse n'est utilisée pour rien d'autre et n'est jamais cédée.</p>
     <p>Ces données servent uniquement à établir les résultats du site : chaque personne compte une fois, avec sa note la plus récente pour chaque proposition. Les résultats sont publiés de façon agrégée ; ceux d'un profil ne sont affichés qu'à partir de 10 personnes. Rien n'est vendu, cédé ni publié nominativement. Parce que des notes sur des propositions politiques peuvent révéler des opinions politiques, ce traitement repose sur votre consentement explicite (article 9, paragraphe 2, point a, du RGPD), que vous donnez en cochant la case prévue et que vous pouvez retirer à tout moment : le bouton « Supprimer ma participation », ou un lien de suppression envoyé à votre adresse, efface votre profil, le lien avec vos navigateurs et les notes données depuis ces navigateurs. Il faut avoir au moins 15 ans pour valider une participation. Les liens envoyés par email expirent au bout de 48 heures. Toutes les données de participation et les adresses gardées pour vous tenir informé sont supprimées au plus tard le 30 juin 2027. Cloudflare, Inc. est établi aux États-Unis et adhère au Data Privacy Framework UE–États-Unis.</p>
     <p>Assistant et partage. Quand vous posez une question à l'assistant, elle est envoyée au serveur du site, hébergé par Cloudflare, qui la fait traiter par un modèle d'IA hébergé par Cloudflare pour rédiger la réponse. Le site ne conserve pas la question : il tient seulement un compteur de questions par jour, avec la même empreinte d'adresse IP que pour les notes, effacé au bout d'une semaine. La carte et le lien de vos priorités sont fabriqués dans votre navigateur ; le nom que vous écrivez sur la carte et la photo que vous y ajoutez ne sont pas envoyés au site.</p>
     <p>Les boutons « Signaler une erreur » et « Proposer une modification » ouvrent votre propre messagerie : rien n'est envoyé tant que vous n'envoyez pas le message vous-même. Les messages reçus servent uniquement à traiter votre demande, sur la base de l'intérêt légitime de l'éditeur à corriger le site. Ils ne sont ni publiés ni cédés ; seuls l'éditeur et ses prestataires techniques (messagerie, outils de traitement) y ont accès. Ils sont supprimés au plus tard le 31 décembre 2027.</p>
@@ -1096,6 +1097,55 @@ body.ask-on .askonly{display:inline-flex!important}
 @media (max-width:640px){.nb.big .nbs{gap:4px}.nb.big .nbs button{height:48px;font-size:15px;border-radius:10px}.tsk{display:none}.tsp .btn{white-space:normal;text-align:right}.rsn{min-width:48px;font-size:21px}}
 </style>
 <style>
+/* v74 */
+.ltf{margin-top:12px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.ltf-h{font-size:14.5px;line-height:1.5;margin:0 0 10px}
+.ltr{display:flex;gap:8px;flex-wrap:wrap}
+.ltr input{flex:1 1 220px;min-width:0;height:42px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--cell);color:var(--ink);font:inherit;font-size:15px}
+.ltr .hbtn{height:42px}
+.ltc{display:flex;gap:8px;align-items:flex-start;font-size:12.5px;line-height:1.45;color:var(--muted);margin-top:10px}
+.ltc input{margin-top:2px;flex:none}
+.lt-ts{margin-top:10px}
+.lt-ts:empty{display:none}
+.lterr{color:var(--red,#E5484D);font-size:13px;margin-top:8px}
+.ltok p{margin:0;font-size:14.5px;line-height:1.5}
+.tsl8h{margin-top:18px}
+/* v73 */
+.prvid{margin:22px auto 0;max-width:880px}
+.prvid-l{font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.vbx{position:relative;margin:0 auto;border-radius:14px;overflow:hidden;background:#08090C;border:1px solid var(--line)}
+.vbx video{display:block;width:100%;aspect-ratio:16/9;background:#08090C}
+.vbx.vv{max-width:min(100%,calc((100svh - 205px) * 9 / 16))}
+.vbx.vv video{aspect-ratio:9/16}
+.tsvw{max-width:960px;margin:14px auto 0}
+.vov{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px;background:rgba(8,9,12,.86);backdrop-filter:blur(4px);text-align:center;color:#EDEFF4}
+.vbx.end .vov{display:flex}
+.vov .tsl{font-family:var(--display);font-size:clamp(20px,3vw,30px);font-weight:700}
+.vov .nb{width:100%;max-width:640px}
+.vov .tsx{width:100%;max-width:640px;display:flex;justify-content:space-between;font-size:12px;color:#9AA1B2}
+.vov-a{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.vov .hbtn{color:#EDEFF4;border-color:#2A2F3B}
+.tsqv{padding-top:14px}
+.tsqv h2{font-size:clamp(20px,2.6vw,28px)}
+.tsdt{margin-top:12px}
+.tsc{font-size:13px;color:var(--muted);margin-top:12px;text-align:center}
+.tsp .btn + .btn{margin-left:6px}
+.tsl8{max-width:760px;margin:14px auto 0;padding:18px 20px;border:1px solid var(--line);border-radius:14px;background:var(--cell)}
+.tsl8 h3{font-family:var(--display);font-size:20px;margin-bottom:8px}
+.tsl8 p{font-size:14.5px;line-height:1.5;margin-top:8px}
+.tsl8-t{color:var(--muted)}
+.tsl8-a{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.tsl8 .pj{margin-top:12px}
+.hy-k{font-size:17px}
+.hy-k b{color:var(--ink)}
+@media (max-width:700px){.tsrv{position:static;margin-top:16px}.tsvw{margin-top:8px}.vov{gap:10px;padding:14px}.vov .tsl{font-size:20px}}
+/* v72 */
+.prvid{margin-top:18px}
+.prvid .vidb{display:inline-flex;align-items:center;gap:8px;font-size:14px;padding:9px 14px 9px 11px;border-radius:10px;color:var(--ink);border-color:var(--line)}
+.prvid .vidb svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6}
+.prvid .vidb svg path{fill:currentColor;stroke:none}
+.prvid .vidb span{color:var(--muted);font-family:var(--mono);font-size:12px}
+.prvid video{display:block;width:100%;max-width:880px;aspect-ratio:16/9;border-radius:12px;background:#08090C;margin:0 auto}
 /* v71 */
 .tspb{margin:0 0 14px;max-width:72ch}
 .tspb b{font-weight:650}
@@ -2525,6 +2575,8 @@ body.kpo{overflow:hidden}
       if (k !== curFiche) { curFiche = k; $('fiche').innerHTML = fiche(k); if (VIEW === 'candidat') { try { window.scrollTo({ top: 0, behavior: 'instant' }); } catch (err) { window.scrollTo(0, 0); } } }
     }
     if (v === 'proposition') { var pp = PRK[h.slice(12)]; if (!pp) { try { location.replace('#propositions'); } catch (err) {} return; } prOpen(pp); }
+    if (h.indexOf('reprendre-') === 0) { ltResume(h.slice(10)); return; }
+    if (h === 'relances-arretees') { try { location.replace('#test'); } catch (err) {} setTimeout(function(){ vSay('<b>C\'est fait.</b> Vous ne recevrez plus de rappel, et votre adresse est effacée.'); }, 300); return; }
     if (h.indexOf('participation-') === 0 || h === 'participer') { PJMSG = h === 'participer' ? '' : h.slice(14); PJ.open = h === 'participer' || PJ.open; pjLoad(); } else if (h) PJMSG = '';
     if (v === 'priorites') mpOpen(h);
     if (v === 'test') { if (h === 'accueil' || !h) TSHOME = 1; tsOpen(); }
@@ -3512,6 +3564,7 @@ body.kpo{overflow:hidden}
     var h = '<nav class="prb" aria-label="Fil d\'Ariane"><a href="#propositions">← Toutes les propositions</a></nav>' +
       '<header class="prh" style="--tc:' + tc(p.t) + '">' + ill(p) + '<p class="tag">' + esc(TN[p.t]) + '</p><h2 id="h-prp" tabindex="-1">' + esc(p.h) + '</h2>' +
       '<div class="prh-o"><span class="l">Soutenue par</span>' + uniq(p.o).map(chip).join('') + '</div>' +
+      (VIDS[p.k] ? '<div class="prvid"><p class="prvid-l">La proposition en vidéo · ' + vDur(VIDS[p.k][0]) + '</p>' + vBox(p.k, false) + '</div>' : '') +
       '<p class="prh-n">Une des ' + PR.length + ' propositions que le site a rassemblées à partir des manifestes de l\'écosystème.</p></header>' + prGlance(p) + '<div class="prs">';
     if (p.pb) h += '<section class="prpb"><h3>Le problème de départ</h3><p class="big">' + esc(p.pb) + '</p></section>';
     h += '<section><h3>En clair</h3><p class="big">' + esc(p.sum) + '</p>' +
@@ -3703,9 +3756,99 @@ body.kpo{overflow:hidden}
   function tsDone(){ return !TS || TS.i >= TS.o.length; }
   function tsStart(mode){
     var o = [];
-    tsShuffle(T.map(function(t){ return t.k; })).forEach(function(tk){ var L = tsShuffle(tsFree(tk).map(function(p){ return p.id; })); o = o.concat(mode === 'x' ? L.slice(0, 2) : L); });
+    tsShuffle(T.map(function(t){ return t.k; })).forEach(function(tk){ var L = tsShuffle(tsFree(tk).map(function(p){ return p.id; })); o = o.concat(mode === 'x' ? L.slice(0, 1) : L); });
     if (!o.length) { location.hash = 'priorites'; return; }
     TS = { o: o, i: 0, m: mode }; tsSave(); tsRender(true);
+  }
+  var VIDS = {"preference-europeenne-commande-publique":[61,54.3],"agence-europeenne-innovation-de-rupture":[50,43.5],"une-fiscalite-de-l-innovation-recentree-sur-la-rupture":[60,53.2],"former-et-outiller-les-acheteurs-publics":[45,37.9],"travail-de-nuit-et-du-dimanche-par-accord":[55,48.5],"procedures-accelerees-pour-l-industrie":[51,44.6],"accompagner-la-diversification-a-budget-constant":[53,46.2],"engager-les-grandes-entreprises-et-les-investisseurs-institution":[63,56.8],"faire-respecter-les-regles-du-marche-numerique":[63,56.2],"credit-d-impot-recherche-stabilise":[52,45.8],"un-interlocuteur-public-unique-par-entreprise":[51,44.8],"transmission-des-entreprises":[63,56.1],"mettre-l-ia-et-l-innovation-au-service-de-l-industrie":[58,51.5],"orienter-le-capital-investissement-vers-les-secteurs-strategique":[52,45.2],"echouer-vite-rebondir-vite":[54,46.9],"retraite-par-capitalisation":[64,57.9],"un-grenelle-des-usages-de-l-ia":[57,49.9],"bilan-carbone-simplifie":[57,50.2],"conditionner-les-appels-a-projets-de-l-etat-a-l-embauche-et-a-la":[53,45.9],"bspce-pour-plus-d-entreprises":[61,54.9],"parcours-accelere-pour-les-entreprises-en-croissance":[54,47.0],"stabilite-fiscale":[61,54.4],"seuils-d-effectifs":[56,49.5],"actionnariat-salarie":[48,41.5],"ia-dans-l-administration":[47,40.0],"rescrit-unique":[56,49.7],"r-d-portee-a-4-du-pib":[54,47.1],"moins-d-aides-moins-d-impots-de-production":[60,53.0],"faire-de-l-acheteur-public-le-premier-client-de-l-innovation":[58,50.8],"paiement-a-l-heure-par-le-secteur-public":[55,48.1],"urssaf-compte-et-collecteur-uniques":[53,46.1],"regles-europeennes-a-duree-limitee":[53,46.3],"education-formation-et-emploi-face-a-l-ia":[61,54.0],"union-de-l-epargne-et-des-capitaux":[58,51.6],"fin-de-la-surtransposition":[51,44.9],"un-french-tech-visa-garanti-en-deux-mois":[51,44.7],"bulletin-de-paie-lisible":[51,44.2],"une-seule-categorie-de-cotisations":[52,45.4],"cinquieme-semaine-de-conges-monetisable":[53,46.3],"28e-regime-europeen":[57,50.0],"mesurer-sa-resilience-plutot-qu-empiler-les-labels":[53,46.4],"un-contrat-de-projet-innovant":[55,48.7],"simplifier-les-textes-europeens-sur-le-numerique":[49,42.2],"le-fonds-avenir-france-europe-notre-fonds-souverain":[52,45.5],"transformer-l-excellence-academique-en-puissance-industrielle":[53,46.1],"une-troisieme-voie-avec-l-afrique":[50,43.1],"donations-reinvesties-dans-les-pme-et-eti":[57,50.1],"former-chacun-a-l-epargne-au-financement-et-a-l-entrepreneuriat":[53,46.9],"simplifier-la-vie-des-entreprises":[59,52.4],"epargne-vers-les-entreprises":[72,65.0],"faire-des-transitions-energetique-et-ecologique-un-levier-de-res":[55,48.0],"aide-aux-salaries-qui-achetent-leur-premier-logement":[56,49.4],"reciprocite-pour-les-produits-importes":[51,44.8],"depense-sociale-ramenee-de-31-9-a-29-8-du-pib":[60,53.5],"une-loi-de-programmation-pour-la-puissance-technologique":[57,50.0],"ecole-et-formation":[51,44.5],"emploi-des-seniors":[53,46.2],"un-cadre-sur-pour-partager-et-reutiliser-les-donnees":[52,45.0],"dites-le-nous-une-fois":[51,44.8],"arrets-maladie":[55,48.4],"le-pacte-avenir-recompenser-tout-de-suite-chaque-euro-transmis-a":[55,48.5],"tva-sociale":[58,51.6],"un-ministere-de-plein-exercice-de-la-technologie-et-de-l-innovat":[53,46.5]};
+  function vDur(n){ return n < 60 ? n + ' s' : Math.floor(n / 60) + ' min ' + (n % 60 < 10 ? '0' : '') + (n % 60); }
+  function vMob(){ try { return window.matchMedia('(max-width: 700px) and (orientation: portrait)').matches; } catch (err) { return false; } }
+  function vSrc(k){ return 'video/' + (vMob() ? 'v/' : '') + encodeURIComponent(k) + '.mp4'; }
+  function vPoster(k){ return 'video/p/' + encodeURIComponent(k) + (vMob() ? '-v' : '-h') + '.jpg'; }
+  function vBox(k, inTest, ov){
+    return '<div class="vbx' + (vMob() ? ' vv' : '') + '" data-vk="' + esc(k) + '"><video controls playsinline preload="' + (inTest ? 'auto' : 'none') + '" poster="' + vPoster(k) + '" src="' + vSrc(k) + '"' + (inTest ? ' data-tsv="1"' : '') + ' aria-label="Vidéo explicative de la proposition"></video>' + (ov || '') + '</div>';
+  }
+  function vSecs(ids){ var t = 0; ids.forEach(function(id){ var p = PRI[id], v = p && VIDS[p.k]; t += (v ? v[0] : 45) + 6; }); return t; }
+  function vHuman(t){ var m = Math.max(1, Math.round(t / 60)); return m < 55 ? 'environ ' + m + ' min' : 'environ ' + (m < 75 ? '1 h' : (Math.round(m / 30) / 2 + ' h').replace('.5', ' h 30').replace(' h h', ' h')); }
+  function tsVid(play){
+    var v = document.querySelector('#test video[data-tsv]'); if (!v) return;
+    var w = v.parentNode, k = w.getAttribute('data-vk'), end = VIDS[k] ? VIDS[k][1] : 0;
+    var stop = function(){ if (w.classList.contains('end')) return; w.classList.add('end'); try { v.pause(); } catch (err) {} };
+    v.addEventListener('timeupdate', function(){ if (end && v.currentTime >= end - 0.1) stop(); });
+    v.addEventListener('ended', stop);
+    v.addEventListener('play', function(){ w.classList.remove('end'); });
+    if (play) { try { var pr = v.play(); if (pr && pr.catch) pr.catch(function(){}); } catch (err) {} }
+  }
+  function tsLeft(){ return TS && !tsDone() ? TS.o.slice(TS.i) : []; }
+  function calTimes(){ var d = new Date(); d.setDate(d.getDate() + 1); d.setHours(19, 0, 0, 0); return [d, new Date(d.getTime() + 15 * 60000)]; }
+  function calUtc(x){ return x.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, ''); }
+  function calText(){ var n = tsLeft().length; return 'Il vous reste ' + n + ' proposition' + (n > 1 ? 's' : '') + ' à regarder et à noter. Reprenez où vous en étiez sur https://tech2027.fr/#test depuis le même navigateur.'; }
+  function gcal(){ var t = calTimes(); return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent('Finir le test Présidentielle Tech 2027') + '&dates=' + calUtc(t[0]) + '/' + calUtc(t[1]) + '&details=' + encodeURIComponent(calText()); }
+  function icsGo(){
+    var t = calTimes(), q = function(x){ return x.replace(/([,;\\])/g, '\\$1'); };
+    var ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//tech2027.fr//test//FR', 'BEGIN:VEVENT', 'UID:' + Date.now() + '@tech2027.fr', 'DTSTAMP:' + calUtc(new Date()), 'DTSTART:' + calUtc(t[0]), 'DTEND:' + calUtc(t[1]),
+      'SUMMARY:' + q('Finir le test Présidentielle Tech 2027'), 'DESCRIPTION:' + q(calText()), 'URL:https://tech2027.fr/#test', 'BEGIN:VALARM', 'TRIGGER:-PT0M', 'ACTION:DISPLAY', 'DESCRIPTION:' + q('Finir le test Présidentielle Tech 2027'), 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+    try { var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar;charset=utf-8' })); a.download = 'rappel-tech2027.ics'; document.body.appendChild(a); a.click(); setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 1500); } catch (err) {}
+  }
+  function tsLater(){
+    var ids = tsLeft(), n = ids.length;
+    return '<div class="tsl8" id="ts-later" hidden><h3>Finir plus tard</h3>' +
+      '<p>Il vous reste ' + n + ' proposition' + (n > 1 ? 's' : '') + ' (' + vHuman(vSecs(ids)) + '). Vos notes sont déjà enregistrées.</p>' +
+      '<div class="ltw">' + ltForm() + '</div>' +
+      '<p class="tsl8-t">Sans email : revenez sur tech2027.fr depuis ce navigateur, le test reprendra ici. Ou ajoutez un rappel pour demain soir, 19 h :</p><div class="tsl8-a"><a class="hbtn" target="_blank" rel="noopener" href="' + esc(gcal()) + '">Google Agenda</a><button type="button" class="hbtn" data-ts="ics">Autre agenda (fichier .ics)</button></div>' +
+      '<div class="tsl8-a"><button type="button" class="hbtn" data-ts="close8">Continuer maintenant</button><button type="button" class="hbtn" data-ts="end">Voir mes résultats</button></div></div>';
+  }
+  var LT = { st: '', err: '', mail: '' }, LTTS = '';
+  var LTERR = { consent: 'Cochez la case pour recevoir le lien.', disposable: 'Les adresses jetables ne sont pas acceptées.', captcha: 'La vérification anti-robot n\'a pas abouti. Réessayez.', limit: 'Trop de demandes aujourd\'hui. Réessayez demain.', mail: 'L\'email n\'a pas pu partir. Réessayez dans un moment.', bad_request: 'Vérifiez votre adresse email.' };
+  function ltOn(){ return VON && !!(VDEMO || VT.pj); }
+  function ltForm(){
+    if (!ltOn()) return '';
+    if (LT.st === 'ok') return '<div class="ltf ltok" role="status"><p><b>C\'est envoyé.</b> Regardez votre boîte mail (' + esc(LT.mail) + ') : le lien vous permet de reprendre le test depuis n\'importe quel appareil. Si vous n\'avez pas fini, vous recevrez au plus deux rappels, dans 2 jours et dans 6 jours.</p></div>';
+    if (LT.st === 'done') return '<div class="ltf ltok" role="status"><p>Vous avez déjà noté toutes les propositions : pas besoin de rappel.</p></div>';
+    return '<form class="ltf" novalidate><p class="ltf-h"><b>Recevez le lien par email</b> pour finir plus tard, depuis n\'importe quel appareil. Si vous n\'avez pas fini, nous vous relançons au plus deux fois.</p>' +
+      '<div class="ltr"><input type="email" class="lt-e" autocomplete="email" placeholder="votre@email.fr" aria-label="Votre adresse email" value="' + esc(LT.mail) + '"><button type="submit" class="hbtn pri"' + (LT.st === 'busy' ? ' disabled' : '') + '>' + (LT.st === 'busy' ? 'Envoi…' : 'M\'envoyer le lien') + '</button></div>' +
+      '<label class="ltc"><input type="checkbox" class="lt-ok"> J\'accepte de recevoir ce lien et au plus deux rappels. Mon adresse ne sert qu\'à cela ; elle est effacée dès que le test est fini, ou au plus tard après le dernier rappel. <a href="#mentions">Vos données</a></label>' +
+      '<input type="text" class="lt-w sr" tabindex="-1" autocomplete="off" aria-hidden="true">' +
+      '<div class="lt-ts"></div>' + (LT.err ? '<p class="lterr" role="alert">' + esc(LT.err) + '</p>' : '') + '</form>';
+  }
+  function ltRefresh(){
+    Array.prototype.forEach.call(document.querySelectorAll('.ltw'), function(w){ w.innerHTML = ltForm(); });
+    if (!VDEMO && VT.pj) Array.prototype.forEach.call(document.querySelectorAll('.ltw .lt-ts'), function(el){ if (el.offsetParent !== null || el.closest('.tsl8')) ltTurnstile(el); });
+  }
+  function ltTurnstile(el){
+    if (el.dataset.on) return; el.dataset.on = '1';
+    var go = function(){ try { LTTS = ''; window.turnstile.render(el, { sitekey: PJKEY, language: 'fr', callback: function(t){ LTTS = t; }, 'expired-callback': function(){ LTTS = ''; } }); } catch (err) {} };
+    if (window.turnstile) { go(); return; }
+    if (!document.getElementById('cf-ts')) { var sc = document.createElement('script'); sc.id = 'cf-ts'; sc.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit'; sc.async = true; document.head.appendChild(sc); }
+    var n = 0, w = setInterval(function(){ if (window.turnstile) { clearInterval(w); if (document.body.contains(el)) go(); } else if (++n > 50) clearInterval(w); }, 200);
+  }
+  document.addEventListener('submit', function(e){
+    var f = e.target.closest && e.target.closest('.ltf'); if (!f) return; e.preventDefault();
+    if (LT.st === 'busy') return;
+    var em = (f.querySelector('.lt-e') || {}).value || '', ok = (f.querySelector('.lt-ok') || {}).checked, w = (f.querySelector('.lt-w') || {}).value || '';
+    LT.mail = em.trim();
+    if (!/^[^\s@]{1,64}@[^\s@]{1,80}\.[a-z]{2,24}$/i.test(LT.mail)) { LT.err = 'Vérifiez votre adresse email.'; ltRefresh(); return; }
+    if (!ok) { LT.err = LTERR.consent; ltRefresh(); return; }
+    LT.st = 'busy'; LT.err = ''; ltRefresh();
+    vPost('later', { e: LT.mail, c: VCID, ok: true, ts: LTTS, w: w }).then(function(j){ LT.st = j && j.done ? 'done' : 'ok'; ltRefresh(); },
+      function(err){ LT.st = ''; LT.err = LTERR[err && err.code] || 'L\'envoi n\'a pas abouti. Vérifiez votre connexion, puis réessayez.'; LTTS = ''; ltRefresh(); });
+  });
+  /* Le lien de l'email : reprend le test avec l'identifiant du navigateur d'origine et les notes déjà données. */
+  function ltResume(t){
+    var stop = function(msg){ try { location.replace('#test'); } catch (err) {} setTimeout(function(){ vSay(msg); }, 300); };
+    if (!VON || !/^[a-f0-9]{48}$/.test(t)) { stop('Ce lien n\'est pas valable.'); return; }
+    vPost('resume', { t: t }).then(function(j){
+      if (!j || !/^[a-f0-9]{16,64}$/.test(j.c || '')) { stop('Ce lien a expiré. Vos notes restent enregistrées.'); return; }
+      VCID = j.c; vLS('t27-cid', VCID);
+      var got = j.notes || {}; Object.keys(got).forEach(function(id){ var n = +got[id]; if (VPI[id] && n >= 1 && n <= 10) VMINE[id] = n; });
+      vLS('t27-notes', JSON.stringify(VMINE)); vPaint();
+      var o = tsShuffle(tsFree().map(function(p){ return p.id; }));
+      TS = o.length ? { o: o, i: 0, m: 'f' } : null; tsSave();
+      try { location.replace(o.length ? '#test' : '#priorites'); } catch (err) {}
+      setTimeout(function(){ vSay(o.length ? '<b>Bon retour.</b> Il vous reste ' + o.length + ' proposition' + (o.length > 1 ? 's' : '') + ' à noter.' : '<b>Bon retour.</b> Vous avez noté toutes les propositions.'); }, 400);
+    }, function(){ stop('Ce lien a expiré. Vos notes restent enregistrées.'); });
+  }
+  function ltDummy(){
   }
   function tsCtx(p){
     var off = (p.enj || []).filter(function(e){ return !e.by; }), byo = (p.enj || []).filter(function(e){ return e.by; }), ms = p.o.filter(function(c){ return c.m; }), h = '';
@@ -3732,23 +3875,25 @@ body.kpo{overflow:hidden}
       lock: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>'
     };
     var how = '<section class="hw" aria-labelledby="h-hw"><p class="tag">Comment ça marche</p><h2 id="h-hw">Trois minutes pour savoir ce qui compte pour vous</h2><ol class="hw-s">' +
-      '<li style="--tc:#4C6BFF"><span class="hw-i">' + ico.read + '</span><i>1</i><b>Lisez</b><span>Chaque proposition de l\'écosystème est expliquée en quelques lignes : ce qu\'elle change pour vous, pour l\'écosystème, et où en est la France.</span></li>' +
+      '<li style="--tc:#4C6BFF"><span class="hw-i">' + ico.read + '</span><i>1</i><b>Regardez</b><span>Chaque proposition de l\'écosystème est expliquée en une minute de vidéo : le problème de départ, ce qu\'elle change pour vous et pour l\'écosystème.</span></li>' +
       '<li style="--tc:#A57CFF"><span class="hw-i">' + ico.rate + '</span><i>2</i><b>Notez</b><span>Vous notez chacune de 1 à 10 : plus la note est haute, plus elle compte pour vous. Sans compte, sans voir l\'avis des autres.</span></li>' +
       '<li style="--tc:#2EC4B6"><span class="hw-i">' + ico.cmp + '</span><i>3</i><b>Comparez</b><span>À la fin, vos priorités et ce qu\'en dit chaque candidat, avec sa source. Puis la moyenne des autres visiteurs.</span></li>' +
       '<li style="--tc:#FF7A8A"><span class="hw-i">' + ico.share + '</span><i>4</i><b>Partagez</b><span>Vos priorités forment une carte et un lien à envoyer à votre réseau. Validez votre participation pour qu\'elle compte dans les résultats.</span></li></ol></section>';
-    var why = '<section class="hy" aria-labelledby="h-hy"><div class="hy-t"><p class="tag">Pourquoi ce site existe</p><h2 id="h-hy">Des demandes et des programmes enfin côte à côte</h2>' +
-      '<p>Avant la présidentielle de 2027, les organisations de la tech publient leurs demandes et les candidats leurs programmes. Ces textes sont longs, dispersés, écrits dans des vocabulaires différents, et presque jamais comparés.</p>' +
-      '<p>Ce site les rassemble, les compare avec ce qui se fait ailleurs et les explique simplement, pour que chacun puisse se faire son avis.</p>' +
+    var nHeard = PR.filter(function(p){ return C.some(function(c){ return clSt(p, c.k) === 1; }); }).length;
+    var why = '<section class="hy" aria-labelledby="h-hy"><div class="hy-t"><p class="tag">Pourquoi ce site existe</p><h2 id="h-hy">Faire entendre l\'écosystème de l\'innovation</h2>' +
+      '<p>Ce site a une mission : faire remonter aux candidats à la présidentielle les besoins réels de ceux qui créent, financent et font grandir les entreprises innovantes en France. Entrepreneurs, startups, chercheurs, investisseurs.</p>' +
+      '<p class="hy-k"><b>' + nHeard + ' des ' + PR.length + ' propositions</b> de l\'écosystème font déjà l\'objet d\'une prise de position d\'au moins un candidat. Chaque position est citée et sourcée sur la page de la proposition.</p>' +
+      '<p>Vos notes montrent lesquelles comptent le plus. Les résultats du test seront transmis aux équipes de campagne des ' + nC + ' candidats, sans consigne de vote : plus vous êtes nombreux à répondre, plus les priorités de l\'écosystème pèsent.</p>' +
       '<p class="hy-l"><a href="#pourquoi">Qui tient ce site</a> · <a href="#methode">La méthode</a> · <a href="#inspirations">Les inspirations du monde</a></p></div>' +
       '<!--hy-s--></section>';
-    var nx = T.reduce(function(n, t){ return n + Math.min(2, tsFree(t.k).length); }, 0);
+    var nx = T.reduce(function(n, t){ return n + Math.min(1, tsFree(t.k).length); }, 0);
     var hero = '<section class="hx" aria-labelledby="h-hm"><div class="hx-bg" aria-hidden="true"><i class="o1"></i><i class="o2"></i><i class="o3"></i><span class="hx-grid"></span></div>' +
       '<div class="hx-a"><p class="tag">Présidentielle 2027 · le test tech</p>' +
       '<h1 id="h-hm">Quelles sont vos priorités <span class="hx-gr">pour la tech en 2027&nbsp;?</span></h1>' +
-      '<p class="hx-l">Les organisations de la tech ont publié leurs demandes, les candidats leurs programmes. Notez ce qui compte pour vous, puis voyez ce qu\'en dit chacun des ' + nC + ' principaux candidats.</p>' +
-      '<ul class="hx-f"><li>' + ico.clock + '3 minutes</li><li>' + ico.lock + 'Sans compte, anonyme</li><li>' + ico.no + 'Aucune consigne de vote</li></ul>' +
-      '<div class="tsm hx-b">' + (nx ? '<button type="button" class="tsb pri" data-ts="x"><b>Commencer le test express</b><span>' + nx + ' propositions tirées au sort · 3 minutes</span></button>' : '') +
-        '<button type="button" class="tsb' + (nx ? '' : ' pri') + '" data-ts="f"><b>Test complet</b><span>Les ' + PR.length + ' propositions · ' + Math.max(1, Math.round(PR.length / 5)) + ' minutes</span></button></div>' +
+      '<p class="hx-l">Chaque proposition de l\'écosystème tech, expliquée en une minute de vidéo. Notez ce qui compte pour vous : les résultats seront transmis aux équipes de campagne des ' + nC + ' principaux candidats.</p>' +
+      '<ul class="hx-f"><li>' + ico.clock + 'Une minute par vidéo</li><li>' + ico.lock + 'Sans compte, anonyme</li><li>' + ico.no + 'Aucune consigne de vote</li></ul>' +
+      '<div class="tsm hx-b">' + (nx ? '<button type="button" class="tsb pri" data-ts="x"><b>Commencer : ' + nx + ' propositions en vidéo</b><span>Une par thème, tirées au sort · ' + vHuman(nx * 60) + '</span></button>' : '') +
+        '<button type="button" class="tsb' + (nx ? '' : ' pri') + '" data-ts="f"><b>J\'ai le temps : tout regarder</b><span>Les ' + PR.length + ' propositions · ' + vHuman(vSecs(PR.map(function(p){ return p.id; }))) + ' · vous pouvez vous arrêter et reprendre plus tard</span></button></div>' +
       '<p class="hx-p">Vos notes restent dans votre navigateur. Les moyennes des autres visiteurs et les positions des candidats n\'apparaissent qu\'à la fin.</p></div>' +
       '<div class="hx-v" aria-hidden="true"><div class="hxd"><div class="hxd-c"></div><span class="hxd-cur"></span></div>' +
       '<div class="hxr"><p>Vos priorités</p><ol></ol></div></div></section>';
@@ -3769,24 +3914,28 @@ body.kpo{overflow:hidden}
   function tsRender(focus){
     var box = $('test'); if (!box) return; var h = '', k = vMineN(), left = tsFree().length, fo = function(){ var t = $('h-ts'); if (t) t.focus({ preventScroll: true }); };
     if (tsDone()) {
-      var nx = T.reduce(function(n, t){ return n + Math.min(2, tsFree(t.k).length); }, 0), two = nx && left > nx;
+      var nx = T.reduce(function(n, t){ return n + Math.min(1, tsFree(t.k).length); }, 0), two = nx && left > nx;
       h = tsHome(k) + '<div class="hmt' + (k ? '' : ' hmt0') + '">' + (k ? '<p class="tag">Le test</p><h2 id="h-ts" tabindex="-1">' + (left ? 'Continuez le test' : 'Vous avez noté toutes les propositions') + '</h2>' +
-        '<p class="sub">Chaque proposition est expliquée en quelques lignes, avec son contexte. Vous notez son importance, de 1 (peu important) à 10 (très important). À la fin : vos priorités, et ce qu\'en dit chaque candidat.</p>' : '<p class="tag">Bon à savoir</p>') + vDemo() +
-        (left && k ? '<div class="tsm">' + (two ? '<button type="button" class="tsb pri" data-ts="x"><b>Test express</b><span>' + nx + ' propositions tirées au sort, deux par thème · environ 3 minutes</span></button>' : '') +
-          '<button type="button" class="tsb' + (two ? '' : ' pri') + '" data-ts="f"><b>' + (k ? 'Noter les ' + left + ' propositions restantes' : 'Test complet') + '</b><span>' + (k ? '' : 'Les ' + PR.length + ' propositions · ') + 'environ ' + Math.max(1, Math.round(left / 5)) + ' minutes</span></button></div>' : '') +
-        (k ? '<div class="mpa"><a class="hbtn' + (left ? '' : ' pri') + '" href="#priorites">Voir mes résultats · ' + k + ' note' + (k > 1 ? 's' : '') + '</a></div>' : '') + (k || PJ.v ? pjBlock() : '') +
+        '<p class="sub">Chaque proposition est expliquée en une minute de vidéo. Vous notez son importance, de 1 (peu important) à 10 (très important). À la fin : vos priorités, et ce qu\'en dit chaque candidat. Les résultats seront transmis aux équipes de campagne.</p>' : '<p class="tag">Bon à savoir</p>') + vDemo() +
+        (left && k ? '<div class="tsm">' + (two ? '<button type="button" class="tsb pri" data-ts="x"><b>Test express</b><span>' + nx + ' propositions en vidéo, une par thème · ' + vHuman(nx * 60) + '</span></button>' : '') +
+          '<button type="button" class="tsb' + (two ? '' : ' pri') + '" data-ts="f"><b>' + (k ? 'Regarder et noter les ' + left + ' propositions restantes' : 'Test complet') + '</b><span>' + (k ? '' : 'Les ' + PR.length + ' propositions · ') + vHuman(vSecs(tsFree().map(function(p){ return p.id; }))) + '</span></button></div>' : '') +
+        (k ? '<div class="mpa"><a class="hbtn' + (left ? '' : ' pri') + '" href="#priorites">Voir mes résultats · ' + k + ' note' + (k > 1 ? 's' : '') + '</a></div>' : '') + (k && left && ltOn() ? '<div class="tsl8 tsl8h"><h3>Pas le temps maintenant ?</h3><div class="ltw">' + ltForm() + '</div></div>' : '') + (k || PJ.v ? pjBlock() : '') +
         '<div class="tspf"><span class="vtq">' + (VPF ? 'Profil noté : ' + VPS[VPF] + '.' : 'Vous êtes (facultatif) :') + '</span>' + (VPF ? '' : ['f', 's', 'i'].map(function(p){ return '<button type="button" class="chip" data-pf="' + p + '">' + VPS[p] + '</button>'; }).join('')) + '</div>' +
         '<ul class="tsn"><li>Sans compte. Vous pouvez changer ou effacer une note à tout moment. À la fin, une adresse email suffit pour que votre participation compte, une seule fois.</li><li>L\'ordre des propositions est tiré au sort pour chaque visiteur.</li></ul></div>' + tsMore();
-      box.innerHTML = h; if (focus) fo(); return;
+      box.innerHTML = h; if (focus) fo(); ltRefresh(); return;
     }
     var id = TS.o[TS.i], p = PRI[id], n = TS.o.length, os = prOrgs(p);
-    h = '<div class="tsp"><span><b>' + (TS.i + 1) + '</b> / ' + n + '</span><i><u style="width:' + Math.round(100 * TS.i / n) + '%"></u></i><button type="button" class="btn" data-ts="end">Arrêter et voir mes résultats</button></div>' +
-      '<article class="tsq" style="--tc:' + tc(p.t) + '">' + ill(p) + '<p class="tag">' + esc(TN[p.t]) + '</p><h2 id="h-ts" tabindex="-1">' + esc(p.h) + '</h2><p class="tsw">Soutenue par ' + esc(os.map(function(o){ return o.n; }).join(', ')) + '</p>' +
-      '<p class="big">' + esc(p.sum || '') + '</p>' + tsCtx(p) + '</article>' +
-      '<div class="tsr"><p class="tsl">Quelle importance pour vous ?</p>' + vBtn(id, p.h, 2) + '<div class="tsx"><span>1 · peu important</span><span>10 · très important</span></div>' +
+    var hv = !!VIDS[p.k], rateOv = '<div class="vov"><p class="tsl">Quelle importance pour vous ?</p>' + vBtn(id, p.h, 2) + '<div class="tsx"><span>1 · peu important</span><span>10 · très important</span></div><div class="vov-a"><button type="button" class="hbtn" data-ts="replay">Revoir</button><button type="button" class="hbtn" data-ts="skip">Je ne sais pas, passer →</button></div></div>';
+    h = '<div class="tsp"><span><b>' + (TS.i + 1) + '</b> / ' + n + '</span><i><u style="width:' + Math.round(100 * TS.i / n) + '%"></u></i><button type="button" class="btn" data-ts="later">Finir plus tard</button><button type="button" class="btn" data-ts="end">Mes résultats</button></div>' + tsLater() +
+      (hv ? '<div class="tsvw" style="--tc:' + tc(p.t) + '">' + vBox(p.k, true, rateOv) + '</div>' : '') +
+      '<article class="tsq' + (hv ? ' tsqv' : '') + '" style="--tc:' + tc(p.t) + '">' + (hv ? '' : ill(p)) + '<p class="tag">' + esc(TN[p.t]) + '</p><h2 id="h-ts" tabindex="-1">' + esc(p.h) + '</h2><p class="tsw">Soutenue par ' + esc(os.map(function(o){ return o.n; }).join(', ')) + '</p>' +
+      (hv ? '<details class="tsd tsdt"><summary>Lire plutôt le texte</summary><p class="big">' + esc(p.sum || '') + '</p>' + tsCtx(p) + '</details>' : '<p class="big">' + esc(p.sum || '') + '</p>' + tsCtx(p)) + '</article>' +
+      '<div class="tsr' + (hv ? ' tsrv' : '') + '"><p class="tsl">Quelle importance pour vous ?</p>' + vBtn(id, p.h, 2) + '<div class="tsx"><span>1 · peu important</span><span>10 · très important</span></div>' +
       '<div class="tsa"><button type="button" class="hbtn" data-ts="prev"' + (TS.i ? '' : ' disabled') + '>← Précédente</button><button type="button" class="hbtn" data-ts="next">' + (VMINE[id] ? 'Suivante →' : 'Je ne sais pas, passer →') + '</button></div>' +
+      '<p class="tsc">Votre note compte : les résultats du test seront transmis aux équipes de campagne des ' + C.length + ' candidats.</p>' +
       '<p class="tsk">Au clavier : touches 1 à 9, 0 pour 10, flèches pour passer d\'une proposition à l\'autre.</p></div>';
     box.innerHTML = h; if (focus) { try { window.scrollTo({ top: 0, behavior: 'instant' }); } catch (err) { window.scrollTo(0, 0); } fo(); }
+    tsVid(!!focus);
   }
   function tsGo(d){
     if (!TS) return; clearTimeout(TSTO); TS.i = Math.max(0, Math.min(TS.o.length, TS.i + d)); tsSave();
@@ -4153,7 +4302,10 @@ body.kpo{overflow:hidden}
   $('test').addEventListener('click', function(e){
     var nb = e.target.closest('.nb button[data-n]'); if (nb) { if (+nb.dataset.n) { clearTimeout(TSTO); TSTO = setTimeout(function(){ tsGo(1); }, 480); } return; }
     var b = e.target.closest('button[data-ts]'); if (!b) return; var k = b.dataset.ts;
-    if (k === 'x' || k === 'f') tsStart(k); else if (k === 'prev') tsGo(-1); else if (k === 'next') tsGo(1);
+    if (k === 'x' || k === 'f') tsStart(k); else if (k === 'prev') tsGo(-1); else if (k === 'next' || k === 'skip') tsGo(1);
+    else if (k === 'replay') { var rv = document.querySelector('#test video[data-tsv]'); if (rv) { rv.parentNode.classList.remove('end'); rv.currentTime = 0; try { var rp = rv.play(); if (rp && rp.catch) rp.catch(function(){}); } catch (err) {} } }
+    else if (k === 'later' || k === 'close8') { var pn = $('ts-later'), lv = document.querySelector('#test video[data-tsv]'); if (pn) { pn.hidden = k === 'close8' ? true : !pn.hidden; if (!pn.hidden) { if (lv) try { lv.pause(); } catch (err) {} ltRefresh(); pn.scrollIntoView({ block: 'nearest' }); } } }
+    else if (k === 'ics') icsGo();
     else if (k === 'end' && TS) { clearTimeout(TSTO); TS.i = TS.o.length; tsSave(); location.hash = 'priorites'; }
   });
   document.addEventListener('keydown', function(e){
