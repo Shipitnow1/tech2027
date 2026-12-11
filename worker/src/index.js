@@ -32,7 +32,11 @@ const SCHEMA = [
   "CREATE INDEX IF NOT EXISTS links_person ON links (person)",
   "CREATE TABLE IF NOT EXISTS tokens (t TEXT PRIMARY KEY, kind TEXT NOT NULL, person TEXT NOT NULL, cid TEXT NOT NULL DEFAULT '', prof TEXT NOT NULL DEFAULT '{}', news INTEGER NOT NULL DEFAULT 0, mail TEXT NOT NULL DEFAULT '', net TEXT NOT NULL, exp INTEGER NOT NULL) WITHOUT ROWID",
   "CREATE INDEX IF NOT EXISTS tokens_net ON tokens (net)",
-  "CREATE TABLE IF NOT EXISTS news (person TEXT PRIMARY KEY, mail TEXT NOT NULL, ts INTEGER NOT NULL) WITHOUT ROWID"
+  "CREATE TABLE IF NOT EXISTS news (person TEXT PRIMARY KEY, mail TEXT NOT NULL, ts INTEGER NOT NULL) WITHOUT ROWID",
+  // Relances pour finir le test : l'adresse est gardée seulement jusqu'à la fin du test, l'arrêt demandé ou la dernière relance. t est le jeton du lien (aléatoire), c l'identifiant du navigateur d'origine.
+  "CREATE TABLE IF NOT EXISTS later (t TEXT PRIMARY KEY, c TEXT NOT NULL, cid TEXT NOT NULL, mail TEXT NOT NULL, person TEXT NOT NULL, net TEXT NOT NULL, ts INTEGER NOT NULL, nxt INTEGER NOT NULL, n INTEGER NOT NULL DEFAULT 0, cv TEXT NOT NULL) WITHOUT ROWID",
+  "CREATE INDEX IF NOT EXISTS later_nxt ON later (nxt)",
+  "CREATE INDEX IF NOT EXISTS later_net ON later (net)"
 ];
 
 let READY = null;   // promesse : schéma créé et sel chargé, une fois par instance
@@ -329,6 +333,98 @@ async function claim(req, env, kind) {
   return json(req, env, how === 'dev' ? { ok: true, dev: link } : { ok: true });
 }
 
+// ---------- Relances pour finir le test ----------
+// Le visiteur donne son adresse : il reçoit tout de suite un lien pour reprendre le test, depuis n'importe quel appareil,
+// puis au plus deux relances (LATER_DAYS), seulement si le test n'est pas fini. La ligne, et donc l'adresse, est effacée
+// dès que le test est fini, que la personne arrête les relances, ou après la dernière relance.
+const LATER_DAYS = [2, 6];
+const LATER_NET_CAP = 5;      // demandes par réseau et par jour
+const LATER_MAIL_CAP = 3;     // demandes pour une même adresse par jour
+const LATER_V = 'l1-2026-12-11';
+const NPROPS = (DATA.props || []).length;
+const laterAt = d => { const x = new Date(Date.now() + d * 864e5); x.setUTCHours(17, 0, 0, 0); return x.getTime(); };   // vers 18 h, heure de Paris
+async function leftOf(env, cid) {
+  const r = await env.DB.prepare("SELECT COUNT(*) AS n FROM notes WHERE cid = ?1 AND pid LIKE 'p-%' AND n > 0").bind(cid).first();
+  return Math.max(0, NPROPS - (r ? r.n : 0));
+}
+function laterLetter(env, kind, t, left) {
+  const go = site(env) + '/#reprendre-' + t, stop = String(env.API_ORIGIN || 'https://tech2027-votes.steep-mud-9416.workers.dev').replace(/\/+$/, '') + '/v1/stop?t=' + t;
+  const n = left + ' proposition' + (left > 1 ? 's' : ''), mins = Math.max(1, Math.round(left * 1.0));
+  const subject = kind === 0 ? 'Votre lien pour finir le test Présidentielle Tech 2027' : kind === 1 ? 'Il vous reste ' + n + ' à noter' : 'Dernier rappel : il vous reste ' + n + ' à noter';
+  const lines = [
+    'Bonjour,',
+    kind === 0 ? 'Voici votre lien pour reprendre le test là où vous l\'avez laissé, depuis n\'importe quel appareil. Il vous reste ' + n + ' à regarder et à noter, environ ' + mins + ' minute' + (mins > 1 ? 's' : '') + '.'
+               : 'Vous avez commencé le test Présidentielle Tech 2027. Il vous reste ' + n + ' à regarder et à noter, environ ' + mins + ' minute' + (mins > 1 ? 's' : '') + '.',
+    go,
+    'Vos notes comptent : les résultats du test seront transmis aux équipes de campagne des candidats, sans consigne de vote.',
+    kind === 0 ? 'Si vous n\'avez pas fini, nous vous enverrons au plus deux rappels, dans 2 jours et dans 6 jours. Votre adresse est effacée dès que le test est fini, ou au plus tard après le dernier rappel.'
+               : kind === 1 ? 'Vous recevrez au plus un dernier rappel. Votre adresse est effacée dès que le test est fini, ou au plus tard après ce dernier rappel.'
+               : 'C\'est le dernier message : votre adresse est maintenant effacée.',
+    'Ne plus rien recevoir : ' + stop
+  ];
+  const text = lines.join('\n\n') + '\n\nPrésidentielle Tech 2027 · tech2027.fr';
+  const html = '<div style="font-family:Arial,sans-serif;font-size:15px;line-height:1.5;color:#15181F">' + lines.map(l => l === go
+    ? '<p><a href="' + escH(go) + '" style="display:inline-block;background:#4C6BFF;color:#fff;padding:10px 16px;border-radius:8px;text-decoration:none">Reprendre le test</a></p>'
+    : l.indexOf('Ne plus rien recevoir') === 0 ? '<p style="font-size:13px;color:#566174"><a href="' + escH(stop) + '" style="color:#566174">Ne plus rien recevoir</a></p>'
+    : '<p>' + escH(l) + '</p>').join('') + '<p style="font-size:13px;color:#566174">Présidentielle Tech 2027 · <a href="' + escH(site(env)) + '" style="color:#566174">tech2027.fr</a></p></div>';
+  return { subject, text, html };
+}
+async function later(req, env) {
+  const b = await body(req); if (!b) return json(req, env, { error: 'bad_request' }, 400);
+  if (b.w) return json(req, env, { ok: true });   // champ piège
+  const m = mailIn(b.e), c = String(b.c || '');
+  if (!m || !/^[a-f0-9]{16,64}$/.test(c)) return json(req, env, { error: 'bad_request' }, 400);
+  if (b.ok !== true) return json(req, env, { error: 'consent' }, 400);
+  if (DISPOSABLE.has(m.split('@')[1])) return json(req, env, { error: 'disposable' }, 400);
+  if (!(await human(req, env, b.ts))) return json(req, env, { error: 'captcha' }, 403);
+  const [cid, net] = await who(req, c), db = env.DB, now = Date.now(), person = await personOf(m);
+  const k = await db.prepare('SELECT COALESCE(SUM(net = ?1), 0) AS a, COALESCE(SUM(person = ?2), 0) AS p FROM later WHERE ts > ?3 AND (net = ?1 OR person = ?2)').bind(net, person, now - 864e5).first();
+  if (k.a >= LATER_NET_CAP || k.p >= LATER_MAIL_CAP) return json(req, env, { error: 'limit' }, 429);
+  const left = await leftOf(env, cid);
+  if (!left) return json(req, env, { ok: true, done: true });
+  const t = tok(), L = laterLetter(env, 0, t, left);
+  // Une seule demande en cours par navigateur : la nouvelle remplace l'ancienne.
+  await db.batch([
+    db.prepare('DELETE FROM later WHERE cid = ?1').bind(cid),
+    db.prepare('INSERT INTO later (t, c, cid, mail, person, net, ts, nxt, n, cv) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, 0, ?9)').bind(t, c, cid, m, person, net, now, laterAt(LATER_DAYS[0]), LATER_V)
+  ]);
+  let how;
+  try { how = await mail(env, m, L.subject, L.text, L.html); } catch (e) {
+    await db.prepare('DELETE FROM later WHERE t = ?1').bind(t).run();
+    console.error('mail', String(e && e.message).slice(0, 200)); return json(req, env, { error: 'mail' }, 502);
+  }
+  return json(req, env, how === 'dev' ? { ok: true, left, dev: site(env) + '/#reprendre-' + t } : { ok: true, left });
+}
+// Le lien de l'email ouvre le site, qui demande ici l'identifiant du navigateur d'origine et les notes déjà données.
+async function resume(req, env) {
+  const b = await body(req); if (!b) return json(req, env, { error: 'bad_request' }, 400);
+  const t = String(b.t || ''); if (!/^[a-f0-9]{48}$/.test(t)) return json(req, env, { error: 'bad_request' }, 400);
+  const row = await env.DB.prepare('SELECT c, cid FROM later WHERE t = ?1').bind(t).first();
+  if (!row) return json(req, env, { error: 'gone' }, 404);
+  const rs = await env.DB.prepare("SELECT pid, n FROM notes WHERE cid = ?1 AND pid LIKE 'p-%' AND n > 0").bind(row.cid).all(), notes = {};
+  for (const x of rs.results) notes[x.pid] = x.n;
+  return json(req, env, { c: row.c, notes });
+}
+async function stopLater(req, env) {
+  const t = new URL(req.url).searchParams.get('t') || '';
+  if (/^[a-f0-9]{48}$/.test(t)) await env.DB.prepare('DELETE FROM later WHERE t = ?1').bind(t).run();
+  return Response.redirect(site(env) + '/#relances-arretees', 302);
+}
+// Toutes les heures : les relances dues. Un test fini efface la ligne sans rien envoyer.
+async function laterRun(env) {
+  const db = env.DB, now = Date.now();
+  const rs = await db.prepare('SELECT t, cid, mail, n FROM later WHERE nxt <= ?1 ORDER BY nxt LIMIT 40').bind(now).all();
+  for (const r of rs.results) {
+    const left = await leftOf(env, r.cid), n = r.n + 1, last = n >= LATER_DAYS.length;
+    if (!left) { await db.prepare('DELETE FROM later WHERE t = ?1').bind(r.t).run(); continue; }
+    const L = laterLetter(env, last ? 2 : 1, r.t, left);   // le même lien dans chaque message
+    try { await mail(env, r.mail, L.subject, L.text, L.html); } catch (e) { console.error('mail', String(e && e.message).slice(0, 200)); continue; }
+    if (last) await db.prepare('DELETE FROM later WHERE t = ?1').bind(r.t).run();
+    else await db.prepare('UPDATE later SET n = ?2, nxt = ?3 WHERE t = ?1').bind(r.t, n, laterAt(LATER_DAYS[n] - LATER_DAYS[n - 1])).run();
+  }
+  await db.prepare('DELETE FROM later WHERE ts < ?1').bind(now - (LATER_DAYS[LATER_DAYS.length - 1] + 2) * 864e5).run();   // filet : rien au-delà de 8 jours
+}
+
 // Le lien de l'email : valide la participation, ou supprime tout.
 async function confirm(req, env) {
   const t = new URL(req.url).searchParams.get('t') || '', go = h => Response.redirect(site(env) + '/#' + h, 302);
@@ -357,6 +453,7 @@ async function forgetPerson(env, person) {
     db.prepare('DELETE FROM notes WHERE cid IN (SELECT cid FROM links WHERE person = ?1)').bind(person),
     db.prepare('DELETE FROM links WHERE person = ?1').bind(person),
     db.prepare('DELETE FROM news WHERE person = ?1').bind(person),
+    db.prepare('DELETE FROM later WHERE person = ?1').bind(person),
     db.prepare('DELETE FROM people WHERE id = ?1').bind(person)
   ]);
   await rebuild(env);
@@ -437,6 +534,12 @@ export default {
       if (req.method === 'GET' && url.pathname === '/') return json(req, env, { ok: true, service: 'tech2027-votes' });
       if (req.method === 'GET' && url.pathname === '/v1/votes') { await ready(env); return json(req, env, await totals(env), 200, { 'cache-control': 'public, max-age=15' }); }
       if (req.method === 'GET' && url.pathname === '/v1/confirm') { await ready(env); return await confirm(req, env); }
+      if (req.method === 'GET' && url.pathname === '/v1/stop') { await ready(env); return await stopLater(req, env); }
+      if (req.method === 'POST' && (url.pathname === '/v1/later' || url.pathname === '/v1/resume')) {
+        if (!allowed(req, env)) return json(req, env, { error: 'origin' }, 403);
+        await ready(env);
+        return url.pathname === '/v1/later' ? await later(req, env) : await resume(req, env);
+      }
       if (req.method === 'POST' && ['/v1/claim', '/v1/unclaim', '/v1/me', '/v1/profile', '/v1/forget'].includes(url.pathname)) {
         if (!allowed(req, env)) return json(req, env, { error: 'origin' }, 403);
         await ready(env);
@@ -462,7 +565,8 @@ export default {
     if (new Date(event && event.scheduledTime || Date.now()).getUTCHours() === 3 || (event && event.cron === 'rebuild')) await rebuild(env);
     await env.DB.prepare('DELETE FROM ask WHERE day < ?1').bind(new Date(Date.now() - 7 * 864e5).toISOString().slice(0, 10)).run();   // compteurs de l'assistant : une semaine, pas plus
     await env.DB.prepare('DELETE FROM tokens WHERE exp < ?1').bind(Date.now()).run();   // liens non utilisés : 48 heures
+    await laterRun(env);
     const keep = Date.parse(env.KEEP_UNTIL || '2027-06-30T23:59:59Z');   // fin de conservation annoncée sur le site
-    if (Date.now() > keep) { await env.DB.batch(['DELETE FROM news', 'DELETE FROM links', 'DELETE FROM people', 'DELETE FROM tokens'].map(s => env.DB.prepare(s))); MEM = null; }
+    if (Date.now() > keep) { await env.DB.batch(['DELETE FROM news', 'DELETE FROM links', 'DELETE FROM people', 'DELETE FROM tokens', 'DELETE FROM later'].map(s => env.DB.prepare(s))); MEM = null; }
   }
 };
