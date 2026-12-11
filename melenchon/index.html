@@ -1096,6 +1096,7 @@ body.ask-on .askonly{display:inline-flex!important}
 @media (max-width:640px){.nb.big .nbs{gap:4px}.nb.big .nbs button{height:48px;font-size:15px;border-radius:10px}.tsk{display:none}.tsp .btn{white-space:normal;text-align:right}.rsn{min-width:48px;font-size:21px}}
 </style>
 <style>
+/* v69 */
 /* v68 */
 .gvt{display:inline-block;font-family:var(--mono);font-size:10.5px;letter-spacing:.04em;text-transform:uppercase;padding:2px 8px;border-radius:999px;margin-left:6px;font-weight:600;white-space:nowrap}
 .gvt.r{background:var(--red);color:#fff}
@@ -3506,7 +3507,7 @@ body.kpo{overflow:hidden}
     var off = (p.enj || []).filter(function(e){ return !e.by; }), byo = (p.enj || []).filter(function(e){ return e.by; }), ab = p.ab && AB.q[p.ab], mo = p.model && (AB.models || []).filter(function(x){ return x.k === p.model; })[0];
     var h = '<nav class="prb" aria-label="Fil d\'Ariane"><a href="#propositions">← Toutes les propositions</a></nav>' +
       '<header class="prh" style="--tc:' + tc(p.t) + '">' + ill(p) + '<p class="tag">' + esc(TN[p.t]) + '</p><h2 id="h-prp" tabindex="-1">' + esc(p.h) + '</h2>' +
-      '<div class="prh-o"><span class="l">Soutenue par</span>' + uniq(main).map(chip).join('') + (also.length ? '<span class="l">Aussi dans le manifeste de</span>' + uniq(also).map(chip).join('') : '') + '</div>' +
+      '<div class="prh-o"><span class="l">Soutenue par</span>' + uniq(p.o).map(chip).join('') + '</div>' +
       '<p class="prh-n">Une des ' + PR.length + ' propositions que le site a rassemblées à partir des manifestes de l\'écosystème. Il les explique sans en soutenir aucune.</p></header>' + prGlance(p) + '<div class="prs">';
     h += '<section><h3>En clair</h3><p class="big">' + esc(p.sum) + '</p>' +
       '<div class="prduo"><div><b class="t">Pour vous</b><p>' + esc(p.me) + '</p></div><div><b class="t">Pour l\'écosystème</b><p>' + esc(p.eco) + '</p></div></div>' +
@@ -3521,7 +3522,7 @@ body.kpo{overflow:hidden}
       (byo.length ? '<ul class="pre">' + byo.map(function(e){ var o = D.orgs.filter(function(x){ return x.k === e.by; })[0]; return '<li><p>' + esc(e.x) + '</p><small>Chiffres donnés par l\'organisation, non vérifiés par le site · ' + prSrc(o) + '</small></li>'; }).join('') + '</ul>' : '') +
       '<h4>' + (os.length > 1 ? 'Ce que chaque organisation écrit' : 'Ce qu\'écrit ' + esc(os[0].n)) + '</h4>' + (os.length > 1 ? '<p class="lead">Les textes vont dans le même sens, mais les moyens diffèrent.</p>' : '') +
       p.o.map(function(c){ var e = ITEM[c.id], it = e.it, o = e.o;
-        return '<article class="prm"><div class="prm-h"><span class="xlogo"><img src="../img/' + esc(o.logo) + '" alt=""></span><b>' + esc(o.n) + '</b><i>n° ' + prNum(c.id) + ' de son manifeste</i>' + (c.also ? '<em>rattaché à une autre proposition</em>' : '') + '</div>' +
+        return '<article class="prm"><div class="prm-h"><span class="xlogo"><img src="../img/' + esc(o.logo) + '" alt=""></span><b>' + esc(o.n) + '</b><i>n° ' + prNum(c.id) + ' de son manifeste</i></div>' +
           '<p class="prm-t">' + esc(it.h) + '</p>' + (c.px && !c.m ? '<p class="prm-x">Dans ce texte : ' + esc(c.px) + '</p>' : '') +
           (c.m ? '<ul>' + c.m.map(function(x){ return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' : it.x && !c.px ? '<p class="prm-x">' + esc(it.x) + '</p>' : c.px ? '' : '<p class="prm-x">Pas de détail publié sur les pages que le site a pu lire.</p>') +
           '<small>' + esc(o.lab[it.s] || '') + ' · ' + prSrc(o) + (c.also && PIT[c.id] ? PIT[c.id].filter(function(q){ return q !== p && !q.o.filter(function(z){ return z.id === c.id; })[0].also; }).map(function(q){ return ' · <a href="#proposition-' + q.k + '">Voir : ' + esc(q.h) + '</a>'; }).join('') : '') + '</small></article>'; }).join('') +
@@ -3702,7 +3703,7 @@ body.kpo{overflow:hidden}
     TS = { o: o, i: 0, m: mode }; tsSave(); tsRender(true);
   }
   function tsCtx(p){
-    var off = (p.enj || []).filter(function(e){ return !e.by; }), byo = (p.enj || []).filter(function(e){ return e.by; }), ms = p.o.filter(function(c){ return c.m && !c.also; }), h = '';
+    var off = (p.enj || []).filter(function(e){ return !e.by; }), byo = (p.enj || []).filter(function(e){ return e.by; }), ms = p.o.filter(function(c){ return c.m; }), h = '';
     if (off.length || (p.ab && AB.q[p.ab])) h += '<h3>En France et ailleurs</h3>' + (p.ab && AB.q[p.ab] ? '<p class="lead">' + esc(abTitle(p.ab)) + '.</p>' : '') + abPar(p);
     if (byo.length) h += '<h3>Ce qu\'avancent ses soutiens</h3><ul class="pre">' + byo.map(function(e){ return '<li><p>' + esc(e.x) + '</p><small>Chiffres donnés par l\'organisation, non vérifiés par le site.</small></li>'; }).join('') + '</ul>';
     if (ms.length) h += '<h3>Le détail</h3>' + ms.map(function(c){ var e = ITEM[c.id]; return '<p class="tsdo"><b>' + esc(e.o.n) + '</b></p><ul>' + c.m.map(function(x){ return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>'; }).join('');
