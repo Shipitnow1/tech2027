@@ -132,6 +132,23 @@ for key in ('props', 'gloss', 'insp', 'gv', 'topics', 'voices', 'weeks', 'log', 
 AT = {k: v52(v, 'abroad') for k, v in D.get('abroad', {}).items() if k not in ('models', 'q', 'rule')}
 if D.get('abroad'):
     D['abroad'].update(AT); D['abroad']['q'] = v52(D['abroad']['q'], 'abroad.q')
+# Noms des sources (institutions, types de documents) : traduits hors guillemets, un titre cité garde sa langue.
+TSRC = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'en', 't_src.json'), encoding='utf8'))
+def srcl(x):
+    keep = []
+    for f, e in TSRC:
+        if '"' in f: x = x.replace(f, e)
+    x = re.sub(r'"[^"]*"|«[^»]*»', lambda m: keep.append(m.group(0)) or '\x00%d\x00' % (len(keep) - 1), x)
+    for f, e in TSRC: x = x.replace(f, e)
+    return re.sub('\x00(\\d+)\x00', lambda m: keep[int(m.group(1))], x)
+def srcw(o):
+    if isinstance(o, dict):
+        for k, v in o.items():
+            if k == 'l' and isinstance(v, str): o[k] = srcl(v)
+            else: srcw(v)
+    elif isinstance(o, list):
+        for v in o: srcw(v)
+srcw(D)
 data = json.dumps(D, ensure_ascii=False).replace('</', '<\\/')
 
 t = src[:m.start(2)] + '__DATA__' + src[m.end(2):]
