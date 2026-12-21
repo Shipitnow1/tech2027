@@ -14,6 +14,7 @@ const NET_DAY_CAP = 1500;  // votes par réseau et par jour
 const SUG_NET_CAP = 3;     // suggestions par réseau et par jour
 const ASK_NET_CAP = 15;    // questions à l'assistant par réseau et par jour
 const CM_NET_CAP = 40;     // commentaires par réseau et par jour
+const TOP_NET_CAP = 100;   // premiers choix d'une priorité n° 1 par réseau et par jour
 const ASK_MODEL = '@cf/google/gemma-4-26b-a4b-it';   // mesuré le 9 décembre 2026 : environ 31 neurones par question, réflexion coupée
 const ASK_BUDGET = 9000;   // neurones par jour avant la pause : le compte gratuit en donne 10 000
 const IX = makeIndex(DATA), IX_EN = makeIndex(DATA_EN, true);
@@ -31,6 +32,9 @@ const SCHEMA = [
   // Commentaires des visiteurs sur une proposition : privés, envoyés à la file Notion « visitor comments », jamais publiés. Un par navigateur et par proposition.
   "CREATE TABLE IF NOT EXISTS comments (id INTEGER PRIMARY KEY AUTOINCREMENT, pid TEXT NOT NULL, cid TEXT NOT NULL, x TEXT NOT NULL, n INTEGER NOT NULL DEFAULT 0, pf TEXT NOT NULL DEFAULT '', net TEXT NOT NULL, ts INTEGER NOT NULL, sent INTEGER NOT NULL DEFAULT 0, UNIQUE (pid, cid))",
   "CREATE INDEX IF NOT EXISTS cm_net ON comments (net)",
+  // Priorité n° 1 : la proposition qu'un visiteur place avant les autres à la fin du test. Une seule par navigateur.
+  "CREATE TABLE IF NOT EXISTS tops (cid TEXT PRIMARY KEY, pid TEXT NOT NULL, pf TEXT NOT NULL DEFAULT '', net TEXT NOT NULL, ts INTEGER NOT NULL) WITHOUT ROWID",
+  "CREATE INDEX IF NOT EXISTS tops_net ON tops (net)",
   "CREATE TABLE IF NOT EXISTS ask (day TEXT NOT NULL, net TEXT NOT NULL, n INTEGER NOT NULL DEFAULT 0, neu REAL NOT NULL DEFAULT 0, PRIMARY KEY (day, net)) WITHOUT ROWID",
   // Participations validées par email : une personne = une empreinte d'adresse email. L'adresse elle-même n'est gardée que pour qui demande à être tenu informé.
   "CREATE TABLE IF NOT EXISTS people (id TEXT PRIMARY KEY, prof TEXT NOT NULL DEFAULT '{}', pf TEXT NOT NULL DEFAULT '', cv TEXT NOT NULL, cts INTEGER NOT NULL, news INTEGER NOT NULL DEFAULT 0, created INTEGER NOT NULL, updated INTEGER NOT NULL) WITHOUT ROWID",
@@ -465,6 +469,7 @@ async function forgetPerson(env, person) {
   const db = env.DB;
   await db.batch([
     db.prepare('DELETE FROM notes WHERE cid IN (SELECT cid FROM links WHERE person = ?1)').bind(person),
+    db.prepare('DELETE FROM tops WHERE cid IN (SELECT cid FROM links WHERE person = ?1)').bind(person),
     db.prepare('DELETE FROM links WHERE person = ?1').bind(person),
     db.prepare('DELETE FROM news WHERE person = ?1').bind(person),
     db.prepare('DELETE FROM later WHERE person = ?1').bind(person),
@@ -565,6 +570,19 @@ async function cmNotion(env, row) {
   return true;
 }
 
+// La priorité n° 1 d'un visiteur. Une seule par navigateur : un nouveau choix remplace le précédent, un identifiant vide le retire.
+async function top(req, env) {
+  const b = await body(req); if (!b) return json(req, env, { error: 'bad_request' }, 400);
+  const id = String(b.id || ''), pf = PF[b.pf] ? b.pf : '', c = String(b.c || '');
+  if ((id && (!/^p-/.test(id) || !validPid(id, env))) || !/^[a-f0-9]{16,64}$/.test(c)) return json(req, env, { error: 'bad_request' }, 400);
+  const [cid, net] = await who(req, c), db = env.DB;
+  if (!id) { await db.prepare('DELETE FROM tops WHERE cid = ?1').bind(cid).run(); return json(req, env, { ok: true, id: '' }); }
+  const cur = await db.prepare('SELECT pid FROM tops WHERE cid = ?1').bind(cid).first();
+  if (!cur) { const k = await db.prepare('SELECT COUNT(*) AS n FROM tops WHERE net = ?1').bind(net).first(); if (k.n >= TOP_NET_CAP) return json(req, env, { error: 'limit' }, 429); }
+  await db.prepare('INSERT INTO tops (cid, pid, pf, net, ts) VALUES (?1, ?2, ?3, ?4, ?5) ON CONFLICT (cid) DO UPDATE SET pid = ?2, pf = ?3, ts = ?5').bind(cid, id, pf, net, Date.now()).run();
+  return json(req, env, { ok: true, id });
+}
+
 async function suggest(req, env, ctx) {
   const b = await body(req); if (!b) return json(req, env, { error: 'bad_request' }, 400);
   if (b.w) return json(req, env, { ok: true });   // champ piège rempli : un robot, on n'enregistre rien
@@ -599,10 +617,10 @@ export default {
         const p = url.pathname;
         return p === '/v1/claim' ? await claim(req, env, 'v') : p === '/v1/unclaim' ? await claim(req, env, 'x') : await me(req, env, p === '/v1/me' ? '' : p.slice(4));
       }
-      if (req.method === 'POST' && (url.pathname === '/v1/vote' || url.pathname === '/v1/rate' || url.pathname === '/v1/suggest' || url.pathname === '/v1/ask' || url.pathname === '/v1/comment')) {
+      if (req.method === 'POST' && (url.pathname === '/v1/vote' || url.pathname === '/v1/rate' || url.pathname === '/v1/suggest' || url.pathname === '/v1/ask' || url.pathname === '/v1/comment' || url.pathname === '/v1/top')) {
         if (!allowed(req, env)) return json(req, env, { error: 'origin' }, 403);
         await ready(env);
-        return url.pathname === '/v1/vote' ? await vote(req, env) : url.pathname === '/v1/rate' ? await rate(req, env) : url.pathname === '/v1/ask' ? await ask(req, env) : url.pathname === '/v1/comment' ? await comment(req, env, ctx) : await suggest(req, env, ctx);
+        return url.pathname === '/v1/vote' ? await vote(req, env) : url.pathname === '/v1/rate' ? await rate(req, env) : url.pathname === '/v1/ask' ? await ask(req, env) : url.pathname === '/v1/comment' ? await comment(req, env, ctx) : url.pathname === '/v1/top' ? await top(req, env) : await suggest(req, env, ctx);
       }
       return json(req, env, { error: 'not_found' }, 404);
     } catch (e) {

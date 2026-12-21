@@ -31,6 +31,12 @@ Corps : `{ "q": "la question", "prev": "la question d'avant, facultative", "c": 
 - Privés : jamais publiés sur le site. Envoyés à la base Notion « Comparateur Tech 2027: visitor comments » (`NOTION_CM_DB`), renvoyés par la tâche horaire si l'envoi a échoué, effacés de la base du serveur à la date de fin de conservation (`KEEP_UNTIL`).
 - `GET /v1/votes` renvoie `"cm": true` : la page affiche alors le champ de commentaire.
 
+## La priorité n° 1 (`POST /v1/top`)
+
+- Corps : `{ "id": "p-12", "c": "<identifiant du navigateur>", "pf": "f|s|i" }`. `id` vide retire le choix de ce navigateur.
+- Une seule par navigateur (table `tops`) : un nouveau choix remplace le précédent. Au plus 100 premiers choix par réseau et par jour.
+- Rien n'est publié : `GET /v1/votes` ne renvoie pas ces choix. Effacés avec les notes quand une participation validée est effacée (`/v1/forget`).
+
 ## Les notes (`POST /v1/rate`)
 
 Depuis la version 53 du site, une proposition ne reçoit plus un soutien d'un clic mais une note d'importance de 1 à 10.

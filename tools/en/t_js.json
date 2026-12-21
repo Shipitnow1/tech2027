@@ -253,5 +253,20 @@
  "Écrivez au moins 20 caractères.": "Write at least 20 characters.",
  "Le lien doit être celui d\\'un profil LinkedIn, ou rester vide.": "The link must be a LinkedIn profile, or stay empty.",
  "Trois propositions par jour depuis un même réseau. Revenez demain.": "Three proposals a day from the same network. Come back tomorrow.",
- "Envoi impossible pour l\\'instant. Réessayez dans un moment.": "Could not send for now. Try again in a moment."
+ "Envoi impossible pour l\\'instant. Réessayez dans un moment.": "Could not send for now. Try again in a moment.",
+ "Dernière question": "Last question",
+ "Si le prochain président ne devait en faire qu'une ?": "If the next president could only do one?",
+ "Choisissez celle qui passe avant les autres. Vous pourrez changer d'avis.": "Pick the one that comes before the others. You can change your mind.",
+ "Passer": "Skip",
+ "Voir le détail": "See the detail",
+ "Ma priorité n° 1": "My no. 1 priority",
+ "Changer": "Change",
+ "Choisir ma priorité n° 1": "Choose my no. 1 priority",
+ "Partager ma carte": "Share my card",
+ "L'image, un texte pour LinkedIn, le lien": "The image, a text for LinkedIn, the link",
+ "{a} sur {b} se prononcent": "{a} of {b} take a position",
+ " · {n} sur un sujet voisin": " · {n} on a related subject",
+ "Voir mes autres priorités": "See my other priorities",
+ "Vue d'ensemble : qui parle de quoi": "Overview: who talks about what",
+ "Votre priorité n° 1 y figure en premier.": "Your no. 1 priority comes first on it."
 }
