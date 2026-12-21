@@ -21,12 +21,14 @@ jobs:
         run: |
           if [ -f tools/en/HOLD ]; then echo "English build on hold: $(head -1 tools/en/HOLD)" | tee build.log; else python3 tools/build_en.py index.html en/index.html | tee build.log; fi
       - name: Build the assistant's data from index.html
-        run: python3 tools/build_ask.py index.html worker/src/ask-data.js | tee -a build.log
+        run: |
+          python3 tools/build_ask.py index.html worker/src/ask-data.js | tee -a build.log
+          python3 tools/build_ask.py en/index.html worker/src/ask-data-en.js | tee -a build.log
       - name: Build one page per view and candidate, sitemap and CSV
         run: python3 tools/build_pages.py | tee -a build.log
       - name: Commit if changed
         run: |
-          git add -A en explorer comparer votes ecosysteme methode le-pen melenchon lisnard glucksmann philippe attal retailleau donnees sitemap.xml worker/src/ask-data.js
+          git add -A en explorer comparer votes ecosysteme methode le-pen melenchon lisnard glucksmann philippe attal retailleau donnees sitemap.xml worker/src/ask-data.js worker/src/ask-data-en.js
           if git diff --cached --quiet; then echo "No change"; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

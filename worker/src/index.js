@@ -4,6 +4,7 @@
 // Aucune adresse IP n'est conservée : seulement une empreinte salée, qui change chaque jour.
 
 import DATA from './ask-data.js';
+import DATA_EN from './ask-data-en.js';
 import { makeIndex, retrieve, messages, clean as cleanAnswer, SCHEMA as ASK_SCHEMA } from './ask.js';
 import { search as webSearch, WEB_DAY } from './web.js';
 
@@ -15,7 +16,7 @@ const ASK_NET_CAP = 15;    // questions à l'assistant par réseau et par jour
 const CM_NET_CAP = 40;     // commentaires par réseau et par jour
 const ASK_MODEL = '@cf/google/gemma-4-26b-a4b-it';   // mesuré le 9 décembre 2026 : environ 31 neurones par question, réflexion coupée
 const ASK_BUDGET = 9000;   // neurones par jour avant la pause : le compte gratuit en donne 10 000
-const IX = makeIndex(DATA);
+const IX = makeIndex(DATA), IX_EN = makeIndex(DATA_EN, true);
 const SCHEMA = [
   "CREATE TABLE IF NOT EXISTS meta (k TEXT PRIMARY KEY, v TEXT NOT NULL) WITHOUT ROWID",
   "CREATE TABLE IF NOT EXISTS votes (pid TEXT NOT NULL, cid TEXT NOT NULL, net TEXT NOT NULL, pf TEXT NOT NULL DEFAULT '', ts INTEGER NOT NULL, PRIMARY KEY (pid, cid)) WITHOUT ROWID",
@@ -131,7 +132,7 @@ const budget = env => { const b = +env.ASK_BUDGET; return b > 0 ? b : ASK_BUDGET
 async function ask(req, env) {
   if (!env.AI) return json(req, env, { error: 'off' }, 503);
   const b = await body(req); if (!b) return json(req, env, { error: 'bad_request' }, 400);
-  const q = clean(b.q, 600), prev = clean(b.prev, 300), c = String(b.c || '');
+  const q = clean(b.q, 600), prev = clean(b.prev, 300), c = String(b.c || ''), ix = b.l === 'en' ? IX_EN : IX;
   if (q.length < 3 || !/^[a-f0-9]{16,64}$/.test(c)) return json(req, env, { error: 'bad_request' }, 400);
   const [, net] = await who(req, c), db = env.DB, d = day();
   const rs = await db.prepare("SELECT net, n, neu FROM ask WHERE day = ?1 AND net IN ('*', ?2)").bind(d, net).all();
@@ -140,7 +141,7 @@ async function ask(req, env) {
   if (mine >= ASK_NET_CAP) return json(req, env, { error: 'limit' }, 429);
   const up = "INSERT INTO ask (day, net, n, neu) VALUES (?1, ?2, 1, 0) ON CONFLICT (day, net) DO UPDATE SET n = n + 1";
   await db.batch([db.prepare(up).bind(d, net), db.prepare(up).bind(d, '*')]);   // comptée avant l'appel : dix onglets ouverts ne passent pas le plafond
-  const sel = retrieve(IX, q, prev);
+  const sel = retrieve(ix, q, prev);
   // Recherche en ligne, sur la liste fermée de web.js, tant que le plafond du jour n'est pas atteint. Compteur seul : la question n'est pas gardée.
   sel.web = [];
   if (env.SEARCH_KEY) {
@@ -150,7 +151,7 @@ async function ask(req, env) {
   }
   let out;
   try {
-    out = await env.AI.run(env.ASK_MODEL || ASK_MODEL, { messages: messages(IX, q, prev, sel), max_tokens: 500, temperature: 0.2,
+    out = await env.AI.run(env.ASK_MODEL || ASK_MODEL, { messages: messages(ix, q, prev, sel), max_tokens: 500, temperature: 0.2,
       response_format: { type: 'json_schema', json_schema: ASK_SCHEMA }, chat_template_kwargs: { enable_thinking: false } });
   } catch (e) {
     const m = String(e && e.message);
@@ -162,7 +163,7 @@ async function ask(req, env) {
   const neu = typeof u.neurons === 'number' ? u.neurons : ((u.prompt_tokens || 3500) * 9091 + (u.completion_tokens || 250) * 27273) / 1e6;
   await db.prepare("UPDATE ask SET neu = neu + ?2 WHERE day = ?1 AND net = '*'").bind(d, neu).run();
   const text = out && out.choices ? out.choices[0] && out.choices[0].message && out.choices[0].message.content : out && out.response;
-  const a = cleanAnswer(IX, text, sel.web);
+  const a = cleanAnswer(ix, text, sel.web);
   if (!a) return json(req, env, { error: 'model' }, 502);
   return json(req, env, a);
 }
