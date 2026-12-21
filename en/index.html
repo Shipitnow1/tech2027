@@ -15,13 +15,13 @@
 <meta property="og:type" content="website">
 <meta property="og:locale" content="en_GB">
 <meta property="og:site_name" content="Presidential Tech 2027">
-<meta property="og:title" content="Presidential Tech 2027: what tech is asking the next president for">
+<meta property="og:title" content="Your priorities for tech in 2027: the 6-minute test">
 <meta property="og:description" content="The tech ecosystem's proposals for the 2027 presidential election, one by one: support your priorities, share them and read what the seven candidates say about them, with sources. No side taken, no voting advice.">
 <meta property="og:url" content="https://tech2027.fr/en/">
 <meta property="og:image" content="https://tech2027.fr/img/og-en.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="What the presidential race promises tech: the sourced measures of the seven candidates. tech2027.fr">
+<meta property="og:image:alt" content="Your priorities for tech in 2027. The test: 6 proposals, 6 minutes, no account, no voting advice. tech2027.fr">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="claude:search" content="Interactive comparison of the proposals of seven candidates in the 2027 French presidential election for startups, investors and innovation. A map of seven candidates by six topics opens the page: click a cell to read the measures, filter by profile or by candidate, search for a word and compare side by side. Each measure shows its source, its date and its level of verification. Dark header, wide typography, blue and red accents.">
 <link rel="preload" href="../fonts/inter-tight-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -917,6 +917,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 44px;font-size:14px;color
     <p>The site requires no account and sets no cookies. Your browser keeps your ratings and your progress in the test (see below).</p>
     <p>Traffic is measured by GoatCounter, a tool with no cookies or identifiers. On each page view, it receives the page address, the site you come from, the screen size, the browser and your IP address, which it does not keep: it retains only an approximate location. No data makes it possible to recognise you from one visit to the next. Only the publisher sees these statistics, which are used solely to know which pages are read, on the basis of his legitimate interest in knowing the site's traffic.</p>
     <p>Ratings and proposals. The ratings server is hosted by Cloudflare. For each rating, it records the proposal, the rating from 1 to 10, the date, the profile if you give it, whether or not it was given during the test, a random identifier created in your browser, and a fingerprint of your IP address that changes every day and does not make it possible to recover the address. The IP address itself is not kept. Your browser stores your ratings, your profile and your progress in the test; you delete them by deleting your ratings or clearing the site's data. A proposal you send is kept with the name and link you choose to give.</p>
+<p>No. 1 priority. If you choose one priority at the end of the test, the server records the proposal chosen, the date, the profile if you give it, the same random identifier and the same fingerprint that changes every day. One choice per browser: changing it replaces the previous one, and removing your rating of that proposal removes the choice. The choice also stays in your browser.</p>
     <p>Validated participation. If you validate your participation, the ratings server (Cloudflare) records: a fingerprint of your email address, calculated with a secret key, which serves only to recognise the same person and does not make it possible to recover the address; the link between this fingerprint and the random identifier of each browser from which you validated; the profile answers you choose to give (role, size and sector of your organisation, your company's funding, region, age group, gender, registration on the electoral roll, how you heard about the site); the date and version of your consent. To send the validation link, your address is passed to Cloudflare's email service, then is not kept, unless you ask to be told when the results are published: it is then kept for that purpose only. An anti-robot check (Cloudflare Turnstile) is loaded when you open the form; it analyses technical signals from your browser and sets no advertising cookies.</p>
     <p>Reminders to finish the test. If you ask to receive the link to finish the test later, the ratings server (Cloudflare) keeps your email address, your browser's random identifier and the date of your request. They are used only to send you this link, which lets you resume the test from any device, then at most two reminders, two and six days later, if you have not finished, on the basis of your consent. Everything is deleted as soon as you have rated all the proposals, as soon as you click "Ne plus rien recevoir" (stop receiving anything) in an email, and at the latest after the last reminder. Your address is not used for anything else and is never passed on.</p>
     <p>This data is used solely to establish the site's results: each person counts once, with their most recent rating for each proposal. The results are published in aggregate form; those of a profile are only displayed from 10 people. Nothing is sold, passed on or published by name. Because ratings on political proposals may reveal political opinions, this processing is based on your explicit consent (article 9, paragraph 2, point a, of the GDPR), which you give by ticking the box provided and can withdraw at any time: the "Delete my participation" button, or a deletion link sent to your address, deletes your profile, the link with your browsers and the ratings given from those browsers. You must be at least 15 years old to validate a participation. Links sent by email expire after 48 hours. All participation data and the addresses kept to inform you are deleted by 30 June 2027 at the latest. Cloudflare, Inc. is established in the United States and participates in the EU–US Data Privacy Framework.</p>
@@ -4485,7 +4486,7 @@ html:not(.nw-on) .wksub{display:none}
   var SITE = 'https://tech2027.fr/', CARD = [], SHARED = null, MPT = 'My priorities for tech in the 2027 French presidential election. What are yours?';
   var RSV = 'p';
   function mpMine(){ return Object.keys(VMINE).filter(function(id){ return PRI[id]; }).sort(function(a, b){ return VMINE[b] - VMINE[a] || PRI[a].i - PRI[b].i; }); }
-  function mpTop(k){ return mpMine().filter(function(id){ return VMINE[id] >= 6; }).slice(0, k); }
+  function mpTop(k){ var l = mpMine().filter(function(id){ return VMINE[id] >= 6; }), t1 = vLS('t27-top'); if (t1 && VMINE[t1] && PRI[t1]) { l = l.filter(function(id){ return id !== t1; }); l.unshift(t1); } return l.slice(0, k); }
   CARD = mpTop(5);
   if (!CARD.length) CARD = Object.keys(VMINE).filter(function(id){ return PRI[id]; }).slice(0, 5);
   function mpName(){ return (vLS('t27-name') || '').replace(/\s+/g, ' ').trim().slice(0, 40); }
@@ -5499,6 +5500,230 @@ html:not(.nw-on) .wksub{display:none}
 
 <script>
   (function(){ var tl = document.querySelector('.tool'); if (!tl || !('ResizeObserver' in window)) return; new ResizeObserver(function(){ document.documentElement.style.setProperty('--toolh', tl.offsetHeight + 'px'); }).observe(tl); })();
+</script>
+<style>
+/* v94 */
+/* Accueil : un seul geste. Le profil se choisit au départ du test. */
+.hx .hxq{display:none}
+#pfc{display:none!important}
+html.st0{overflow:hidden}
+html.st0 #pfc.on{display:grid!important;position:fixed;inset:0;z-index:300;place-items:center;padding:20px;margin:0;width:auto;max-width:none;background:rgba(5,6,10,.76);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);animation:none}
+html.st0 #pfc.on .pfcb{display:grid;width:min(440px,100%);padding:24px;gap:18px;border-radius:22px}
+html.st0 #pfc.on .pfct{gap:6px}
+html.st0 #pfc.on .pfct b{font:700 24px/1.15 var(--display);letter-spacing:-.02em}
+html.st0 #pfc.on .pfct span{display:block;font-size:15px;line-height:1.45}
+html.st0 #pfc.on .pfcs{display:grid;gap:10px}
+html.st0 #pfc.on .pfcs button{min-height:54px;font-size:16px;border-radius:14px;text-align:left;padding:12px 18px}
+html.st0 #pfc.on .pfcs .pfcx{min-height:44px;text-align:center}
+/* Dernière question du test : une seule priorité. */
+.t1{position:fixed;inset:0;z-index:310;display:grid;place-items:end center;background:rgba(5,6,10,.76);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.t1b{width:min(560px,100%);max-height:92vh;max-height:92svh;overflow:auto;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:22px 22px 0 0;padding:24px 20px calc(18px + env(safe-area-inset-bottom));display:grid;gap:12px}
+.t1b .tag{margin:0}
+.t1b h2{font:700 clamp(24px,6vw,30px)/1.1 var(--display);letter-spacing:-.025em;margin:0}
+.t1s{color:var(--muted);font-size:15px;line-height:1.45;margin:0}
+.t1l{display:grid;gap:8px;margin-top:4px}
+.t1l button{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center;text-align:left;border:1px solid var(--line);background:none;color:inherit;border-radius:14px;padding:12px 14px;min-height:56px;font:600 15.5px/1.3 var(--body);cursor:pointer}
+.t1l button:hover,.t1l button:focus-visible{border-color:var(--blue);outline:none;box-shadow:0 0 0 2px color-mix(in srgb,var(--blue) 35%,transparent)}
+.t1l button b{font:500 12.5px var(--mono);color:var(--muted);min-width:38px}
+.t1x{justify-self:center;background:none;border:0;color:var(--muted);font:500 14px var(--body);padding:12px 16px;cursor:pointer;text-decoration:underline;min-height:44px}
+@media (min-width:701px){.t1{place-items:center}.t1b{border-radius:22px;padding:28px}}
+/* Résultats : la réponse d'abord. */
+.v94p1{border:1px solid color-mix(in srgb,var(--blue) 50%,var(--line));background:color-mix(in srgb,var(--blue) 9%,var(--surface));border-radius:18px;padding:18px;margin:18px 0 8px;display:grid;gap:8px}
+.v94p1 .tag{margin:0}
+.v94p1 h3{font:700 clamp(21px,5vw,27px)/1.15 var(--display);letter-spacing:-.02em;margin:0}
+.v94p1 h3 a{color:inherit;text-decoration:none}
+.v94p1a{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin-top:2px}
+.v94lnk{background:none;border:0;padding:0;color:var(--muted);font:500 14px var(--body);text-decoration:underline;cursor:pointer;min-height:40px}
+#priorites .rsl>.rsp:not(.open)>:not(header):not(.v94sum){display:none}
+#priorites section.rs:not(.v94all) .rsl>.rsp.v94more{display:none}
+.v94mo{display:block;width:100%;margin:12px 0 0;border:1px dashed var(--line);background:none;color:inherit;border-radius:14px;padding:12px 16px;font:600 14.5px var(--body);cursor:pointer;min-height:48px}
+.v94sum{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px;width:100%;background:none;border:0;border-top:1px solid var(--line);color:inherit;padding:12px 0 2px;margin-top:12px;font:500 14px var(--body);cursor:pointer;text-align:left;min-height:48px}
+.v94av{display:inline-flex;gap:4px}
+.v94av img{width:26px;height:26px;border-radius:50%;object-fit:cover;border:2px solid var(--pc,var(--line));background:var(--surface)}
+.v94av img.near{border-style:dashed;opacity:.8}
+.v94av img.off{border-color:var(--line);filter:grayscale(1);opacity:.32}
+.v94st{color:var(--muted);flex-basis:100%;font-size:13.5px}
+.v94ch{color:var(--blue);font-weight:600}
+details.v94sh{border:1px solid var(--line);border-radius:18px;margin:22px 0;background:var(--surface)}
+details.v94sh>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:center;padding:16px 18px;min-height:56px}
+details.v94sh>summary::-webkit-details-marker{display:none}
+details.v94sh>summary span{font:700 18px var(--display);letter-spacing:-.01em}
+details.v94sh>summary small{grid-column:1;color:var(--muted);font-size:13.5px}
+details.v94sh>summary::after{content:'';grid-row:1/3;grid-column:2;width:9px;height:9px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);transition:transform .2s;margin-right:4px}
+details.v94sh[open]>summary::after{transform:rotate(-135deg)}
+details.v94sh[open]>summary{border-bottom:1px solid var(--line)}
+details.v94sh>.mpg{padding:16px}
+#priorites>section.pj{margin-top:22px}
+/* Proposition : titre, vidéo et note d'abord ; le reste se déplie. */
+.v94pt{display:grid;gap:16px;margin:14px 0 8px}
+.v94pt .prvid{margin:0 auto;width:100%}
+.v94pt .prrate{margin:0}
+.v94pm{display:grid;gap:10px;justify-items:center;text-align:center;margin:8px 0 20px}
+.v94pm .prh-o{margin-top:0;justify-content:center}
+@media (max-width:700px){
+  #proposition .prh{padding-bottom:6px;margin-bottom:0;border-bottom:0}
+  #proposition .prh::after{display:none}
+  .v94pt{margin-top:4px;gap:12px}
+  .v94pt .prvid-l{margin:0 0 6px;text-align:center}
+  .v94pt .prvid .vbx{display:grid;justify-content:center;width:auto;max-width:100%;aspect-ratio:auto;height:auto;background:none;border:0}
+  .v94pt .prvid video{height:min(30vh,260px);height:min(30svh,260px);width:auto;max-width:100%;border-radius:14px}
+}
+#priorites section.rs>p.sub{font-size:13.5px;margin-top:14px}
+.prs>section.v94f{border-top:1px solid var(--line);padding:0;margin:0}
+.prs>section.v94f.rv{opacity:1!important;transform:none!important}
+.prs>section.v94f>h3{display:flex;justify-content:space-between;align-items:center;gap:12px;cursor:pointer;margin:0;padding:18px 0;font-size:19px}
+.prs>section.v94f>h3::after{content:'';width:9px;height:9px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);flex:none;margin-right:6px;transition:transform .2s}
+.prs>section.v94f.open>h3::after{transform:rotate(-135deg)}
+.prs>section.v94f:not(.open)>:not(h3){display:none!important}
+.prs>section.v94f.open{padding-bottom:24px}
+/* Listes : la liste d'abord. */
+.v94h{display:none!important}
+.v94mxb{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;border:1px solid var(--line);background:var(--surface);color:inherit;border-radius:14px;padding:13px 16px;margin:14px 0 4px;font:600 15px var(--body);cursor:pointer;min-height:48px;text-align:left}
+.v94mxb i{width:9px;height:9px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);flex:none;transition:transform .2s;margin-right:4px}
+.v94mxb[aria-expanded="true"] i{transform:rotate(-135deg)}
+#prl-mx.v94mx:not(.open){display:none}
+#fiche>.fteam{margin-top:36px}
+@media (min-width:900px){
+  .v94pt{grid-template-columns:minmax(0,1.55fr) minmax(300px,1fr);gap:22px;align-items:start;max-width:1080px;margin:18px auto 10px}
+  .v94pt .prvid{max-width:none}
+  .v94pt .prrate{position:sticky;top:calc(var(--barh,56px) + 70px)}
+}
+@media (min-width:900px){.v94pt .prrate .nbs{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}.v94pt .prrate .nbs button{min-height:44px}}
+</style>
+<script>
+/* v94 : le parcours du test. Tout se fait par-dessus la page : aucune fonction du site n'est réécrite. */
+(function(){
+  var H = document.documentElement;
+  var $ = function(s, r){ return (r || document).querySelector(s); }, $$ = function(s, r){ return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var LS = function(k){ try { return localStorage.getItem(k); } catch (e) { return null; } };
+  var esc = function(s){ return String(s).replace(/[&<>"]/g, function(c){ return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  var PR = {}, CA = []; try { var D0 = JSON.parse(document.getElementById('data').textContent); D0.props.forEach(function(p){ PR[p.id] = p; }); CA = D0.candidates.map(function(c){ return { k: c.k, n: c.n, col: c.col }; }); D0 = null; } catch (e) {}
+  function notes(){ try { return JSON.parse(LS('t27-notes') || '{}') || {}; } catch (e) { return {}; } }
+
+  /* 1. Le profil : première étape du test, plus un encadré posé sur l'accueil. */
+  var pending = null;
+  function needProfile(){ var me = {}; try { me = JSON.parse(LS('t27me') || '{}') || {}; } catch (e) {} return !LS('t27-pf') && !me.pfx && !!$('#pfc.on [data-pfc]'); }
+  function st0Close(){ H.classList.remove('st0'); pending = null; }
+  document.addEventListener('click', function(e){
+    var t = e.target.closest && e.target.closest('[data-ts]');
+    if (!t || t.closest('#pfc') || !needProfile()) return;
+    e.preventDefault(); e.stopImmediatePropagation(); pending = t; H.classList.add('st0');
+    var b = $('#pfc [data-pfc]'); if (b) b.focus();
+  }, true);
+  document.addEventListener('click', function(e){
+    if (!H.classList.contains('st0')) return;
+    if (e.target.closest && e.target.closest('[data-pfc]')) { var p = pending; st0Close(); if (p) setTimeout(function(){ (document.contains(p) ? p : $('[data-ts="' + p.getAttribute('data-ts') + '"]') || p).click(); }, 0); }
+    else if (e.target.id === 'pfc') st0Close();
+  });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') { if (H.classList.contains('st0')) st0Close(); else if ($('#t1')) t1Close(true); } });
+
+  /* 2. La dernière question : une seule priorité. Gardée sur l'appareil. */
+  var VX = window.T27_VOTES || {}, API = VX.demo ? '' : (VX.base || 'https://tech2027-votes.steep-mud-9416.workers.dev');
+  function sendTop(id){ var c = LS('t27-cid'); if (!API || !window.fetch || !/^[a-f0-9]{16,64}$/.test(c || '')) return; try { fetch(API + '/v1/top', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ id: id || '', c: c, pf: LS('t27-pf') || '' }) }).catch(function(){}); } catch (e) {} }
+  function redraw(){ try { window.dispatchEvent(new HashChangeEvent('hashchange')); } catch (e) {} run(); }
+  function top1(){ var t = LS('t27-top'); return t && PR[t] && notes()[t] ? t : null; }
+  function t1Close(skip){ var o = $('#t1'); if (o) o.parentNode.removeChild(o); if (skip) { try { sessionStorage.setItem('t27-top-skip', '1'); } catch (e) {} } }
+  function t1Open(){
+    if ($('#t1')) return;
+    var n = notes(), ids = Object.keys(n).filter(function(k){ return PR[k]; }).sort(function(a, b){ return n[b] - n[a]; }).slice(0, 8);
+    if (ids.length < 2) return;
+    var o = document.createElement('div'); o.id = 't1'; o.className = 't1'; o.setAttribute('role', 'dialog'); o.setAttribute('aria-modal', 'true'); o.setAttribute('aria-labelledby', 't1-h');
+    o.innerHTML = '<div class="t1b"><p class="tag">' + 'Last question' + '</p><h2 id="t1-h">' + 'If the next president could only do one?' + '</h2><p class="t1s">' + 'Pick the one that comes before the others. You can change your mind.' + '</p><div class="t1l">' +
+      ids.map(function(id){ return '<button type="button" data-t1="' + id + '"><b>' + n[id] + '/10</b><span>' + esc(PR[id].h) + '</span></button>'; }).join('') +
+      '</div><button type="button" class="t1x" data-t1="">' + 'Skip' + '</button></div>';
+    document.body.appendChild(o); var b = $('[data-t1]', o); if (b) b.focus();
+  }
+  document.addEventListener('click', function(e){
+    var t = e.target.closest && e.target.closest('[data-t1]');
+    if (t) { var id = t.getAttribute('data-t1'); if (id) { try { localStorage.setItem('t27-top', id); } catch (err) {} sendTop(id); t1Close(false); redraw(); } else { t1Close(true); run(); } return; }
+    if (e.target.id === 't1') { t1Close(true); return; }
+    if (e.target.closest && e.target.closest('[data-t1open]')) { t1Open(); return; }
+    var sm = e.target.closest && e.target.closest('.v94sum');
+    if (sm) { var a = sm.closest('.rsp'), on = a.classList.toggle('open'); sm.setAttribute('aria-expanded', String(on)); $('.v94ch', sm).textContent = on ? 'Collapse' : 'See the detail'; return; }
+    var mo2 = e.target.closest && e.target.closest('.v94mo');
+    if (mo2) { mo2.parentNode.classList.add('v94all'); mo2.parentNode.removeChild(mo2); return; }
+    var mb = e.target.closest && e.target.closest('.v94mxb');
+    if (mb) { var mx = $('#prl-mx'), op = mx.classList.toggle('open'); mb.setAttribute('aria-expanded', String(op)); return; }
+    var h3 = e.target.closest && e.target.closest('.prs > section.v94f > h3');
+    if (h3) { var sec = h3.parentNode, o2 = sec.classList.toggle('open'); h3.setAttribute('aria-expanded', String(o2)); return; }
+  });
+  document.addEventListener('keydown', function(e){ if ((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('.prs > section.v94f > h3')) { e.preventDefault(); e.target.click(); } });
+  /* Un bouton du sommaire ou de « En un coup d'œil » ouvre la partie où il mène. */
+  document.addEventListener('click', function(e){
+    var b = e.target.closest && e.target.closest('#proposition [data-prgo]'), id = b ? b.getAttribute('data-prgo') : (e.target.closest && e.target.closest('#proposition .gl a, #proposition .gl button') ? 'pr-cand' : '');
+    var sec = id && document.getElementById(id); if (sec && sec.classList.contains('v94f') && !sec.classList.contains('open')) { sec.classList.add('open'); var h = $('h3', sec); if (h) h.setAttribute('aria-expanded', 'true'); }
+  }, true);
+
+  /* 3. Résultats : la priorité n° 1, ce qu'en disent les candidats, puis faire compter sa voix, puis partager. */
+  function arrRes(){
+    var s = $('#priorites'); if (!s || s.hidden) return;
+    var rs = $$(':scope > section.rs', s), cand = rs[0], all = rs[1], pj = $(':scope > section.pj', s), mpg = $('.mpg', s), ref = $(':scope > p.sub', s) || $('#h-mp', s);
+    if (!cand || !mpg || !ref) return;
+    var c1 = $(':scope > .v94p1', s); if (!c1) { c1 = document.createElement('div'); c1.className = 'v94p1'; }
+    var raw = LS('t27-top'), t = top1(), sig = t || '-';
+    if (raw && !t) { try { localStorage.removeItem('t27-top'); } catch (e) {} sendTop(''); }   // la proposition n'est plus notée : le choix est retiré
+    var mpn = $('.mpn', s); if (mpn && t && !$('.v94n', mpn)) mpn.insertAdjacentHTML('beforeend', ' <span class="v94n">' + 'Your no. 1 priority comes first on it.' + '</span>');
+    if (c1.getAttribute('data-sig') !== sig) { c1.setAttribute('data-sig', sig);
+      c1.innerHTML = t ? '<p class="tag">' + 'My no. 1 priority' + '</p><h3><a href="#proposition-' + esc(PR[t].k) + '">' + esc(PR[t].h) + '</a></h3><div class="v94p1a"><button type="button" class="v94lnk" data-t1open>' + 'Change' + '</button></div>'
+        : '<h3>' + 'If the next president could only do one?' + '</h3><div class="v94p1a"><button type="button" class="btn vpri" data-t1open>' + 'Choose my no. 1 priority' + '</button></div>'; }
+    var sh = $(':scope > details.v94sh', s); if (!sh) { sh = document.createElement('details'); sh.className = 'v94sh'; sh.innerHTML = '<summary><span>' + 'Share my card' + '</span><small>' + 'The image, a text for LinkedIn, the link' + '</small></summary>'; }
+    if (mpg.parentNode !== sh) sh.appendChild(mpg);
+    [c1, cand, pj, sh, all].forEach(function(el){ if (!el) return; if (ref.nextElementSibling !== el) ref.parentNode.insertBefore(el, ref.nextSibling); ref = el; });
+    $$('.rsl > .rsp', cand).forEach(function(a){
+      var rc = $(':scope > .rsc', a); if (!rc || $(':scope > .v94sum', a)) return;
+      var st = {}, on = 0, near = 0;
+      $$(':scope > .clr', rc).forEach(function(r){ var l = $('a[href^="#fiche-"]', r), im = $('img.av', r), k = im ? (/([a-z]+)\.webp/.exec(im.getAttribute('src') || '') || [])[1] : ''; if (!k) return; if (r.classList.contains('s1')) { st[k] = 'on'; on++; } else { st[k] = 'near'; near++; } });
+      var d = document.createElement('button'); d.type = 'button'; d.className = 'v94sum'; d.setAttribute('aria-expanded', 'false');
+      d.innerHTML = '<span class="v94av" aria-hidden="true">' + CA.map(function(c){ return '<img src="' + '../img/' + c.k + '.webp" alt="" width="26" height="26" class="' + (st[c.k] || 'off') + '" style="--pc:' + esc(c.col) + '">'; }).join('') +
+        '</span><span class="v94ch">' + 'See the detail' + '</span><span class="v94st">' + '{a} of {b} take a position'.replace('{a}', on).replace('{b}', CA.length) + (near ? ' · {n} on a related subject'.replace('{n}', near) : '') + '</span>';
+      a.insertBefore(d, rc);
+    });
+    var arts = $$('.rsl > .rsp', cand), more = $('.v94mo', cand);
+    arts.forEach(function(a, i){ var m = i >= 3; if (a.classList.contains('v94more') !== m) a.classList.toggle('v94more', m); });
+    if (arts.length > 3 && !more) { more = document.createElement('button'); more.type = 'button'; more.className = 'v94mo'; more.textContent = 'See my other priorities' + ' (' + (arts.length - 3) + ')'; var rl = $(':scope > .rsl', cand); rl.parentNode.insertBefore(more, rl.nextSibling); }
+    var sub2 = $(':scope > p.sub', cand), last = $(':scope > .v94mo', cand) || $(':scope > .rsl', cand); if (sub2 && last && last.nextElementSibling !== sub2) cand.insertBefore(sub2, last.nextSibling);
+    if (t) { var first = $$('.rsl > .rsp', cand).filter(function(a){ var l = $('header a[href^="#proposition-"]', a); return l && l.getAttribute('href') === '#proposition-' + PR[t].k; })[0]; if (first && first.previousElementSibling) first.parentNode.insertBefore(first, first.parentNode.firstChild); }
+    var sk = null; try { sk = sessionStorage.getItem('t27-top-skip'); } catch (e) {}
+    if (!t && !sk && Object.keys(notes()).length >= 2) t1Open();
+  }
+
+  /* 4. Proposition : titre, vidéo, note. Le reste se déplie. */
+  function arrProp(){
+    var s = $('#proposition'); if (!s || s.hidden) return;
+    var h = $('.prh', s); if (!h) return;
+    var pt = $('.v94pt', s); if (!pt) { pt = document.createElement('div'); pt.className = 'v94pt'; }
+    if (h.nextElementSibling !== pt) h.parentNode.insertBefore(pt, h.nextSibling);
+    ['.prvid', '.prrate'].forEach(function(q){ var e = $(q, s); if (e && e.parentNode !== pt) pt.appendChild(e); });
+    var pm = $('.v94pm', s); if (!pm) { pm = document.createElement('div'); pm.className = 'v94pm'; }
+    if (pt.nextElementSibling !== pm) pt.parentNode.insertBefore(pm, pt.nextSibling);
+    ['.prh-o', '.prh-n', '.mebar'].forEach(function(q){ var e = $(q, h); if (e) pm.appendChild(e); });
+    $$('.prs > section', s).forEach(function(sec){
+      if (sec.classList.contains('v94f') || sec.classList.contains('prpb') || sec.id === 'pr-clair') return;
+      if (!sec.id && sec.nextElementSibling && sec.nextElementSibling.id === 'pr-src') return;   // « Partager cette proposition » reste ouvert
+      var h3 = $(':scope > h3', sec); if (!h3) return;
+      sec.classList.add('v94f'); h3.setAttribute('role', 'button'); h3.setAttribute('tabindex', '0'); h3.setAttribute('aria-expanded', 'false');
+    });
+  }
+
+  /* 5. Listes : la liste d'abord. Le compteur public attend 500 participants. */
+  function arrList(){
+    var st = $('#vh-stat'), sm0 = st && $('small', st), m = sm0 && /(\d[\d\s\u202f\u00a0]*)\s*participant/.exec(sm0.textContent || ''), u = m ? +m[1].replace(/\D/g, '') : 0, few = u < 500;
+    if (st && st.classList.contains('v94h') !== few) st.classList.toggle('v94h', few);
+    var fd = $('#fd-vote .fdvn'); if (fd && few && fd.textContent.indexOf(' · ') > 0) fd.textContent = fd.textContent.replace(/ · [^·]*$/, '');
+    var mx = $('#prl-mx'); if (mx && !mx.classList.contains('v94mx')) {
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'v94mxb'; b.setAttribute('aria-expanded', 'false'); b.setAttribute('aria-controls', 'prl-mx');
+      b.innerHTML = '<span>' + 'Overview: who talks about what' + '</span><i aria-hidden="true"></i>'; mx.parentNode.insertBefore(b, mx); mx.classList.add('v94mx'); }
+    var ft = $('#fiche > .fteam'); if (ft && ft.nextElementSibling) ft.parentNode.appendChild(ft);
+  }
+
+  var busy = false, timer = 0;
+  function run(){ if (busy) return; busy = true; try { arrRes(); arrProp(); arrList(); } catch (e) { if (window.console) console.error('v94', e); } busy = false; }
+  var mo = new MutationObserver(function(){ if (busy) return; clearTimeout(timer); timer = setTimeout(run, 30); });
+  ['priorites', 'proposition', 'propositions', 'fiche', 'ecosysteme'].forEach(function(id){ var e = document.getElementById(id); if (e) mo.observe(e, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden'] }); });
+  window.addEventListener('hashchange', function(){ setTimeout(run, 80); });
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
+  setTimeout(run, 400);
+})();
 </script>
 </body>
 </html>
