@@ -39,7 +39,7 @@ def page(html, lang, sl, h, title, desc, img=None):
     t = re.sub(r'<link rel="alternate" hreflang="fr" href="[^"]*">', '<link rel="alternate" hreflang="fr" href="' + SITE + '/' + sl + '/">', t, count=1)
     t = re.sub(r'<link rel="alternate" hreflang="en" href="[^"]*">', '<link rel="alternate" hreflang="en" href="' + SITE + '/en/' + sl + '/">', t, count=1)
     t = t.replace('class="lang" href="/en/"', 'class="lang" href="/en/' + sl + '/"').replace('class="lang" href="/"', 'class="lang" href="/' + sl + '/"')
-    t = re.sub(r'(["\'(])(\.\./)?(img|fonts)/', lambda m: m.group(1) + ('../../' if lang == 'en' else '../') + m.group(3) + '/', t)
+    t = re.sub(r'(["\'(])(\.\./)?(img|fonts|video)/', lambda m: m.group(1) + ('../../' if lang == 'en' else '../') + m.group(3) + '/', t)
     t = t.replace('<script>', '<script>window.__H = ' + json.dumps(h) + ';</script>\n<script>', 1)
     d = os.path.join(ROOT, sl) if lang == 'fr' else os.path.join(ROOT, 'en', sl)
     os.makedirs(d, exist_ok=True)
