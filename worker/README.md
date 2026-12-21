@@ -19,8 +19,16 @@ Corps : `{ "q": "la question", "prev": "la question d'avant, facultative", "c": 
 - `src/ask-data.js` est fabriqué par `tools/build_ask.py` à partir de la page du site. Il faut le refaire quand les données changent.
 - La question n'est écrite ni en base ni dans les journaux. La table `ask` ne garde que des compteurs par jour, effacés après une semaine.
 - Plafonds : 15 questions par réseau et par jour ; pause jusqu'au lendemain (minuit UTC) quand le jour a consommé `ASK_BUDGET` neurones (9 000 ; le compte gratuit en donne 10 000). Mesure du 9 décembre 2026 : environ 31 neurones par question avec `@cf/google/gemma-4-26b-a4b-it`, réflexion coupée.
+- Recherche en ligne (`src/web.js`) : si le secret `SEARCH_KEY` (clé Tavily) est posé, le serveur cherche aussi la question sur une liste fermée de sites (sites publics français, européens et internationaux, et sites des candidats tirés des données, champ `dom` de `ask-data.js`). Au plus `WEB_DAY` recherches par jour (30 ; le compte gratuit de Tavily donne 1 000 crédits par mois). Les liens renvoyés à la page (`web`) viennent de la recherche, jamais du texte du modèle. Le service de recherche reçoit la question, rien d'autre ; le site ne la garde pas.
 - `GET /v1/votes` ajoute `"ask": true` quand l'assistant peut répondre : la page l'affiche alors.
 - Essais : `node test_ask.mjs`.
+
+## Les commentaires (`POST /v1/comment`)
+
+- Corps : `{ "id": "p-12", "x": "le commentaire, 600 caractères au plus", "c": "<identifiant du navigateur>", "n": la note du visiteur ou 0, "pf": "f|s|i", "ok": true }`. `ok` est le consentement coché sur la page ; `x` vide retire le commentaire de ce navigateur.
+- Un commentaire par navigateur et par proposition : le dernier remplace le précédent. Au plus 40 par réseau et par jour.
+- Privés : jamais publiés sur le site. Envoyés à la base Notion « Comparateur Tech 2027: visitor comments » (`NOTION_CM_DB`), renvoyés par la tâche horaire si l'envoi a échoué, effacés de la base du serveur à la date de fin de conservation (`KEEP_UNTIL`).
+- `GET /v1/votes` renvoie `"cm": true` : la page affiche alors le champ de commentaire.
 
 ## Les notes (`POST /v1/rate`)
 

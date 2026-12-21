@@ -5,12 +5,14 @@
 
 import DATA from './ask-data.js';
 import { makeIndex, retrieve, messages, clean as cleanAnswer, SCHEMA as ASK_SCHEMA } from './ask.js';
+import { search as webSearch, WEB_DAY } from './web.js';
 
 const PF = { f: 'Founder', s: 'Employee', i: 'Investor' };   // libellés de la file Notion
 const NET_PID_CAP = 25;    // votes par proposition, par réseau et par jour
 const NET_DAY_CAP = 1500;  // votes par réseau et par jour
 const SUG_NET_CAP = 3;     // suggestions par réseau et par jour
 const ASK_NET_CAP = 15;    // questions à l'assistant par réseau et par jour
+const CM_NET_CAP = 40;     // commentaires par réseau et par jour
 const ASK_MODEL = '@cf/google/gemma-4-26b-a4b-it';   // mesuré le 9 décembre 2026 : environ 31 neurones par question, réflexion coupée
 const ASK_BUDGET = 9000;   // neurones par jour avant la pause : le compte gratuit en donne 10 000
 const IX = makeIndex(DATA);
@@ -25,6 +27,9 @@ const SCHEMA = [
   "CREATE INDEX IF NOT EXISTS notes_net ON notes (net, pid)",
   "CREATE INDEX IF NOT EXISTS notes_cid ON notes (cid)",
   "CREATE TABLE IF NOT EXISTS rates (pid TEXT NOT NULL, pf TEXT NOT NULL, " + [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(k => 'c' + k + ' INTEGER NOT NULL DEFAULT 0').join(', ') + ", PRIMARY KEY (pid, pf)) WITHOUT ROWID",
+  // Commentaires des visiteurs sur une proposition : privés, envoyés à la file Notion « visitor comments », jamais publiés. Un par navigateur et par proposition.
+  "CREATE TABLE IF NOT EXISTS comments (id INTEGER PRIMARY KEY AUTOINCREMENT, pid TEXT NOT NULL, cid TEXT NOT NULL, x TEXT NOT NULL, n INTEGER NOT NULL DEFAULT 0, pf TEXT NOT NULL DEFAULT '', net TEXT NOT NULL, ts INTEGER NOT NULL, sent INTEGER NOT NULL DEFAULT 0, UNIQUE (pid, cid))",
+  "CREATE INDEX IF NOT EXISTS cm_net ON comments (net)",
   "CREATE TABLE IF NOT EXISTS ask (day TEXT NOT NULL, net TEXT NOT NULL, n INTEGER NOT NULL DEFAULT 0, neu REAL NOT NULL DEFAULT 0, PRIMARY KEY (day, net)) WITHOUT ROWID",
   // Participations validées par email : une personne = une empreinte d'adresse email. L'adresse elle-même n'est gardée que pour qui demande à être tenu informé.
   "CREATE TABLE IF NOT EXISTS people (id TEXT PRIMARY KEY, prof TEXT NOT NULL DEFAULT '{}', pf TEXT NOT NULL DEFAULT '', cv TEXT NOT NULL, cts INTEGER NOT NULL, news INTEGER NOT NULL DEFAULT 0, created INTEGER NOT NULL, updated INTEGER NOT NULL) WITHOUT ROWID",
@@ -115,6 +120,7 @@ async function totals(env) {
   const out = { t, p, n, r, u, rv, uv, rp }; if (ask) out.ask = true;
   // La validation par email n'ouvre sur le site que quand l'envoi et la vérification anti-robot sont configurés.
   if (env.EMAIL && env.MAIL_FROM && env.TURNSTILE_SECRET) out.pj = true;
+  out.cm = true;   // la page n'affiche les commentaires que si le serveur sait les recevoir
   MEM = { at: Date.now(), body: out };
   return MEM.body;
 }
@@ -135,6 +141,13 @@ async function ask(req, env) {
   const up = "INSERT INTO ask (day, net, n, neu) VALUES (?1, ?2, 1, 0) ON CONFLICT (day, net) DO UPDATE SET n = n + 1";
   await db.batch([db.prepare(up).bind(d, net), db.prepare(up).bind(d, '*')]);   // comptée avant l'appel : dix onglets ouverts ne passent pas le plafond
   const sel = retrieve(IX, q, prev);
+  // Recherche en ligne, sur la liste fermée de web.js, tant que le plafond du jour n'est pas atteint. Compteur seul : la question n'est pas gardée.
+  sel.web = [];
+  if (env.SEARCH_KEY) {
+    const w = await db.prepare("SELECT n FROM ask WHERE day = ?1 AND net = '*web'").bind(d).first();
+    const cap = +env.WEB_DAY > 0 ? +env.WEB_DAY : WEB_DAY;
+    if (!w || w.n < cap) { await db.prepare(up).bind(d, '*web').run(); sel.web = await webSearch(env.SEARCH_KEY, q, DATA.dom || []); }
+  }
   let out;
   try {
     out = await env.AI.run(env.ASK_MODEL || ASK_MODEL, { messages: messages(IX, q, prev, sel), max_tokens: 500, temperature: 0.2,
@@ -149,7 +162,7 @@ async function ask(req, env) {
   const neu = typeof u.neurons === 'number' ? u.neurons : ((u.prompt_tokens || 3500) * 9091 + (u.completion_tokens || 250) * 27273) / 1e6;
   await db.prepare("UPDATE ask SET neu = neu + ?2 WHERE day = ?1 AND net = '*'").bind(d, neu).run();
   const text = out && out.choices ? out.choices[0] && out.choices[0].message && out.choices[0].message.content : out && out.response;
-  const a = cleanAnswer(IX, text);
+  const a = cleanAnswer(IX, text, sel.web);
   if (!a) return json(req, env, { error: 'model' }, 502);
   return json(req, env, a);
 }
@@ -512,6 +525,45 @@ async function toNotion(env, row) {
   return true;
 }
 
+// Un commentaire sur une proposition. Texte vide : le commentaire de ce navigateur est retiré de la base.
+async function comment(req, env, ctx) {
+  const b = await body(req); if (!b) return json(req, env, { error: 'bad_request' }, 400);
+  if (b.w) return json(req, env, { ok: true });   // champ piège rempli : un robot
+  const id = String(b.id || ''), x = clean(b.x, 600), c = String(b.c || ''), pf = PF[b.pf] ? b.pf : '', n = Number.isInteger(b.n) && b.n >= 0 && b.n <= 10 ? b.n : 0;
+  if (!validPid(id, env) || !/^[a-f0-9]{16,64}$/.test(c)) return json(req, env, { error: 'bad_request' }, 400);
+  const [cid, net] = await who(req, c), db = env.DB, now = Date.now();
+  if (!x) { await db.prepare('DELETE FROM comments WHERE pid = ?1 AND cid = ?2').bind(id, cid).run(); return json(req, env, { ok: true, x: '' }); }
+  if (b.ok !== true) return json(req, env, { error: 'consent' }, 400);
+  if (x.length < 3) return json(req, env, { error: 'bad_request' }, 400);
+  const k = await db.prepare('SELECT COUNT(*) AS n FROM comments WHERE net = ?1').bind(net).first();
+  if (k.n >= CM_NET_CAP) return json(req, env, { error: 'limit' }, 429);
+  await db.prepare('INSERT INTO comments (pid, cid, x, n, pf, net, ts) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7) ON CONFLICT (pid, cid) DO UPDATE SET x = ?3, n = ?4, pf = ?5, ts = ?7, sent = 0').bind(id, cid, x, n, pf, net, now).run();
+  const row = await db.prepare('SELECT id, pid, x, n, pf, ts FROM comments WHERE pid = ?1 AND cid = ?2').bind(id, cid).first();
+  if (row) ctx.waitUntil(cmNotion(env, row).catch(() => false));
+  return json(req, env, { ok: true, x });
+}
+
+async function cmNotion(env, row) {
+  if (!env.NOTION_TOKEN || !env.NOTION_CM_DB) return false;
+  const txt = s => [{ type: 'text', text: { content: s } }];
+  const p = IX.props[row.pid];
+  const props = {
+    'Comment': { title: txt(row.x) },
+    'Proposal': { rich_text: txt(p ? p.h : row.pid) },
+    'Site id': { rich_text: txt(row.pid) },
+    'Note': { number: row.n || 0 },
+    'Profile': { select: { name: PF[row.pf] || 'Not given' } },
+    'Received': { date: { start: new Date(row.ts).toISOString() } },
+    'Status': { select: { name: 'To read' } }
+  };
+  const r = await fetch('https://api.notion.com/v1/pages', { method: 'POST',
+    headers: { 'authorization': 'Bearer ' + env.NOTION_TOKEN, 'notion-version': '2022-06-28', 'content-type': 'application/json' },
+    body: JSON.stringify({ parent: { database_id: env.NOTION_CM_DB }, properties: props }) });
+  if (!r.ok) return false;
+  await env.DB.prepare('UPDATE comments SET sent = 1 WHERE id = ?1 AND ts = ?2').bind(row.id, row.ts).run();
+  return true;
+}
+
 async function suggest(req, env, ctx) {
   const b = await body(req); if (!b) return json(req, env, { error: 'bad_request' }, 400);
   if (b.w) return json(req, env, { ok: true });   // champ piège rempli : un robot, on n'enregistre rien
@@ -546,10 +598,10 @@ export default {
         const p = url.pathname;
         return p === '/v1/claim' ? await claim(req, env, 'v') : p === '/v1/unclaim' ? await claim(req, env, 'x') : await me(req, env, p === '/v1/me' ? '' : p.slice(4));
       }
-      if (req.method === 'POST' && (url.pathname === '/v1/vote' || url.pathname === '/v1/rate' || url.pathname === '/v1/suggest' || url.pathname === '/v1/ask')) {
+      if (req.method === 'POST' && (url.pathname === '/v1/vote' || url.pathname === '/v1/rate' || url.pathname === '/v1/suggest' || url.pathname === '/v1/ask' || url.pathname === '/v1/comment')) {
         if (!allowed(req, env)) return json(req, env, { error: 'origin' }, 403);
         await ready(env);
-        return url.pathname === '/v1/vote' ? await vote(req, env) : url.pathname === '/v1/rate' ? await rate(req, env) : url.pathname === '/v1/ask' ? await ask(req, env) : await suggest(req, env, ctx);
+        return url.pathname === '/v1/vote' ? await vote(req, env) : url.pathname === '/v1/rate' ? await rate(req, env) : url.pathname === '/v1/ask' ? await ask(req, env) : url.pathname === '/v1/comment' ? await comment(req, env, ctx) : await suggest(req, env, ctx);
       }
       return json(req, env, { error: 'not_found' }, 404);
     } catch (e) {
@@ -562,11 +614,13 @@ export default {
     await ready(env);
     const rs = await env.DB.prepare('SELECT id, x, pf, name, link, ts FROM suggestions WHERE sent = 0 AND ts < ?1 ORDER BY id LIMIT 10').bind(Date.now() - 60000).all();
     for (const row of rs.results) { try { await toNotion(env, row); } catch (e) {} }
+    const cs = await env.DB.prepare('SELECT id, pid, x, n, pf, ts FROM comments WHERE sent = 0 AND ts < ?1 ORDER BY id LIMIT 20').bind(Date.now() - 60000).all();
+    for (const row of cs.results) { try { await cmNotion(env, row); } catch (e) {} }
     if (new Date(event && event.scheduledTime || Date.now()).getUTCHours() === 3 || (event && event.cron === 'rebuild')) await rebuild(env);
     await env.DB.prepare('DELETE FROM ask WHERE day < ?1').bind(new Date(Date.now() - 7 * 864e5).toISOString().slice(0, 10)).run();   // compteurs de l'assistant : une semaine, pas plus
     await env.DB.prepare('DELETE FROM tokens WHERE exp < ?1').bind(Date.now()).run();   // liens non utilisés : 48 heures
     await laterRun(env);
     const keep = Date.parse(env.KEEP_UNTIL || '2027-06-30T23:59:59Z');   // fin de conservation annoncée sur le site
-    if (Date.now() > keep) { await env.DB.batch(['DELETE FROM news', 'DELETE FROM links', 'DELETE FROM people', 'DELETE FROM tokens', 'DELETE FROM later'].map(s => env.DB.prepare(s))); MEM = null; }
+    if (Date.now() > keep) { await env.DB.batch(['DELETE FROM news', 'DELETE FROM links', 'DELETE FROM people', 'DELETE FROM tokens', 'DELETE FROM later', 'DELETE FROM comments'].map(s => env.DB.prepare(s))); MEM = null; }
   }
 };

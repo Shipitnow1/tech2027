@@ -14,8 +14,12 @@
     "LIMITS": "fd:24,fi:10,nu:5,cp:34,p:300,v:300",
     // Neurones par jour avant que l'assistant se mette en pause jusqu'au lendemain (minuit UTC).
     "ASK_BUDGET": "9000",
+    // Recherches en ligne de l'assistant par jour (sites officiels, institutionnels et des candidats). La clé du service de recherche, Tavily, est un secret posé dans Cloudflare : SEARCH_KEY. Sans elle, pas de recherche.
+    "WEB_DAY": "30",
     // La file de relecture dans Notion. La clé, elle, est un secret posé dans Cloudflare : NOTION_TOKEN.
     "NOTION_DB": "430b1b2360bd81b1b45ff8ca08379f9a",
+    // La file des commentaires des visiteurs, privée. L'intégration Notion du serveur doit y avoir accès (menu Connexions de la base).
+    "NOTION_CM_DB": "433b1b2360bd81a7aeffd2aeb174e243",
     // Adresse d'expédition des liens de validation (domaine activé dans Cloudflare Email Sending).
     "MAIL_FROM": "participer@tech2027.fr",
     "API_ORIGIN": "https://tech2027-votes.steep-mud-9416.workers.dev"
