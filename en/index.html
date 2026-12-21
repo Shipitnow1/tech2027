@@ -556,7 +556,7 @@ a.xc:hover .xd,a.xc:focus-visible .xd{outline:2px solid var(--o1);outline-offset
 .vnote{font-size:14px;color:var(--muted);margin-top:14px;max-width:84ch;display:grid;gap:6px}
 </style>
 <section id="comparer" class="cpw" data-view="comparer" aria-labelledby="h-cp" hidden>
-  <nav class="cmb" data-cmb="comparer"></nav>
+  <nav class="cpmb" data-cmb="comparer"></nav>
   <div class="exh"><h2 id="h-cp" class="sr">Side by side</h2><p class="sub">Choose candidates and a topic. Tap a line to see its source.</p></div>
   <div class="cpp"><div class="cpr" id="cp-c" role="group" aria-label="Candidates to compare"></div><div class="cpr" id="cp-t" role="group" aria-label="Topic to compare"></div></div>
   <div class="cpg" id="cp-g"></div>
@@ -1184,7 +1184,6 @@ html.rd-hc[data-theme="light"]{--muted:#2B303A;--line:#8C93A3}
 html.rd-hc a{text-decoration-thickness:2px}
 html.rd-rm *,html.rd-rm *::before,html.rd-rm *::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
 .fold-b{border:0;background:none;color:var(--blue);font-weight:600;font-family:inherit;font-size:inherit;padding:0;cursor:pointer;text-decoration:underline}
-.cmb{margin:8px 0 18px}
 .cmbt{font-size:clamp(26px,3.6vw,36px);letter-spacing:-.02em}
 .cmbs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:14px}
 .cmbs a{display:flex;flex-direction:column;gap:2px;padding:11px 14px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:inherit;text-decoration:none}
@@ -1193,7 +1192,7 @@ html.rd-rm *,html.rd-rm *::before,html.rd-rm *::after{animation-duration:.001ms!
 .cmbs a[aria-current="page"]{border-color:var(--blue);background:color-mix(in srgb,var(--blue) 10%,var(--surface))}
 .cmbs a[aria-current="page"] b{color:var(--blue)}
 @media (max-width:640px){.cmbs{display:flex;overflow-x:auto;scrollbar-width:none;margin:12px -20px 0;padding:0 20px}.cmbs::-webkit-scrollbar{display:none}.cmbs a{flex:0 0 auto;padding:9px 14px;border-radius:999px}.cmbs a span{display:none}}
-#mesures .cmb{padding-top:22px}
+#mesures .cpmb{padding-top:22px}
 .cpfig{padding:0;margin-top:34px}
 #rep{scroll-margin-top:calc(var(--barh,56px) + 20px)}
 .cpfig .reph::before{content:'';display:block;border-top:1px solid var(--line);margin-bottom:22px}
@@ -2965,6 +2964,30 @@ body.kpo{overflow:hidden}
   .excp{order:4;height:42px;display:inline-flex;align-items:center}
 }
 @media print{.ov,.kp,.kbtn,.imeth,.qnav,.exf,.exbar,.cpp{display:none!important}.tile.pcr{display:block}}
+
+/* v93 */
+main>section[id]{scroll-margin-top:calc(var(--barh,56px) + 24px)}
+.cpmb{margin:8px 0 18px}
+html:not(.nw-on) .wksub{display:none}
+.mcd small,.hemi figcaption{font-size:12.5px}
+.bar .lang{font-size:13px}
+@media (max-width:700px){
+  .bar .kbtn{width:40px!important;height:40px}
+  .nbs{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+  .nbs button{min-height:44px}
+}
+@media (min-width:701px){
+  .askfab .fab-t{display:none}
+  .askfab .fab-m{display:inline;font-size:14px;font-weight:600}
+  .askfab{padding:11px 17px 11px 13px}
+  body:has(#pfc.on) .askfab{bottom:92px}
+}
+@media (min-width:900px){
+  .pfc.on{left:0;right:0;bottom:20px;margin:0 auto;width:max-content;max-width:calc(100vw - 48px)}
+  .pfc.on .pfcb{display:flex;align-items:center;gap:16px;padding:10px 12px 10px 20px;border-radius:999px}
+  .pfc.on .pfct span{display:none}
+  .pfc.on .pfcs{flex-wrap:nowrap}
+}
 </style>
 
 
@@ -4289,7 +4312,7 @@ body.kpo{overflow:hidden}
     return '<li class="wki">' + (c ? '<p class="wkw">' + av(c.k, 26) + '<b>' + esc(c.n) + '</b></p>' : '') + '<p class="wkt">' + esc(it.t) + '</p>' + (it.s && it.s.length ? '<small>' + wkSrc(it.s) + '</small>' : '') +
       (it.go ? '<a class="wkgo" href="' + esc(it.go[0]) + '"' + (it.go[0] === '#entrepreneurs' ? ' data-vcgo="taxe-zucman"' : '') + '>' + esc(it.go[1]) + ' →</a>' : '') + '</li>'; }
   function wkForm(){
-    var demo = !!VDEMO, on = demo || !!(VT && VT.nw);
+    var demo = !!VDEMO, on = demo || !!(VT && VT.nw); document.documentElement.classList.toggle('nw-on', on);
     if (!on) return '<div class="wkf"><h2>Receive the letter</h2><p>Email subscription opens soon. In the meantime, this page is updated every two weeks.</p></div>';
     return '<form class="wkf" id="wk-f" novalidate><h2>Receive the letter every two weeks</h2><p>The same facts as this page, in your inbox, every two weeks. Nothing else.</p>' +
       '<div class="wkfr"><label class="sr" for="wk-e">Your email address</label><input id="wk-e" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" required><button type="submit" class="btn vpri">Receive the letter</button></div>' +
@@ -4321,10 +4344,10 @@ body.kpo{overflow:hidden}
   });
   /* Comparer : une page, trois manières */
   var CMB = [['comparer', 'Side by side', 'Choose the candidates and a topic; the key figures are below'], ['explorer', 'All the measures', 'Search and filter every line, with its source']];
-  function cmbDraw(){ Array.prototype.forEach.call(document.querySelectorAll('.cmb'), function(n){ var cur = n.dataset.cmb;
+  function cmbDraw(){ Array.prototype.forEach.call(document.querySelectorAll('.cpmb'), function(n){ var cur = n.dataset.cmb;
     n.setAttribute('aria-label', 'Ways to compare');
     n.innerHTML = '<h1 class="cmbt">Compare the candidates</h1><div class="cmbs" role="tablist">' + CMB.map(function(x){ return '<a role="tab" href="#' + x[0] + '"' + (x[0] === cur ? ' aria-selected="true" aria-current="page"' : ' aria-selected="false"') + '><b>' + x[1] + '</b><span>' + x[2] + '</span></a>'; }).join('') + '</div>'; }); }
-  function cmbInit(){ var ex = document.getElementById('mesures'); if (ex && !ex.querySelector('.cmb')) { var n = document.createElement('nav'); n.className = 'cmb'; n.dataset.cmb = 'explorer'; ex.insertBefore(n, ex.firstChild); }
+  function cmbInit(){ var ex = document.getElementById('mesures'); if (ex && !ex.querySelector('.cpmb')) { var n = document.createElement('nav'); n.className = 'cpmb'; n.dataset.cmb = 'explorer'; ex.insertBefore(n, ex.firstChild); }
     var cf = document.querySelector('.cpfig'), cp = document.getElementById('comparer'); if (cf && cp && cf.previousElementSibling !== cp) cp.parentNode.insertBefore(cf, cp.nextSibling);
     var q = document.getElementById('qui-repond'); if (q && !q.querySelector('.sjb')) q.insertAdjacentHTML('afterbegin', '<p class="sjb"><a href="#propositions">← The table of all the proposals</a></p>');
     cmbDraw(); }
