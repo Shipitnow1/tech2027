@@ -161,15 +161,15 @@ export function clean(ix, raw, web) {
     props: uniq(r.props, i => !!ix.props[i], 8), lines: uniq(r.lines, i => !!ix.lines[i], 14), abroad: uniq(r.abroad, i => !!ix.abroad[i], 3),
     // Les liens viennent de la recherche faite par le serveur, jamais du texte du modèle : il ne peut que désigner un numéro.
     web: [...new Set((Array.isArray(r.web) ? r.web : []).map(n => parseInt(n, 10)).filter(n => n >= 1 && web && n <= web.length))].slice(0, 3).map(n => { const w = web[n - 1]; return { t: w.t, u: w.u, h: w.h, d: w.d }; }) };
-  return named(out);
+  return named(out, ix.en);
 }
 
 // Garde-fou : si la réponse s'appuie sur des pages en ligne sans en nommer aucune, le serveur ajoute lui-même la phrase qui les nomme.
-export function named(out) {
+export function named(out, en) {
   if (!out.web.length || !out.answer) return out;
   const low = out.answer.toLowerCase();
   const hs = [...new Set(out.web.map(w => w.h))];
   if (hs.some(h => low.includes(h.toLowerCase()))) return out;
-  out.answer = out.answer.replace(/\s*$/, '') + ' ' + (hs.length > 1 ? 'Sources en ligne : ' : 'Source en ligne : ') + hs.join(', ') + '.';
+  out.answer = out.answer.replace(/\s*$/, '') + ' ' + (en ? (hs.length > 1 ? 'Online sources: ' : 'Online source: ') : hs.length > 1 ? 'Sources en ligne : ' : 'Source en ligne : ') + hs.join(', ') + '.';
   return out;
 }
